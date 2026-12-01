@@ -1,0 +1,48 @@
+name: 🐞 Bug report
+description: Something doesn't work or looks wrong
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for taking the time to report a bug! Please remove any private data (phone numbers, emails, endpoints) before pasting your config.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead? Screenshots help a lot.
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where did it happen?
+      options:
+        - Web builder
+        - CLI (build / dev / new)
+        - CLI (ai command)
+        - Generated landing page
+        - Docs
+    validations:
+      required: true
+  - type: textarea
+    id: config
+    attributes:
+      label: product.json (minimal, private data removed)
+      render: json
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the builder
+        2. Click …
+  - type: input
+    id: env
+    attributes:
+      label: Browser / device / Node version
+      placeholder: Chrome 131 on Android 14 · Node 22.11
+  - type: input
+    id: version
+    attributes:
+      label: OneShot Landing version
+      placeholder: 1.0.0

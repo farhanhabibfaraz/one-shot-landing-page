@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.jpg binary
+*.png binary
+dist/oneshot-builder.html linguist-generated=true
+schema/product.schema.json linguist-generated=true
+prompts/one-shot-prompt.md linguist-generated=true

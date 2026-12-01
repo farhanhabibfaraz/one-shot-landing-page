@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 💬 Questions & help
+    url: https://github.com/farhanhabibfaraz/one-shot-landing-page/discussions
+    about: Ask how to do something, or share the page you built
+  - name: 📖 Documentation
+    url: https://github.com/farhanhabibfaraz/one-shot-landing-page/tree/main/docs
+    about: Guides for owners and developers
+  - name: 🔒 Security vulnerability
+    url: https://github.com/farhanhabibfaraz/one-shot-landing-page/security/advisories/new
+    about: Please report security issues privately

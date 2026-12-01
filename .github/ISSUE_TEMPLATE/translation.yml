@@ -1,0 +1,17 @@
+name: 🌍 Translation
+description: Add or fix a UI language
+labels: [translation, good first issue]
+body:
+  - type: input
+    id: lang
+    attributes:
+      label: Language and code
+      placeholder: Turkish (tr)
+    validations:
+      required: true
+  - type: textarea
+    id: labels
+    attributes:
+      label: Translated labels (JSON)
+      description: Copy docs/translations/es.json and translate the values. Or just open a pull request!
+      render: json
