@@ -1,0 +1,90 @@
+{
+  "$schema": "../schema/product.schema.json",
+  "business": {
+    "name": "OneShot Landing",
+    "socials": { "website": "https://github.com/farhanhabibfaraz/one-shot-landing-page" }
+  },
+  "product": {
+    "name": "OneShot Landing",
+    "tagline": "A landing page for your product in one shot",
+    "description": "Free, open-source landing page generator for small businesses. Describe one product, get a fast, beautiful page that sells it.",
+    "price": 0,
+    "currency": "USD",
+    "images": ["images/showcase.jpg"]
+  },
+  "theme": { "preset": "mono", "accent": "#e11d48", "font": "grotesk", "radius": "soft" },
+  "seo": {
+    "title": "OneShot Landing — product landing pages in one shot",
+    "description": "Free, open-source landing page generator for small businesses. One product in, a fast, beautiful, high-converting page out.",
+    "url": "https://farhanhabibfaraz.github.io/one-shot-landing-page/"
+  },
+  "cta": { "type": "link", "url": "builder/", "text": "Open the builder", "secondaryText": "View on GitHub", "secondaryUrl": "https://github.com/farhanhabibfaraz/one-shot-landing-page" },
+  "hero": {
+    "eyebrow": "Free & open source · MIT",
+    "headline": "Your product deserves a page that **sells**",
+    "subheadline": "Describe one product. Get a fast, beautiful, mobile-first landing page with WhatsApp ordering, cash-on-delivery forms, Stripe links, SEO and analytics — in one shot.",
+    "bullets": ["No sign-up, no monthly fees, no lock-in", "One self-contained HTML file you own", "Works with any AI chat — or no AI at all"],
+    "showPrice": false,
+    "note": "Works offline · 8 themes · Any language & currency"
+  },
+  "trust": {
+    "badges": [
+      { "icon": "bolt", "text": "~50 KB pages" },
+      { "icon": "globe", "text": "Any language, any currency" },
+      { "icon": "chat", "text": "WhatsApp & COD built in" },
+      { "icon": "lock", "text": "No tracking unless you add it" }
+    ]
+  },
+  "problem": {
+    "title": "Selling one product shouldn't need a whole website",
+    "points": [
+      "Website builders charge every month for a page you could own",
+      "Templates look generic and are slow on phones",
+      "Hiring a developer for one product page is expensive"
+    ],
+    "solution": "OneShot Landing gives you a **professional product page in minutes** — and it's yours forever."
+  },
+  "features": {
+    "eyebrow": "Everything a product page needs",
+    "title": "Built to convert, not just to look pretty",
+    "items": [
+      { "icon": "sparkle", "title": "One-shot AI prompt", "text": "Paste one prompt into ChatGPT, Claude or Gemini and get a complete, honest page config back." },
+      { "icon": "chat", "title": "WhatsApp ordering", "text": "Order buttons and forms that open WhatsApp with the order already written." },
+      { "icon": "cash", "title": "Cash-on-delivery forms", "text": "Order form with live totals, delivery fee and package selection. Send to WhatsApp, email or Formspree." },
+      { "icon": "card", "title": "Any checkout", "text": "Link to Stripe, Shopify, Gumroad, PayPal, Lemon Squeezy — any payment link works." },
+      { "icon": "target", "title": "SEO & ads ready", "text": "Meta tags, social cards, Product & FAQ schema, GA4, Meta Pixel and TikTok Pixel built in." },
+      { "icon": "bolt", "title": "Fast everywhere", "text": "One small HTML file. No frameworks, no tracking by default, great on slow mobile data." }
+    ]
+  },
+  "steps": {
+    "title": "Live in three steps",
+    "items": [
+      { "title": "Describe your product", "text": "Use the quick form, the AI prompt, or edit product.json directly." },
+      { "title": "Pick a look", "text": "Choose one of 8 themes, your brand color, fonts and sections. See it live." },
+      { "title": "Publish for free", "text": "Download index.html and drop it on Netlify, GitHub Pages or Cloudflare Pages." }
+    ]
+  },
+  "comparison": {
+    "title": "OneShot vs. typical page builders",
+    "columns": ["OneShot Landing", "Page builders"],
+    "rows": [
+      { "label": "Price", "values": ["Free forever", "$15–$50 / month"] },
+      { "label": "You own the files", "values": [true, false] },
+      { "label": "WhatsApp & cash-on-delivery orders", "values": [true, "Plugins"] },
+      { "label": "Works offline, no account", "values": [true, false] },
+      { "label": "Page weight", "values": ["~50 KB", "1–3 MB"] }
+    ]
+  },
+  "faq": {
+    "items": [
+      { "q": "Do I need to know how to code?", "a": "No. Open the web builder, fill in the form or paste an AI answer, and download your page. Developers can use the CLI and JSON config." },
+      { "q": "Is it really free?", "a": "Yes. MIT licensed. Use it for yourself or your clients, commercially, forever." },
+      { "q": "Where do orders go?", "a": "Wherever you choose: a checkout link (Stripe, Shopify, Gumroad…), WhatsApp, email, or a form service like Formspree that emails you each order." },
+      { "q": "Can I use my own language and currency?", "a": "Yes. Every text on the page can be translated, any ISO currency works, and right-to-left languages are supported." },
+      { "q": "Do I need an AI subscription?", "a": "No. The prompt works with free AI chats, and the quick form works without any AI." }
+    ]
+  },
+  "finalCta": { "headline": "Launch your product page today", "subheadline": "Free, open source and yours to keep.", "buttonText": "Start building" },
+  "footer": { "text": "Open-source landing pages for small businesses everywhere.", "credit": false, "links": [{ "text": "GitHub", "url": "https://github.com/farhanhabibfaraz/one-shot-landing-page" }, { "text": "Docs", "url": "https://github.com/farhanhabibfaraz/one-shot-landing-page/tree/main/docs" }] },
+  "floatingWhatsapp": false
+}

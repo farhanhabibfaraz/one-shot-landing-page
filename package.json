@@ -1,0 +1,66 @@
+{
+  "name": "one-shot-landing-page",
+  "version": "1.0.0",
+  "description": "Build a beautiful, high-converting landing page for ONE product in one shot. JSON in, fast static page out. Built for small business owners.",
+  "keywords": [
+    "landing-page",
+    "landing-page-generator",
+    "small-business",
+    "static-site-generator",
+    "product-page",
+    "ecommerce",
+    "whatsapp",
+    "cash-on-delivery",
+    "no-code",
+    "ai",
+    "claude"
+  ],
+  "license": "MIT",
+  "author": "Farhan Habib Faraz",
+  "homepage": "https://github.com/farhanhabibfaraz/one-shot-landing-page#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/farhanhabibfaraz/one-shot-landing-page.git"
+  },
+  "bugs": {
+    "url": "https://github.com/farhanhabibfaraz/one-shot-landing-page/issues"
+  },
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "oneshot": "./bin/oneshot.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "schema",
+    "prompts",
+    "examples",
+    "dist/oneshot-builder.html"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "new": "node bin/oneshot.js new",
+    "build": "node bin/oneshot.js build",
+    "dev": "node bin/oneshot.js dev",
+    "validate": "node bin/oneshot.js validate",
+    "ai": "node bin/oneshot.js ai",
+    "build:builder": "node scripts/bundle.js",
+    "build:site": "node scripts/build-site.js",
+    "preview:site": "node scripts/build-site.js && node bin/oneshot.js serve _site",
+    "builder": "node scripts/bundle.js && node bin/oneshot.js serve dist",
+    "test": "node --test tests/*.test.js",
+    "check": "npm run build:builder && npm test",
+    "generate": "node scripts/generate.js",
+    "setup:repo": "node scripts/set-repo.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0"
+  }
+}

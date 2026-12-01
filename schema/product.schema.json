@@ -1,0 +1,1819 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raw.githubusercontent.com/farhanhabibfaraz/one-shot-landing-page/main/schema/product.schema.json",
+  "title": "OneShot Landing product config",
+  "description": "Describes ONE product and how to sell it. Every section except business and product is optional.",
+  "type": "object",
+  "required": [
+    "business",
+    "product"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "business": {
+      "type": "object",
+      "description": "Who is selling.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Your business / brand name."
+        },
+        "legalName": {
+          "type": "string",
+          "description": "Shown in the copyright line, if different."
+        },
+        "logo": {
+          "type": "string",
+          "description": "Logo image URL or relative path (height ~36px)."
+        },
+        "tagline": {
+          "type": "string",
+          "description": "Short line shown in the footer."
+        },
+        "whatsapp": {
+          "type": "string",
+          "description": "Full international number with country code, e.g. \"+8801712345678\"."
+        },
+        "phone": {
+          "type": "string",
+          "description": "Phone number as you want it shown."
+        },
+        "email": {
+          "type": "string",
+          "description": "Contact email."
+        },
+        "address": {
+          "type": "string",
+          "description": "City / address shown in the footer."
+        },
+        "socials": {
+          "type": "object",
+          "description": "Social profile URLs.",
+          "properties": {
+            "facebook": {
+              "type": "string",
+              "description": "facebook URL"
+            },
+            "instagram": {
+              "type": "string",
+              "description": "instagram URL"
+            },
+            "tiktok": {
+              "type": "string",
+              "description": "tiktok URL"
+            },
+            "youtube": {
+              "type": "string",
+              "description": "youtube URL"
+            },
+            "x": {
+              "type": "string",
+              "description": "x URL"
+            },
+            "linkedin": {
+              "type": "string",
+              "description": "linkedin URL"
+            },
+            "pinterest": {
+              "type": "string",
+              "description": "pinterest URL"
+            },
+            "threads": {
+              "type": "string",
+              "description": "threads URL"
+            },
+            "website": {
+              "type": "string",
+              "description": "website URL"
+            }
+          },
+          "additionalProperties": true
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": true
+    },
+    "product": {
+      "type": "object",
+      "description": "What you sell.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Product name."
+        },
+        "tagline": {
+          "type": "string",
+          "description": "Short promise; used as the headline if hero.headline is empty."
+        },
+        "description": {
+          "type": "string",
+          "description": "1-2 sentences. Used for SEO and as hero subheadline fallback."
+        },
+        "price": {
+          "type": [
+            "number",
+            "string"
+          ],
+          "description": "Price as a number, e.g. 24 or 24.99."
+        },
+        "compareAtPrice": {
+          "type": [
+            "number",
+            "string"
+          ],
+          "description": "Old price; shows a \"Save X%\" badge when higher than price."
+        },
+        "currency": {
+          "type": "string",
+          "description": "ISO currency code: USD, EUR, GBP, BDT, INR, PKR, NGN, KES, AED, BRL…",
+          "pattern": "^[A-Za-z]{3}$"
+        },
+        "images": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "src": {
+                    "type": "string",
+                    "description": "Image URL"
+                  },
+                  "alt": {
+                    "type": "string",
+                    "description": "Alt text"
+                  }
+                },
+                "additionalProperties": true
+              }
+            ]
+          },
+          "description": "Product photos. The first one is used in the hero."
+        },
+        "brand": {
+          "type": "string",
+          "description": "Brand for Google structured data (defaults to business.name)."
+        },
+        "sku": {
+          "type": "string",
+          "description": "Stock keeping unit."
+        },
+        "availability": {
+          "type": "string",
+          "description": "Schema.org availability.",
+          "enum": [
+            "InStock",
+            "OutOfStock",
+            "PreOrder",
+            "BackOrder",
+            "LimitedAvailability",
+            "OnlineOnly",
+            "SoldOut"
+          ]
+        },
+        "variants": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Options shown as a select in the order form, e.g. sizes or colors."
+        },
+        "variantLabel": {
+          "type": "string",
+          "description": "Label for the variant select, e.g. \"Size\"."
+        },
+        "rating": {
+          "type": "object",
+          "description": "REAL average rating. Never invent this.",
+          "properties": {
+            "value": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 5
+            },
+            "count": {
+              "type": "number"
+            }
+          },
+          "additionalProperties": true
+        },
+        "stockNote": {
+          "type": "string",
+          "description": "Honest scarcity note, e.g. \"Only 40 jars this season\"."
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": true
+    },
+    "theme": {
+      "type": "object",
+      "description": "Look & feel.",
+      "properties": {
+        "preset": {
+          "type": "string",
+          "enum": [
+            "fresh",
+            "sunset",
+            "ocean",
+            "blush",
+            "earth",
+            "mono",
+            "midnight",
+            "gold"
+          ],
+          "description": "Color theme."
+        },
+        "font": {
+          "type": "string",
+          "enum": [
+            "inter",
+            "jakarta",
+            "fraunces",
+            "playfair",
+            "dmserif",
+            "grotesk",
+            "outfit",
+            "system"
+          ],
+          "description": "Font pair."
+        },
+        "radius": {
+          "type": "string",
+          "enum": [
+            "sharp",
+            "soft",
+            "round"
+          ],
+          "description": "Corner style."
+        },
+        "primary": {
+          "type": "string",
+          "description": "Brand color (hex).",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+        },
+        "accent": {
+          "type": "string",
+          "description": "Accent color (hex).",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+        },
+        "background": {
+          "type": "string",
+          "description": "Page background (hex).",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+        },
+        "text": {
+          "type": "string",
+          "description": "Text color (hex).",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+        }
+      },
+      "additionalProperties": true
+    },
+    "seo": {
+      "type": "object",
+      "description": "Search engines & social sharing.",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Browser tab & Google title (<= 60 chars)."
+        },
+        "description": {
+          "type": "string",
+          "description": "Google & social description (<= 155 chars)."
+        },
+        "url": {
+          "type": "string",
+          "description": "Final public URL of the page (needed for social share images & sitemap)."
+        },
+        "image": {
+          "type": "string",
+          "description": "Social share image (1200×630 recommended)."
+        },
+        "favicon": {
+          "type": "string",
+          "description": "Favicon URL."
+        },
+        "faviconEmoji": {
+          "type": "string",
+          "description": "Use an emoji as favicon, e.g. \"🍯\"."
+        },
+        "lang": {
+          "type": "string",
+          "description": "Language code, e.g. \"en\", \"bn\", \"es\", \"ar\"."
+        },
+        "dir": {
+          "type": "string",
+          "enum": [
+            "ltr",
+            "rtl"
+          ]
+        },
+        "locale": {
+          "type": "string",
+          "description": "Number/currency formatting locale, e.g. \"en-US\", \"en-IN\", \"de-DE\"."
+        }
+      },
+      "additionalProperties": true
+    },
+    "cta": {
+      "type": "object",
+      "description": "Main call to action.",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "link",
+            "whatsapp",
+            "form",
+            "phone",
+            "email",
+            "messenger",
+            "none"
+          ],
+          "description": "Where the main button goes."
+        },
+        "text": {
+          "type": "string",
+          "description": "Button text (2-4 words)."
+        },
+        "url": {
+          "type": "string",
+          "description": "Checkout / payment link for type \"link\"."
+        },
+        "message": {
+          "type": "string",
+          "description": "Pre-filled WhatsApp message."
+        },
+        "whatsapp": {
+          "type": "string",
+          "description": "Override business.whatsapp."
+        },
+        "email": {
+          "type": "string",
+          "description": "Override business.email."
+        },
+        "phone": {
+          "type": "string",
+          "description": "Override business.phone."
+        },
+        "secondaryText": {
+          "type": "string",
+          "description": "Second hero button text (\"\" to hide)."
+        },
+        "secondaryUrl": {
+          "type": "string",
+          "description": "Second hero button link (default #features)."
+        }
+      },
+      "additionalProperties": true
+    },
+    "announcement": {
+      "type": "object",
+      "description": "Top announcement bar.",
+      "properties": {
+        "text": {
+          "type": "string",
+          "description": "Top bar text."
+        },
+        "url": {
+          "type": "string",
+          "description": "Optional link."
+        },
+        "countdownTo": {
+          "type": "string",
+          "description": "REAL deadline, ISO date e.g. \"2026-12-31T23:59:00+06:00\"."
+        }
+      },
+      "additionalProperties": true
+    },
+    "hero": {
+      "type": "object",
+      "description": "First screen.",
+      "properties": {
+        "eyebrow": {
+          "type": "string",
+          "description": "Pill above the headline."
+        },
+        "eyebrowIcon": {
+          "type": "string",
+          "description": "Icon name (check, x, arrow, truck, shield, leaf, star, heart, clock, gift, bolt, sparkle, award, lock, refresh, chat, phone, globe, box, smile, drop, sun, moon, hand, tag, users, target, coffee, battery, wifi, flame, play, card, cash, map, mail) or any emoji.",
+          "examples": [
+            "check",
+            "x",
+            "arrow",
+            "truck",
+            "shield",
+            "leaf",
+            "star",
+            "heart",
+            "clock",
+            "gift",
+            "bolt",
+            "sparkle",
+            "award",
+            "lock",
+            "refresh",
+            "chat",
+            "phone",
+            "globe",
+            "box",
+            "smile",
+            "drop",
+            "sun",
+            "moon",
+            "hand",
+            "tag",
+            "users",
+            "target",
+            "coffee",
+            "battery",
+            "wifi",
+            "flame",
+            "play",
+            "card",
+            "cash",
+            "map",
+            "mail"
+          ]
+        },
+        "headline": {
+          "type": "string",
+          "description": "Main headline (<= 10 words). **bold** allowed."
+        },
+        "subheadline": {
+          "type": "string",
+          "description": "1-2 sentences under the headline."
+        },
+        "bullets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "3 short benefits with check marks."
+        },
+        "note": {
+          "type": "string",
+          "description": "Micro-copy under the buttons, e.g. \"Free delivery · 30-day returns\"."
+        },
+        "image": {
+          "type": "string",
+          "description": "Hero image (falls back to product.images[0])."
+        },
+        "imageAlt": {
+          "type": "string",
+          "description": "Alt text."
+        },
+        "emoji": {
+          "type": "string",
+          "description": "Emoji used for the illustrated placeholder when there is no image."
+        },
+        "chip": {
+          "type": "string",
+          "description": "Floating label on the image."
+        },
+        "chipIcon": {
+          "type": "string",
+          "description": "Icon name (check, x, arrow, truck, shield, leaf, star, heart, clock, gift, bolt, sparkle, award, lock, refresh, chat, phone, globe, box, smile, drop, sun, moon, hand, tag, users, target, coffee, battery, wifi, flame, play, card, cash, map, mail) or any emoji.",
+          "examples": [
+            "check",
+            "x",
+            "arrow",
+            "truck",
+            "shield",
+            "leaf",
+            "star",
+            "heart",
+            "clock",
+            "gift",
+            "bolt",
+            "sparkle",
+            "award",
+            "lock",
+            "refresh",
+            "chat",
+            "phone",
+            "globe",
+            "box",
+            "smile",
+            "drop",
+            "sun",
+            "moon",
+            "hand",
+            "tag",
+            "users",
+            "target",
+            "coffee",
+            "battery",
+            "wifi",
+            "flame",
+            "play",
+            "card",
+            "cash",
+            "map",
+            "mail"
+          ]
+        },
+        "showPrice": {
+          "type": "boolean",
+          "description": "Set false to hide the price in the hero."
+        }
+      },
+      "additionalProperties": true
+    },
+    "trust": {
+      "type": "object",
+      "description": "Trust strip under the hero.",
+      "properties": {
+        "badges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "icon": {
+                "type": "string",
+                "description": "Icon name (check, x, arrow, truck, shield, leaf, star, heart, clock, gift, bolt, sparkle, award, lock, refresh, chat, phone, globe, box, smile, drop, sun, moon, hand, tag, users, target, coffee, battery, wifi, flame, play, card, cash, map, mail) or any emoji.",
+                "examples": [
+                  "check",
+                  "x",
+                  "arrow",
+                  "truck",
+                  "shield",
+                  "leaf",
+                  "star",
+                  "heart",
+                  "clock",
+                  "gift",
+                  "bolt",
+                  "sparkle",
+                  "award",
+                  "lock",
+                  "refresh",
+                  "chat",
+                  "phone",
+                  "globe",
+                  "box",
+                  "smile",
+                  "drop",
+                  "sun",
+                  "moon",
+                  "hand",
+                  "tag",
+                  "users",
+                  "target",
+                  "coffee",
+                  "battery",
+                  "wifi",
+                  "flame",
+                  "play",
+                  "card",
+                  "cash",
+                  "map",
+                  "mail"
+                ]
+              },
+              "text": {
+                "type": "string",
+                "description": "Badge text"
+              }
+            },
+            "additionalProperties": true
+          },
+          "description": "Short trust badges."
+        },
+        "stats": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string",
+                "description": "e.g. \"12,000+\""
+              },
+              "label": {
+                "type": "string",
+                "description": "e.g. \"happy customers\""
+              }
+            },
+            "additionalProperties": true
+          },
+          "description": "REAL numbers only."
+        },
+        "logosTitle": {
+          "type": "string",
+          "description": "e.g. \"As seen in\""
+        },
+        "logos": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "description": "Name"
+                  },
+                  "src": {
+                    "type": "string",
+                    "description": "Logo image"
+                  }
+                },
+                "additionalProperties": true
+              }
+            ]
+          },
+          "description": "Press / partner logos."
+        }
+      },
+      "additionalProperties": true
+    },
+    "problem": {
+      "type": "object",
+      "description": "Problem / agitation.",
+      "properties": {
+        "eyebrow": {
+          "type": "string",
+          "description": "Small label above the title."
+        },
+        "title": {
+          "type": "string",
+          "description": "Section title. **bold** allowed."
+        },
+        "subtitle": {
+          "type": "string",
+          "description": "Text under the title."
+        },
+        "points": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Pain points in the customer's words."
+        },
+        "solution": {
+          "type": "string",
+          "description": "Transition sentence."
+        }
+      },
+      "additionalProperties": true
+    },
+    "features": {
+      "type": "object",
+      "description": "Benefits grid.",
+      "properties": {
+        "eyebrow": {
+          "type": "string",
+          "description": "Small label above the title."
+        },
+        "title": {
+          "type": "string",
+          "description": "Section title. **bold** allowed."
+        },
+        "subtitle": {
+          "type": "string",
+          "description": "Text under the title."
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "description": "",
+            "properties": {
+              "icon": {
+                "type": "string",
+                "description": "Icon name (check, x, arrow, truck, shield, leaf, star, heart, clock, gift, bolt, sparkle, award, lock, refresh, chat, phone, globe, box, smile, drop, sun, moon, hand, tag, users, target, coffee, battery, wifi, flame, play, card, cash, map, mail) or any emoji.",
+                "examples": [
+                  "check",
+                  "x",
+                  "arrow",
+                  "truck",
+                  "shield",
+                  "leaf",
+                  "star",
+                  "heart",
+                  "clock",
+                  "gift",
+                  "bolt",
+                  "sparkle",
+                  "award",
+                  "lock",
+                  "refresh",
+                  "chat",
+                  "phone",
+                  "globe",
+                  "box",
+                  "smile",
+                  "drop",
+                  "sun",
+                  "moon",
+                  "hand",
+                  "tag",
+                  "users",
+                  "target",
+                  "coffee",
+                  "battery",
+                  "wifi",
+                  "flame",
+                  "play",
+                  "card",
+                  "cash",
+                  "map",
+                  "mail"
+                ]
+              },
+              "title": {
+                "type": "string",
+                "description": "Title"
+              },
+              "text": {
+                "type": "string",
+                "description": "Text"
+              }
+            },
+            "required": [
+              "title"
+            ],
+            "additionalProperties": true
+          },
+          "description": "3-6 benefits."
+        }
+      },
+      "additionalProperties": true
+    },
+    "highlights": {
+      "type": "object",
+      "description": "Deep-dive rows.",
+      "properties": {
+        "eyebrow": {
+          "type": "string",
+          "description": "Small label above the title."
+        },
+        "title": {
+          "type": "string",
+          "description": "Section title. **bold** allowed."
+        },
+        "subtitle": {
+          "type": "string",
+          "description": "Text under the title."
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "description": "",
+            "properties": {
+              "eyebrow": {
+                "type": "string",
+                "description": ""
+              },
+              "title": {
+                "type": "string",
+                "description": "Title"
+              },
+              "text": {
+                "type": "string",
+                "description": "Text"
+              },
+              "bullets": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": ""
+              },
+              "image": {
+                "type": "string",
+                "description": "Image"
+              },
+              "imageAlt": {
+                "type": "string",
+                "description": ""
+              },
+              "icon": {
+                "type": "string",
+                "description": "Icon name (check, x, arrow, truck, shield, leaf, star, heart, clock, gift, bolt, sparkle, award, lock, refresh, chat, phone, globe, box, smile, drop, sun, moon, hand, tag, users, target, coffee, battery, wifi, flame, play, card, cash, map, mail) or any emoji.",
+                "examples": [
+                  "check",
+                  "x",
+                  "arrow",
+                  "truck",
+                  "shield",
+                  "leaf",
+                  "star",
+                  "heart",
+                  "clock",
+                  "gift",
+                  "bolt",
+                  "sparkle",
+                  "award",
+                  "lock",
+                  "refresh",
+                  "chat",
+                  "phone",
+                  "globe",
+                  "box",
+                  "smile",
+                  "drop",
+                  "sun",
+                  "moon",
+                  "hand",
+                  "tag",
+                  "users",
+                  "target",
+                  "coffee",
+                  "battery",
+                  "wifi",
+                  "flame",
+                  "play",
+                  "card",
+                  "cash",
+                  "map",
+                  "mail"
+                ]
+              }
+            },
+            "required": [
+              "title"
+            ],
+            "additionalProperties": true
+          },
+          "description": "Alternating image/text rows."
+        }
+      },
+      "additionalProperties": true
+    },
+    "video": {
+      "type": "object",
+      "description": "Video section (lazy-loaded).",
+      "properties": {
+        "eyebrow": {
+          "type": "string",
+          "description": "Small label above the title."
+        },
+        "title": {
+          "type": "string",
+          "description": "Section title. **bold** allowed."
+        },
+        "subtitle": {
+          "type": "string",
+          "description": "Text under the title."
+        },
+        "youtube": {
+          "type": "string",
+          "description": "YouTube URL or id."
+        },
+        "src": {
+          "type": "string",
+          "description": ".mp4 URL"
+        },
+        "poster": {
+          "type": "string",
+          "description": "Poster image"
+        }
+      },
+      "additionalProperties": true
+    },
+    "gallery": {
+      "type": "object",
+      "description": "Photo gallery.",
+      "properties": {
+        "eyebrow": {
+          "type": "string",
+          "description": "Small label above the title."
+        },
+        "title": {
+          "type": "string",
+          "description": "Section title. **bold** allowed."
+        },
+        "subtitle": {
+          "type": "string",
+          "description": "Text under the title."
+        },
+        "images": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "src": {
+                    "type": "string",
+                    "description": ""
+                  },
+                  "alt": {
+                    "type": "string",
+                    "description": ""
+                  }
+                },
+                "additionalProperties": true
+              }
+            ]
+          },
+          "description": "Photos (click to zoom)."
+        }
+      },
+      "additionalProperties": true
+    },
+    "steps": {
+      "type": "object",
+      "description": "How it works.",
+      "properties": {
+        "eyebrow": {
+          "type": "string",
+          "description": "Small label above the title."
+        },
+        "title": {
+          "type": "string",
+          "description": "Section title. **bold** allowed."
+        },
+        "subtitle": {
+          "type": "string",
+          "description": "Text under the title."
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "description": "",
+            "properties": {
+              "title": {
+                "type": "string",
+                "description": ""
+              },
+              "text": {
+                "type": "string",
+                "description": ""
+              }
+            },
+            "required": [
+              "title"
+            ],
+            "additionalProperties": true
+          },
+          "description": "Usually 3 steps."
+        }
+      },
+      "additionalProperties": true
+    },
+    "comparison": {
+      "type": "object",
+      "description": "Comparison table.",
+      "properties": {
+        "eyebrow": {
+          "type": "string",
+          "description": "Small label above the title."
+        },
+        "title": {
+          "type": "string",
+          "description": "Section title. **bold** allowed."
+        },
+        "subtitle": {
+          "type": "string",
+          "description": "Text under the title."
+        },
+        "columns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "[you, them]"
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "description": "",
+            "properties": {
+              "label": {
+                "type": "string",
+                "description": ""
+              },
+              "values": {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "boolean",
+                    "string"
+                  ]
+                },
+                "description": "true/false or text per column"
+              }
+            },
+            "required": [
+              "label"
+            ],
+            "additionalProperties": true
+          },
+          "description": ""
+        }
+      },
+      "additionalProperties": true
+    },
+    "testimonials": {
+      "type": "object",
+      "description": "Reviews. Only publish real ones.",
+      "properties": {
+        "eyebrow": {
+          "type": "string",
+          "description": "Small label above the title."
+        },
+        "title": {
+          "type": "string",
+          "description": "Section title. **bold** allowed."
+        },
+        "subtitle": {
+          "type": "string",
+          "description": "Text under the title."
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "description": "",
+            "properties": {
+              "quote": {
+                "type": "string",
+                "description": "REAL customer words."
+              },
+              "name": {
+                "type": "string",
+                "description": ""
+              },
+              "role": {
+                "type": "string",
+                "description": "e.g. \"Dhaka\" or \"Dry skin\""
+              },
+              "avatar": {
+                "type": "string",
+                "description": ""
+              },
+              "rating": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "verified": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "quote",
+              "name"
+            ],
+            "additionalProperties": true
+          },
+          "description": ""
+        }
+      },
+      "additionalProperties": true
+    },
+    "pricing": {
+      "type": "object",
+      "description": "Packages / bundles.",
+      "properties": {
+        "eyebrow": {
+          "type": "string",
+          "description": "Small label above the title."
+        },
+        "title": {
+          "type": "string",
+          "description": "Section title. **bold** allowed."
+        },
+        "subtitle": {
+          "type": "string",
+          "description": "Text under the title."
+        },
+        "note": {
+          "type": "string",
+          "description": "Small note under the plans."
+        },
+        "plans": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "description": "",
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": ""
+              },
+              "description": {
+                "type": "string",
+                "description": ""
+              },
+              "price": {
+                "type": [
+                  "number",
+                  "string"
+                ],
+                "description": ""
+              },
+              "compareAtPrice": {
+                "type": [
+                  "number",
+                  "string"
+                ],
+                "description": ""
+              },
+              "period": {
+                "type": "string",
+                "description": "e.g. \"month\""
+              },
+              "features": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": ""
+              },
+              "highlight": {
+                "type": "boolean"
+              },
+              "badge": {
+                "type": "string",
+                "description": ""
+              },
+              "cta": {
+                "type": "string",
+                "description": "Button text"
+              },
+              "url": {
+                "type": "string",
+                "description": "Own checkout link for this plan"
+              }
+            },
+            "required": [
+              "name",
+              "price"
+            ],
+            "additionalProperties": true
+          },
+          "description": ""
+        }
+      },
+      "additionalProperties": true
+    },
+    "guarantee": {
+      "type": "object",
+      "description": "Guarantee box.",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": ""
+        },
+        "text": {
+          "type": "string",
+          "description": "Your REAL policy."
+        },
+        "signature": {
+          "type": "string",
+          "description": ""
+        },
+        "icon": {
+          "type": "string",
+          "description": "Icon name (check, x, arrow, truck, shield, leaf, star, heart, clock, gift, bolt, sparkle, award, lock, refresh, chat, phone, globe, box, smile, drop, sun, moon, hand, tag, users, target, coffee, battery, wifi, flame, play, card, cash, map, mail) or any emoji.",
+          "examples": [
+            "check",
+            "x",
+            "arrow",
+            "truck",
+            "shield",
+            "leaf",
+            "star",
+            "heart",
+            "clock",
+            "gift",
+            "bolt",
+            "sparkle",
+            "award",
+            "lock",
+            "refresh",
+            "chat",
+            "phone",
+            "globe",
+            "box",
+            "smile",
+            "drop",
+            "sun",
+            "moon",
+            "hand",
+            "tag",
+            "users",
+            "target",
+            "coffee",
+            "battery",
+            "wifi",
+            "flame",
+            "play",
+            "card",
+            "cash",
+            "map",
+            "mail"
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "order": {
+      "type": "object",
+      "description": "Order form (great for cash on delivery).",
+      "properties": {
+        "eyebrow": {
+          "type": "string",
+          "description": "Small label above the title."
+        },
+        "title": {
+          "type": "string",
+          "description": "Section title. **bold** allowed."
+        },
+        "subtitle": {
+          "type": "string",
+          "description": "Text under the title."
+        },
+        "action": {
+          "type": "string",
+          "enum": [
+            "whatsapp",
+            "endpoint",
+            "email"
+          ],
+          "description": "Where orders are sent."
+        },
+        "endpoint": {
+          "type": "string",
+          "description": "Form backend URL (Formspree, Getform, Basin, Google Apps Script…)."
+        },
+        "whatsapp": {
+          "type": "string",
+          "description": "Override business.whatsapp for orders."
+        },
+        "email": {
+          "type": "string",
+          "description": "Override business.email for orders."
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "name",
+                  "phone",
+                  "email",
+                  "address",
+                  "city",
+                  "quantity",
+                  "variant",
+                  "plan",
+                  "note"
+                ]
+              },
+              {
+                "type": "object",
+                "description": "",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "description": ""
+                  },
+                  "label": {
+                    "type": "string",
+                    "description": ""
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "text",
+                      "tel",
+                      "email",
+                      "textarea",
+                      "select",
+                      "number",
+                      "date",
+                      "url"
+                    ]
+                  },
+                  "required": {
+                    "type": "boolean"
+                  },
+                  "options": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": ""
+                  },
+                  "placeholder": {
+                    "type": "string",
+                    "description": ""
+                  }
+                },
+                "required": [
+                  "name"
+                ],
+                "additionalProperties": true
+              }
+            ]
+          },
+          "description": "Form fields."
+        },
+        "shipping": {
+          "type": [
+            "number",
+            "string"
+          ],
+          "description": "Delivery fee (0 = free)."
+        },
+        "shippingLabel": {
+          "type": "string",
+          "description": ""
+        },
+        "paymentNote": {
+          "type": "string",
+          "description": "e.g. \"Cash on delivery\"."
+        },
+        "perks": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "icon": {
+                    "type": "string",
+                    "description": "Icon name (check, x, arrow, truck, shield, leaf, star, heart, clock, gift, bolt, sparkle, award, lock, refresh, chat, phone, globe, box, smile, drop, sun, moon, hand, tag, users, target, coffee, battery, wifi, flame, play, card, cash, map, mail) or any emoji.",
+                    "examples": [
+                      "check",
+                      "x",
+                      "arrow",
+                      "truck",
+                      "shield",
+                      "leaf",
+                      "star",
+                      "heart",
+                      "clock",
+                      "gift",
+                      "bolt",
+                      "sparkle",
+                      "award",
+                      "lock",
+                      "refresh",
+                      "chat",
+                      "phone",
+                      "globe",
+                      "box",
+                      "smile",
+                      "drop",
+                      "sun",
+                      "moon",
+                      "hand",
+                      "tag",
+                      "users",
+                      "target",
+                      "coffee",
+                      "battery",
+                      "wifi",
+                      "flame",
+                      "play",
+                      "card",
+                      "cash",
+                      "map",
+                      "mail"
+                    ]
+                  },
+                  "text": {
+                    "type": "string",
+                    "description": ""
+                  }
+                },
+                "additionalProperties": true
+              }
+            ]
+          },
+          "description": ""
+        },
+        "submitText": {
+          "type": "string",
+          "description": ""
+        },
+        "successMessage": {
+          "type": "string",
+          "description": ""
+        },
+        "redirect": {
+          "type": "string",
+          "description": "Thank-you page URL."
+        },
+        "disclaimer": {
+          "type": "string",
+          "description": ""
+        }
+      },
+      "additionalProperties": true
+    },
+    "faq": {
+      "type": "object",
+      "description": "Frequently asked questions.",
+      "properties": {
+        "eyebrow": {
+          "type": "string",
+          "description": "Small label above the title."
+        },
+        "title": {
+          "type": "string",
+          "description": "Section title. **bold** allowed."
+        },
+        "subtitle": {
+          "type": "string",
+          "description": "Text under the title."
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "description": "",
+            "properties": {
+              "q": {
+                "type": "string",
+                "description": "Question"
+              },
+              "a": {
+                "type": "string",
+                "description": "Answer"
+              }
+            },
+            "required": [
+              "q",
+              "a"
+            ],
+            "additionalProperties": true
+          },
+          "description": ""
+        }
+      },
+      "additionalProperties": true
+    },
+    "finalCta": {
+      "type": "object",
+      "description": "Closing call to action band.",
+      "properties": {
+        "headline": {
+          "type": "string",
+          "description": ""
+        },
+        "subheadline": {
+          "type": "string",
+          "description": ""
+        },
+        "buttonText": {
+          "type": "string",
+          "description": ""
+        },
+        "note": {
+          "type": "string",
+          "description": ""
+        }
+      },
+      "additionalProperties": true
+    },
+    "footer": {
+      "type": "object",
+      "description": "Footer.",
+      "properties": {
+        "text": {
+          "type": "string",
+          "description": ""
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string",
+                "description": ""
+              },
+              "url": {
+                "type": "string",
+                "description": ""
+              }
+            },
+            "additionalProperties": true
+          },
+          "description": ""
+        },
+        "credit": {
+          "type": "boolean",
+          "description": "false hides the \"Built with\" credit."
+        }
+      },
+      "additionalProperties": true
+    },
+    "analytics": {
+      "type": "object",
+      "description": "Tracking (off by default).",
+      "properties": {
+        "ga4": {
+          "type": "string",
+          "description": "Google Analytics 4 id, \"G-XXXXXXX\"."
+        },
+        "metaPixel": {
+          "type": "string",
+          "description": "Meta (Facebook) Pixel id."
+        },
+        "tiktokPixel": {
+          "type": "string",
+          "description": "TikTok Pixel id."
+        },
+        "plausible": {
+          "type": "string",
+          "description": "Domain for Plausible."
+        }
+      },
+      "additionalProperties": true
+    },
+    "labels": {
+      "type": "object",
+      "description": "Translate any UI text.",
+      "properties": {
+        "orderNow": {
+          "type": "string",
+          "description": "Default: \"Order now\""
+        },
+        "learnMore": {
+          "type": "string",
+          "description": "Default: \"See how it works\""
+        },
+        "problemTitle": {
+          "type": "string",
+          "description": "Default: \"Sound familiar?\""
+        },
+        "featuresTitle": {
+          "type": "string",
+          "description": "Default: \"Why you will love it\""
+        },
+        "highlightsTitle": {
+          "type": "string",
+          "description": "Default: \"The details that matter\""
+        },
+        "videoTitle": {
+          "type": "string",
+          "description": "Default: \"See it in action\""
+        },
+        "galleryTitle": {
+          "type": "string",
+          "description": "Default: \"Take a closer look\""
+        },
+        "stepsTitle": {
+          "type": "string",
+          "description": "Default: \"How it works\""
+        },
+        "comparisonTitle": {
+          "type": "string",
+          "description": "Default: \"How we compare\""
+        },
+        "testimonialsTitle": {
+          "type": "string",
+          "description": "Default: \"What customers say\""
+        },
+        "pricingTitle": {
+          "type": "string",
+          "description": "Default: \"Choose your package\""
+        },
+        "guaranteeTitle": {
+          "type": "string",
+          "description": "Default: \"Our promise to you\""
+        },
+        "orderTitle": {
+          "type": "string",
+          "description": "Default: \"Place your order\""
+        },
+        "faqTitle": {
+          "type": "string",
+          "description": "Default: \"Frequently asked questions\""
+        },
+        "save": {
+          "type": "string",
+          "description": "Default: \"Save\""
+        },
+        "off": {
+          "type": "string",
+          "description": "Default: \"off\""
+        },
+        "subtotal": {
+          "type": "string",
+          "description": "Default: \"Subtotal\""
+        },
+        "shipping": {
+          "type": "string",
+          "description": "Default: \"Delivery\""
+        },
+        "total": {
+          "type": "string",
+          "description": "Default: \"Total\""
+        },
+        "free": {
+          "type": "string",
+          "description": "Default: \"Free\""
+        },
+        "submit": {
+          "type": "string",
+          "description": "Default: \"Confirm order\""
+        },
+        "submitWhatsapp": {
+          "type": "string",
+          "description": "Default: \"Send order on WhatsApp\""
+        },
+        "sending": {
+          "type": "string",
+          "description": "Default: \"Sending…\""
+        },
+        "orderSuccess": {
+          "type": "string",
+          "description": "Default: \"Thank you! We have received your order and will contact you shortly to confirm.\""
+        },
+        "orderError": {
+          "type": "string",
+          "description": "Default: \"Something went wrong. Please try again or contact us directly.\""
+        },
+        "chatWhatsapp": {
+          "type": "string",
+          "description": "Default: \"Chat with us on WhatsApp\""
+        },
+        "endsIn": {
+          "type": "string",
+          "description": "Default: \"Ends in\""
+        },
+        "days": {
+          "type": "string",
+          "description": "Default: \"d\""
+        },
+        "hours": {
+          "type": "string",
+          "description": "Default: \"h\""
+        },
+        "minutes": {
+          "type": "string",
+          "description": "Default: \"m\""
+        },
+        "seconds": {
+          "type": "string",
+          "description": "Default: \"s\""
+        },
+        "mostPopular": {
+          "type": "string",
+          "description": "Default: \"Most popular\""
+        },
+        "verified": {
+          "type": "string",
+          "description": "Default: \"Verified buyer\""
+        },
+        "reviews": {
+          "type": "string",
+          "description": "Default: \"reviews\""
+        },
+        "quantity": {
+          "type": "string",
+          "description": "Default: \"Quantity\""
+        },
+        "name": {
+          "type": "string",
+          "description": "Default: \"Full name\""
+        },
+        "phone": {
+          "type": "string",
+          "description": "Default: \"Phone number\""
+        },
+        "email": {
+          "type": "string",
+          "description": "Default: \"Email\""
+        },
+        "address": {
+          "type": "string",
+          "description": "Default: \"Delivery address\""
+        },
+        "city": {
+          "type": "string",
+          "description": "Default: \"City\""
+        },
+        "note": {
+          "type": "string",
+          "description": "Default: \"Notes (optional)\""
+        },
+        "variant": {
+          "type": "string",
+          "description": "Default: \"Option\""
+        },
+        "plan": {
+          "type": "string",
+          "description": "Default: \"Package\""
+        },
+        "close": {
+          "type": "string",
+          "description": "Default: \"Close\""
+        },
+        "playVideo": {
+          "type": "string",
+          "description": "Default: \"Play video\""
+        },
+        "us": {
+          "type": "string",
+          "description": "Default: \"Us\""
+        },
+        "others": {
+          "type": "string",
+          "description": "Default: \"Others\""
+        },
+        "rights": {
+          "type": "string",
+          "description": "Default: \"All rights reserved.\""
+        },
+        "navFeatures": {
+          "type": "string",
+          "description": "Default: \"Features\""
+        },
+        "navReviews": {
+          "type": "string",
+          "description": "Default: \"Reviews\""
+        },
+        "navPricing": {
+          "type": "string",
+          "description": "Default: \"Pricing\""
+        },
+        "navFaq": {
+          "type": "string",
+          "description": "Default: \"FAQ\""
+        },
+        "newOrder": {
+          "type": "string",
+          "description": "Default: \"New order\""
+        },
+        "requiredField": {
+          "type": "string",
+          "description": "Default: \"Please fill in\""
+        }
+      },
+      "additionalProperties": true
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "hero",
+          "trust",
+          "problem",
+          "features",
+          "highlights",
+          "video",
+          "gallery",
+          "steps",
+          "comparison",
+          "testimonials",
+          "pricing",
+          "guarantee",
+          "order",
+          "faq",
+          "finalCta"
+        ]
+      },
+      "description": "Which sections to show, in order."
+    },
+    "stickyBar": {
+      "type": "boolean",
+      "description": "Mobile sticky buy bar (default true)."
+    },
+    "floatingWhatsapp": {
+      "type": "boolean",
+      "description": "Floating WhatsApp chat button (default true when business.whatsapp is set)."
+    },
+    "headHtml": {
+      "type": "string",
+      "description": "Raw HTML added to <head> (trusted, your own code only)."
+    },
+    "bodyHtml": {
+      "type": "string",
+      "description": "Raw HTML added before </body> (trusted, your own code only)."
+    }
+  },
+  "additionalProperties": false
+}
