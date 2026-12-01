@@ -1,0 +1,94 @@
+{
+  "$schema": "../schema/product.schema.json",
+  "business": {
+    "name": "Lumen Skin",
+    "email": "hello@lumenskin.example",
+    "socials": { "instagram": "https://instagram.com/", "tiktok": "https://tiktok.com/" }
+  },
+  "product": {
+    "name": "GLOW Vitamin C Serum",
+    "tagline": "Brighter skin in 4 weeks",
+    "description": "A lightweight 15% vitamin C serum with hyaluronic acid for a brighter, more even-looking glow.",
+    "price": 29,
+    "compareAtPrice": 39,
+    "currency": "USD",
+    "images": ["assets/serum.svg"],
+    "brand": "Lumen Skin",
+    "sku": "LS-GLOW-30",
+    "rating": { "value": 4.8, "count": 1243 }
+  },
+  "theme": { "preset": "blush", "radius": "round" },
+  "seo": {
+    "title": "GLOW Vitamin C Serum | Lumen Skin",
+    "description": "15% vitamin C + hyaluronic acid serum for a brighter, more even-looking glow. Free shipping and a 30-day money-back guarantee.",
+    "url": "https://example.com/glow/"
+  },
+  "cta": { "type": "link", "url": "https://buy.stripe.com/test_example", "text": "Get my glow" },
+  "announcement": { "text": "Winter launch: 25% off + free shipping", "countdownTo": "2027-01-31T23:59:00Z" },
+  "hero": {
+    "eyebrow": "Dermatologist-designed formula",
+    "headline": "Wake up to **brighter, glowing** skin",
+    "subheadline": "15% vitamin C and hyaluronic acid in a silky, fast-absorbing serum. One drop each morning — that's the whole routine.",
+    "bullets": ["Visibly brighter skin in 4 weeks", "Fragrance-free and gentle", "Absorbs in seconds, no sticky feel"],
+    "note": "Free shipping · 30-day money-back guarantee"
+  },
+  "trust": {
+    "stats": [
+      { "value": "12,000+", "label": "bottles sold" },
+      { "value": "4.8/5", "label": "average rating" },
+      { "value": "30 days", "label": "money-back guarantee" },
+      { "value": "0%", "label": "fragrance & parabens" }
+    ]
+  },
+  "features": {
+    "eyebrow": "Why it works",
+    "title": "Everything your skin needs. Nothing it doesn't.",
+    "items": [
+      { "icon": "sun", "title": "15% vitamin C", "text": "A stable form of vitamin C that helps fade the look of dark spots." },
+      { "icon": "drop", "title": "Hyaluronic acid", "text": "Pulls in moisture so skin looks plump and smooth all day." },
+      { "icon": "leaf", "title": "Clean formula", "text": "Vegan, cruelty-free, no fragrance, no parabens." },
+      { "icon": "sparkle", "title": "Silky finish", "text": "Absorbs in seconds and layers perfectly under makeup and SPF." }
+    ]
+  },
+  "steps": {
+    "title": "Your 30-second routine",
+    "items": [
+      { "title": "Cleanse", "text": "Start with clean, dry skin in the morning." },
+      { "title": "3-4 drops", "text": "Press gently into face and neck." },
+      { "title": "Moisturise + SPF", "text": "Lock it in and protect your glow." }
+    ]
+  },
+  "testimonials": {
+    "title": "Real people, real glow",
+    "items": [
+      { "quote": "My dark spots from old breakouts are so much lighter after a month. I get compliments on my skin now!", "name": "Amara J.", "role": "Combination skin", "rating": 5, "verified": true },
+      { "quote": "Finally a vitamin C that doesn't sting or smell weird. Absorbs super fast.", "name": "Sofia R.", "role": "Sensitive skin", "rating": 5, "verified": true },
+      { "quote": "I've tried serums that cost 3× more. This one actually made a difference.", "name": "Priya K.", "role": "Dry skin", "rating": 5, "verified": true },
+      { "quote": "Glowy without being greasy. My bathroom shelf is officially simpler.", "name": "Hannah L.", "rating": 4, "verified": true }
+    ]
+  },
+  "pricing": {
+    "title": "Pick your glow",
+    "plans": [
+      { "name": "1 bottle", "price": 29, "compareAtPrice": 39, "features": ["30 ml — about 6 weeks", "Free shipping"], "url": "https://buy.stripe.com/test_example" },
+      { "name": "2 bottles", "price": 49, "compareAtPrice": 78, "highlight": true, "badge": "Most popular", "features": ["Best for a 3-month routine", "Free shipping", "Free cotton pouch"], "url": "https://buy.stripe.com/test_example" },
+      { "name": "3 bottles", "price": 69, "compareAtPrice": 117, "features": ["Share with a friend", "Free express shipping"], "url": "https://buy.stripe.com/test_example" }
+    ]
+  },
+  "guarantee": {
+    "title": "Love your skin or it's free",
+    "text": "Try GLOW for 30 days. If you don't love the results, email us and we'll refund every cent — even if the bottle is empty.",
+    "signature": "Maya, founder of Lumen Skin"
+  },
+  "faq": {
+    "items": [
+      { "q": "Is it suitable for sensitive skin?", "a": "Yes. It is fragrance-free and pH-balanced. As with any new product, we recommend a patch test first." },
+      { "q": "When will I see results?", "a": "Most customers notice a brighter look in 2-4 weeks of daily use." },
+      { "q": "Can I use it with retinol?", "a": "Yes — use GLOW in the morning and retinol at night." },
+      { "q": "How fast is shipping?", "a": "Orders ship within 1 business day. Delivery usually takes 3-5 days." },
+      { "q": "How does the guarantee work?", "a": "Email hello@lumenskin.example within 30 days of delivery for a full refund. No need to send the bottle back." }
+    ]
+  },
+  "finalCta": { "headline": "Your glow starts tomorrow morning", "subheadline": "Free shipping and a 30-day money-back guarantee." },
+  "footer": { "links": [{ "text": "Privacy", "url": "/privacy" }, { "text": "Terms", "url": "/terms" }] }
+}

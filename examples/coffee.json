@@ -1,0 +1,75 @@
+{
+  "$schema": "../schema/product.schema.json",
+  "business": {
+    "name": "Ember & Bean",
+    "email": "roast@emberandbean.example",
+    "address": "Dublin, Ireland",
+    "socials": { "instagram": "https://instagram.com/" }
+  },
+  "product": {
+    "name": "Sunrise — Ethiopia Yirgacheffe",
+    "tagline": "Small-batch light roast",
+    "description": "Bright, floral single-origin coffee with notes of jasmine, peach and honey. Roasted to order every Monday.",
+    "price": 16,
+    "currency": "EUR",
+    "images": ["assets/coffee.svg"],
+    "variants": ["Whole bean", "Ground — filter", "Ground — espresso"],
+    "variantLabel": "Grind"
+  },
+  "theme": { "preset": "sunset", "radius": "soft" },
+  "seo": {
+    "title": "Sunrise Ethiopia coffee | Ember & Bean",
+    "description": "Single-origin Ethiopian coffee roasted to order. Floral, bright and sweet. Delivered fresh across Ireland.",
+    "url": "https://example.com/sunrise/",
+    "locale": "en-IE"
+  },
+  "cta": { "type": "form", "text": "Order beans" },
+  "hero": {
+    "eyebrow": "Roasted to order every Monday",
+    "headline": "The morning cup you'll look forward to",
+    "subheadline": "Bright and floral with notes of **jasmine, peach and honey**. Roasted in small batches and shipped within 48 hours of roasting.",
+    "bullets": ["Single origin from Yirgacheffe, Ethiopia", "Roasted to order — never sits on a shelf", "Whole bean or ground for your brewer"],
+    "note": "Free delivery on 2+ bags"
+  },
+  "highlights": {
+    "title": "From one farm to your cup",
+    "items": [
+      { "eyebrow": "Origin", "title": "Grown at 2,000 m", "text": "High altitude slows the coffee cherries down, which creates the sweet, complex flavour Yirgacheffe is famous for.", "icon": "globe" },
+      { "eyebrow": "Roast", "title": "Light roast, big flavour", "text": "We roast lightly to keep the fruit and floral notes. Great as pour-over, AeroPress or cold brew.", "icon": "flame" }
+    ]
+  },
+  "steps": {
+    "title": "How it works",
+    "items": [
+      { "title": "Order by Sunday", "text": "Pick your grind and how many bags you want." },
+      { "title": "We roast Monday", "text": "Your beans are roasted fresh, just for you." },
+      { "title": "Brew by Wednesday", "text": "Delivered across Ireland within 2 days." }
+    ]
+  },
+  "pricing": {
+    "title": "Choose your bundle",
+    "plans": [
+      { "name": "1 bag", "price": 16, "features": ["250 g", "Delivery €4.50"] },
+      { "name": "2 bags", "price": 30, "compareAtPrice": 32, "highlight": true, "badge": "Free delivery", "features": ["2 × 250 g", "Free delivery"] },
+      { "name": "Monthly subscription", "price": 28, "period": "month", "features": ["2 bags every month", "Free delivery", "Pause or cancel anytime"] }
+    ]
+  },
+  "order": {
+    "title": "Order your coffee",
+    "subtitle": "We email you a payment link to confirm. No account needed.",
+    "action": "endpoint",
+    "endpoint": "https://formspree.io/f/your-form-id",
+    "fields": ["name", "email", "phone", "address", "quantity", "note"],
+    "paymentNote": "Pay securely by card via the link we email you.",
+    "perks": [{ "icon": "coffee", "text": "Roasted within 48h of shipping" }, { "icon": "truck", "text": "Delivered in 2 days" }]
+  },
+  "faq": {
+    "items": [
+      { "q": "What grind should I choose?", "a": "Whole bean keeps it freshest. Choose \"filter\" for pour-over, drip or AeroPress and \"espresso\" for espresso machines and moka pots." },
+      { "q": "When will my order arrive?", "a": "We roast on Monday and deliver within 2 days, so most orders arrive by Wednesday." },
+      { "q": "Can I cancel my subscription?", "a": "Yes — reply to any delivery email and we pause or cancel it. No fees." }
+    ]
+  },
+  "finalCta": { "headline": "Make tomorrow's coffee the best part of your morning" },
+  "footer": { "text": "Ember & Bean — a two-person roastery in Dublin." }
+}

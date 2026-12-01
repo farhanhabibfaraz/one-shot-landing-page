@@ -1,0 +1,76 @@
+{
+  "$schema": "../schema/product.schema.json",
+  "business": {
+    "name": "Forge Fitness",
+    "email": "coach@forgefitness.example",
+    "socials": { "youtube": "https://youtube.com/", "instagram": "https://instagram.com/" }
+  },
+  "product": {
+    "name": "30-Day Home Shred",
+    "tagline": "Get fit at home in 25 minutes a day",
+    "description": "A 30-day bodyweight program with follow-along videos, a printable plan and a simple meal guide. No gym, no equipment.",
+    "price": 19,
+    "compareAtPrice": 49,
+    "currency": "USD",
+    "images": ["assets/fitness-app.svg"]
+  },
+  "theme": { "preset": "midnight", "radius": "soft" },
+  "seo": {
+    "title": "30-Day Home Shred — no gym needed | Forge Fitness",
+    "description": "A 25-minute-a-day bodyweight program with follow-along videos and a meal guide. Instant access.",
+    "url": "https://example.com/shred/"
+  },
+  "cta": { "type": "link", "url": "https://gumroad.com/l/example", "text": "Start today" },
+  "hero": {
+    "eyebrow": "Instant digital access",
+    "headline": "Get fit at home in **25 minutes a day**",
+    "subheadline": "A simple 30-day plan with follow-along videos. No gym, no equipment, no guessing what to do next.",
+    "bullets": ["30 follow-along workout videos", "Works for beginners and intermediates", "Lifetime access on any device"],
+    "note": "One-time payment · Instant access · 14-day refund",
+    "chip": "No equipment",
+    "chipIcon": "bolt"
+  },
+  "problem": {
+    "title": "Sound familiar?",
+    "points": [
+      "You pay for a gym membership you never use",
+      "You start a random YouTube workout and quit after 3 days",
+      "You don't know if you're doing the right exercises"
+    ],
+    "solution": "Home Shred tells you **exactly** what to do every day — just press play."
+  },
+  "features": {
+    "title": "Everything you need, nothing you don't",
+    "items": [
+      { "icon": "play", "title": "30 follow-along videos", "text": "Press play and train with your coach. Every move is shown and explained." },
+      { "icon": "target", "title": "Progressive plan", "text": "Workouts get a little harder each week so you keep improving." },
+      { "icon": "card", "title": "Printable calendar", "text": "Tick off each day and watch your streak grow." },
+      { "icon": "heart", "title": "Simple meal guide", "text": "Easy, budget-friendly meals that support your training." }
+    ]
+  },
+  "highlights": {
+    "title": "Made for real, busy lives",
+    "items": [
+      { "title": "25 minutes. That's it.", "text": "Every workout fits into a lunch break. Warm-up and cool-down included.", "image": "assets/fitness-app.svg" },
+      { "title": "Train anywhere", "text": "Living room, hotel room or garden. All you need is space for a towel.", "icon": "globe" }
+    ]
+  },
+  "steps": {
+    "title": "Start in 2 minutes",
+    "items": [
+      { "title": "Get instant access", "text": "Pay once and the program lands in your inbox." },
+      { "title": "Press play on Day 1", "text": "Watch on your phone, laptop or TV." },
+      { "title": "Show up for 30 days", "text": "Follow the plan and feel the difference." }
+    ]
+  },
+  "guarantee": { "title": "14-day no-sweat refund", "text": "Try the first two weeks. If it's not for you, email us within 14 days and get a full refund." },
+  "faq": {
+    "items": [
+      { "q": "I'm a complete beginner. Is this for me?", "a": "Yes. Every exercise has an easier version shown on screen." },
+      { "q": "Do I need any equipment?", "a": "No. A towel or mat is nice to have, but not required." },
+      { "q": "How do I get access?", "a": "Right after payment you receive an email with your private link. Watch on any device." },
+      { "q": "Is it a subscription?", "a": "No. It's a one-time payment with lifetime access." }
+    ]
+  },
+  "finalCta": { "headline": "Day 1 is 25 minutes away", "subheadline": "One-time payment. Lifetime access. 14-day refund." }
+}

@@ -1,0 +1,111 @@
+{
+  "$schema": "../schema/product.schema.json",
+  "business": {
+    "name": "Bee Happy Farm",
+    "whatsapp": "+8801700000000",
+    "phone": "+880 1700-000000",
+    "email": "orders@beehappyfarm.example",
+    "address": "Khulna, Bangladesh",
+    "socials": { "facebook": "https://facebook.com/", "instagram": "https://instagram.com/" }
+  },
+  "product": {
+    "name": "Wild Forest Honey",
+    "tagline": "Raw honey from wild forest hives",
+    "description": "Unheated, unfiltered honey collected by hand from wild hives. Nothing added, nothing taken away.",
+    "price": 850,
+    "compareAtPrice": 1050,
+    "currency": "BDT",
+    "images": ["assets/honey-jar.svg"],
+    "stockNote": "Small harvest — limited jars this season"
+  },
+  "theme": { "preset": "earth", "radius": "round" },
+  "seo": {
+    "title": "Wild Forest Honey — 100% raw | Bee Happy Farm",
+    "description": "Raw, unheated wild forest honey delivered to your door. Cash on delivery all over the country.",
+    "url": "https://example.com/honey/",
+    "locale": "en-IN"
+  },
+  "cta": { "type": "form", "text": "Order now" },
+  "announcement": { "text": "🚚 Free delivery on 1 kg and bigger jars" },
+  "hero": {
+    "eyebrow": "New harvest just arrived",
+    "headline": "Real honey. **Straight from the forest.**",
+    "subheadline": "Thick, golden and full of flavour — raw honey the way nature made it. Never heated, never mixed with sugar syrup.",
+    "bullets": ["100% raw and unheated", "Hand-collected from wild hives", "Pay cash when it arrives"],
+    "note": "Cash on delivery · Delivery in 2-4 days",
+    "chip": "Hand-harvested",
+    "chipIcon": "leaf"
+  },
+  "trust": {
+    "badges": [
+      { "icon": "cash", "text": "Cash on delivery" },
+      { "icon": "truck", "text": "Nationwide delivery" },
+      { "icon": "leaf", "text": "No sugar, no syrup" },
+      { "icon": "refresh", "text": "7-day return" }
+    ]
+  },
+  "problem": {
+    "title": "Tired of \"honey\" that isn't really honey?",
+    "points": [
+      "Store-bought honey that tastes like sugar water",
+      "Labels that say \"pure\" but never tell you where it came from",
+      "Honey heated so much that the good stuff is gone"
+    ],
+    "solution": "Our honey goes from the hive to the jar — **and that's it.**"
+  },
+  "features": {
+    "eyebrow": "Why it's different",
+    "title": "Honey the way your grandparents knew it",
+    "items": [
+      { "icon": "leaf", "title": "Raw & unheated", "text": "We never heat or pasteurise, so the natural enzymes and aroma stay alive." },
+      { "icon": "hand", "title": "Collected by hand", "text": "Gathered from wild hives by experienced local honey collectors." },
+      { "icon": "drop", "title": "Thick & golden", "text": "Rich texture and deep flavour. It may crystallise in winter — that's a sign it's real." },
+      { "icon": "shield", "title": "Nothing added", "text": "No sugar, no syrup, no preservatives. One ingredient: honey." }
+    ]
+  },
+  "steps": {
+    "title": "Ordering takes 1 minute",
+    "items": [
+      { "title": "Fill in the form", "text": "Choose your jar size and tell us where to deliver." },
+      { "title": "We call to confirm", "text": "Our team confirms your order by phone or WhatsApp." },
+      { "title": "Pay on delivery", "text": "Receive your honey in 2-4 days and pay the delivery person." }
+    ]
+  },
+  "pricing": {
+    "title": "Choose your jar",
+    "subtitle": "Bigger jars, better value. Free delivery on 1 kg and above.",
+    "plans": [
+      { "name": "500 g jar", "price": 850, "compareAtPrice": 1050, "features": ["Perfect to try", "Glass jar", "Delivery charge applies"] },
+      { "name": "1 kg jar", "price": 1600, "compareAtPrice": 2100, "highlight": true, "badge": "Best value", "features": ["Most popular size", "Glass jar", "Free delivery"] },
+      { "name": "2 kg family pack", "price": 3000, "compareAtPrice": 4200, "features": ["2 × 1 kg jars", "Lasts the whole family", "Free delivery"] }
+    ]
+  },
+  "guarantee": {
+    "title": "7-day taste promise",
+    "text": "If the honey is not what we promised, tell us within 7 days of delivery and we will replace it or refund you.",
+    "icon": "shield"
+  },
+  "order": {
+    "title": "Place your order",
+    "subtitle": "No advance payment. We confirm every order before sending it.",
+    "action": "whatsapp",
+    "fields": ["name", "phone", "address", "quantity", "note"],
+    "shipping": 60,
+    "shippingLabel": "Delivery",
+    "paymentNote": "Cash on delivery — pay when you receive it.",
+    "perks": [{ "icon": "truck", "text": "Delivery in 2-4 days" }, { "icon": "chat", "text": "Order confirmed on WhatsApp" }]
+  },
+  "faq": {
+    "items": [
+      { "q": "Why did my honey crystallise?", "a": "Raw honey naturally crystallises in cool weather. Place the jar in warm (not hot) water and it turns liquid again." },
+      { "q": "How do I pay?", "a": "Cash on delivery. You pay the delivery person when the honey arrives." },
+      { "q": "How long does delivery take?", "a": "2-4 days in most areas. We confirm the exact time when we call you." },
+      { "q": "Can I return it?", "a": "Yes. If you are not satisfied, contact us within 7 days of delivery." }
+    ]
+  },
+  "finalCta": {
+    "headline": "Taste the difference of real honey",
+    "subheadline": "This season's harvest is small. Order your jar today."
+  },
+  "footer": { "text": "A small family farm. Thank you for supporting local honey collectors." }
+}

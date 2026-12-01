@@ -1,0 +1,83 @@
+{
+  "$schema": "../schema/product.schema.json",
+  "business": { "name": "Northlight Studio", "email": "support@northlight.example" },
+  "product": {
+    "name": "Halo LED Desk Lamp",
+    "tagline": "Eye-friendly light for long work days",
+    "description": "Flicker-free LED desk lamp with 5 color temperatures, a USB-C charging port and a memory function.",
+    "price": 79,
+    "compareAtPrice": 99,
+    "currency": "USD",
+    "images": ["assets/lamp.svg"],
+    "variants": ["Graphite", "Arctic white"],
+    "variantLabel": "Color"
+  },
+  "theme": { "preset": "ocean", "font": "grotesk", "radius": "soft" },
+  "seo": {
+    "title": "Halo LED Desk Lamp — flicker-free | Northlight",
+    "description": "A flicker-free LED desk lamp with 5 color modes, USB-C charging and auto-dimming. Free 2-day shipping.",
+    "url": "https://example.com/halo/"
+  },
+  "cta": { "type": "link", "url": "https://checkout.example.com/halo", "text": "Buy Halo" },
+  "hero": {
+    "eyebrow": "Designed for people who work late",
+    "headline": "Work late without the **tired eyes**",
+    "subheadline": "Halo spreads soft, flicker-free light across your whole desk — so you can focus for hours without squinting or headaches.",
+    "bullets": ["Flicker-free LED, no blue-light glare", "5 color modes + 10 brightness levels", "Charges your phone via USB-C"],
+    "note": "Free 2-day shipping · 2-year warranty"
+  },
+  "trust": {
+    "badges": [
+      { "icon": "truck", "text": "Free 2-day shipping" },
+      { "icon": "shield", "text": "2-year warranty" },
+      { "icon": "refresh", "text": "60-day returns" },
+      { "icon": "lock", "text": "Secure checkout" }
+    ]
+  },
+  "features": {
+    "title": "Small lamp. Big difference.",
+    "items": [
+      { "icon": "sun", "title": "Wide, even light", "text": "A 40 cm light bar covers your whole desk — no dark corners." },
+      { "icon": "moon", "title": "Warm to daylight", "text": "From cozy 2700K to crisp 6500K. Match the light to the task." },
+      { "icon": "battery", "title": "USB-C charging", "text": "A built-in 18W port keeps your phone topped up." },
+      { "icon": "bolt", "title": "Memory function", "text": "Turns on exactly the way you left it." },
+      { "icon": "clock", "title": "Auto-off timer", "text": "Shuts off after 45 minutes if you forget." },
+      { "icon": "sparkle", "title": "Touch controls", "text": "Slide to dim, tap to change color. No fiddly buttons." }
+    ]
+  },
+  "highlights": {
+    "title": "Built for real desks",
+    "items": [
+      { "title": "Light where you need it", "text": "The arm rotates 180° and the head tilts 90°, so you can light your keyboard, sketchbook or video calls.", "bullets": ["180° rotating arm", "90° tilting head", "Weighted, non-slip base"], "image": "assets/lamp.svg" },
+      { "title": "Easy on your eyes", "text": "A diffuser panel removes glare and hot spots. The light stays steady even on video — no flicker lines.", "icon": "smile" }
+    ]
+  },
+  "comparison": {
+    "title": "Halo vs. a regular desk lamp",
+    "columns": ["Halo", "Regular lamp"],
+    "rows": [
+      { "label": "Flicker-free", "values": [true, false] },
+      { "label": "Adjustable color temperature", "values": ["5 modes", "1"] },
+      { "label": "USB-C phone charging", "values": [true, false] },
+      { "label": "Auto-off timer", "values": [true, false] },
+      { "label": "Warranty", "values": ["2 years", "Usually 90 days"] }
+    ]
+  },
+  "pricing": {
+    "title": "One for you, one for them",
+    "plans": [
+      { "name": "Halo", "price": 79, "compareAtPrice": 99, "features": ["1 lamp", "Free 2-day shipping", "2-year warranty"], "url": "https://checkout.example.com/halo" },
+      { "name": "Halo Duo", "price": 139, "compareAtPrice": 198, "highlight": true, "badge": "Save $59", "features": ["2 lamps — any color", "Free 2-day shipping", "2-year warranty"], "url": "https://checkout.example.com/halo-duo" }
+    ]
+  },
+  "guarantee": { "title": "60 nights to decide", "text": "Use Halo for 60 days. If it doesn't make your desk better, send it back for a full refund. Return shipping is on us." },
+  "faq": {
+    "items": [
+      { "q": "Does it need batteries?", "a": "No. It plugs into any wall socket with the included adapter." },
+      { "q": "How long do the LEDs last?", "a": "The LEDs are rated for about 50,000 hours." },
+      { "q": "Can it clamp to my desk?", "a": "Halo has a weighted base. A clamp accessory is available on request." },
+      { "q": "Where do you ship?", "a": "We ship free within the US. International shipping is calculated at checkout." }
+    ]
+  },
+  "finalCta": { "headline": "Give your eyes a break tonight", "subheadline": "Free 2-day shipping · 60-day returns · 2-year warranty" }
+}
