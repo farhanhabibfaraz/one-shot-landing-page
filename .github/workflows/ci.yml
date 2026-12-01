@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [20, 22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Validate and build every example
+        run: |
+          for f in examples/*.json; do
+            node bin/oneshot.js validate "$f"
+            node bin/oneshot.js build "$f" -o "out/$(basename "$f" .json)"
+          done
+      - name: Generated files are up to date
+        run: |
+          npm run build:builder
+          npm run generate
+          git diff --exit-code -- dist schema prompts || (echo "::error::Generated files are stale. Run 'npm run build:builder && npm run generate' and commit." && exit 1)
