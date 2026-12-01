@@ -1,0 +1,26 @@
+# dependencies
+node_modules/
+
+# build output (the bundled builder in dist/ IS committed)
+dist/*
+!dist/oneshot-builder.html
+_site/
+out/
+public/
+*/dist/
+
+# logs & OS files
+npm-debug.log*
+.DS_Store
+Thumbs.db
+*.log
+
+# editors
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+
+# secrets
+.env
+.env.*

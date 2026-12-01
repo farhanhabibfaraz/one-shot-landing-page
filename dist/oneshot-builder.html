@@ -1,0 +1,2379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OneShot Landing Builder</title>
+<meta name="description" content="Build a high-converting product landing page in one shot. Free, open source, works offline. No sign-up.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23111827'/%3E%3Cpath d='M56 14 26 56h20l-4 30 32-44H54z' fill='%23facc15'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#f4f5f7;--panel:#ffffff;--ink:#111827;--muted:#6b7280;--line:#e5e7eb;--soft:#f3f4f6;--brand:#111827;--accent:#facc15;--ok:#059669;--warn:#b45309;--err:#dc2626;--focus:#2563eb;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b0d12;--panel:#14171f;--ink:#e8eaf0;--muted:#9aa1b1;--line:#262b36;--soft:#1b1f29;--brand:#e8eaf0;--ok:#34d399;--warn:#fbbf24;--err:#f87171;--focus:#60a5fa;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0b0d12;--panel:#14171f;--ink:#e8eaf0;--muted:#9aa1b1;--line:#262b36;--soft:#1b1f29;--brand:#e8eaf0;--ok:#34d399;--warn:#fbbf24;--err:#f87171;--focus:#60a5fa;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Inter,Arial,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.top{display:flex;align-items:center;gap:12px;height:56px;padding:0 16px;background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;letter-spacing:-.01em;white-space:nowrap}
+.logo i{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:#111827;color:#facc15;font-style:normal}
+.logo small{font-weight:600;color:var(--muted)}
+.spacer{flex:1}
+.btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:9px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-weight:600;white-space:nowrap;text-decoration:none}
+.btn:hover{background:var(--soft)}
+.btn.primary{background:var(--brand);color:var(--panel);border-color:var(--brand)}
+.btn.primary:hover{opacity:.9}
+.btn.block{width:100%;justify-content:center;height:42px}
+.btn.big{height:46px;font-size:15px}
+.btn.yellow{background:#facc15;color:#111827;border-color:#facc15}
+select.btn{padding-right:8px}
+.app{display:grid;grid-template-columns:minmax(340px,440px) 1fr;height:calc(100vh - 56px)}
+.side{display:flex;flex-direction:column;background:var(--panel);border-right:1px solid var(--line);min-height:0}
+.tabs{display:flex;gap:4px;padding:10px 12px 0;border-bottom:1px solid var(--line)}
+.tab{flex:1;padding:9px 6px 11px;border:0;background:none;cursor:pointer;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+.panes{flex:1;overflow:auto;min-height:0}
+.pane{padding:18px 18px 28px;display:none}
+.pane.on{display:block}
+.pane h2{font-size:17px;margin:0 0 4px;letter-spacing:-.01em}
+.pane p.hint{color:var(--muted);margin:0 0 16px}
+.f{display:grid;gap:5px;margin-bottom:12px}
+.f label{font-weight:600;font-size:13px}
+.f label small{font-weight:400;color:var(--muted)}
+.f input,.f select,.f textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:9px;padding:9px 11px}
+.f textarea{resize:vertical;min-height:70px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1.2fr 1.2fr .8fr;gap:10px}
+.seg{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.seg button{flex:1;border:0;background:var(--bg);padding:8px;cursor:pointer;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+.step{display:flex;gap:12px;margin:18px 0 8px;align-items:center}
+.step b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--panel);font-size:13px;flex:none}
+.step span{font-weight:700}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.links a{font-size:13px;color:var(--focus)}
+.swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.sw{border:2px solid var(--line);border-radius:12px;padding:8px;cursor:pointer;background:var(--bg);text-align:left}
+.sw[aria-pressed=true]{border-color:var(--ink)}
+.sw .dots{display:flex;gap:3px;margin-bottom:6px}
+.sw .dots i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.08)}
+.sw span{font-size:12px;font-weight:700;text-transform:capitalize}
+.color{display:flex;gap:8px;align-items:center}
+.color input[type=color]{width:42px;height:38px;padding:2px;border-radius:9px;border:1px solid var(--line);background:var(--bg)}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}
+.checks label{display:flex;gap:8px;align-items:center;font-weight:500;text-transform:capitalize}
+.mono{font:12.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace!important;min-height:58vh!important;white-space:pre;tab-size:2}
+.status{border-top:1px solid var(--line);padding:10px 14px;font-size:13px;max-height:30vh;overflow:auto;background:var(--panel)}
+.status summary{cursor:pointer;font-weight:700;list-style:none;display:flex;gap:10px;align-items:center}
+.status summary::-webkit-details-marker{display:none}
+.status ul{margin:8px 0 0;padding-left:18px}
+.status li{margin:3px 0}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:999px;font-weight:700;font-size:12px}
+.pill.ok{background:rgba(5,150,105,.12);color:var(--ok)}
+.pill.warn{background:rgba(180,83,9,.12);color:var(--warn)}
+.pill.err{background:rgba(220,38,38,.12);color:var(--err)}
+li.e{color:var(--err)}li.w{color:var(--warn)}
+.stage{display:flex;flex-direction:column;min-width:0;min-height:0}
+.stagebar{display:flex;gap:8px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--panel)}
+.stagebar .seg{width:auto}
+.stagebar .seg button{padding:6px 14px;white-space:nowrap}
+.canvas{flex:1;display:flex;justify-content:center;overflow:auto;padding:16px;min-height:0}
+.device{width:100%;height:100%;background:#fff;border-radius:12px;box-shadow:0 20px 50px -24px rgba(0,0,0,.35);overflow:hidden;transition:width .25s ease;border:1px solid var(--line)}
+.device.mobile{width:390px;max-width:100%;border-radius:28px;border:10px solid #111827}
+.device iframe{width:100%;height:100%;border:0;display:block;background:#fff}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;background:#111827;color:#fff;padding:10px 16px;border-radius:10px;font-weight:600;transition:all .25s ease;pointer-events:none;z-index:20}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.note{padding:12px 14px;border-radius:10px;background:var(--soft);color:var(--muted);font-size:13px;margin:14px 0}
+.note b{color:var(--ink)}
+.dropzone{border:1.5px dashed var(--line);border-radius:10px;padding:12px;text-align:center;color:var(--muted);cursor:pointer;background:var(--bg)}
+.dropzone img{max-height:90px;margin:0 auto 6px;border-radius:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:900px){.app{grid-template-columns:1fr;height:auto}.side{border-right:0}.panes{overflow:visible}.stage{height:85vh}.top .hide-sm{display:none}.mono{min-height:40vh!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="logo"><i>⚡</i>OneShot Landing <small>Builder</small></div>
+  <div class="spacer"></div>
+  <select class="btn hide-sm" id="example" aria-label="Load an example">
+    <option value="">Load example…</option>
+  </select>
+  <button class="btn hide-sm" id="import-btn" type="button">Import JSON</button>
+  <input type="file" id="import-file" accept=".json,application/json" hidden>
+  <button class="btn" id="dl-json" type="button" title="Save your editable config">Save JSON</button>
+  <button class="btn primary" id="dl-html" type="button">⬇ Download page</button>
+</header>
+
+<div class="app">
+  <aside class="side">
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-tab="quick">Quick start</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="ai">AI one-shot</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="design">Design</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="json">JSON</button>
+    </div>
+    <div class="panes">
+      <!-- QUICK START -->
+      <section class="pane on" id="pane-quick" role="tabpanel">
+        <h2>Your product in 2 minutes</h2>
+        <p class="hint">Fill in what you know, click <b>Generate</b>. Everything stays in your browser.</p>
+        <form id="quick">
+          <div class="row">
+            <div class="f"><label for="q-businessName">Business name</label><input id="q-businessName" name="businessName" placeholder="Bee Happy Farm" required></div>
+            <div class="f"><label for="q-productName">Product name</label><input id="q-productName" name="productName" placeholder="Wild Forest Honey" required></div>
+          </div>
+          <div class="f"><label for="q-pitch">One-line promise <small>— what does the customer get?</small></label><input id="q-pitch" name="pitch" placeholder="Pure raw honey, straight from the hive to your table"></div>
+          <div class="f"><label for="q-description">Short description</label><textarea id="q-description" name="description" rows="2" placeholder="Unheated, unfiltered honey from wildflower hives. Nothing added, nothing taken away."></textarea></div>
+          <div class="row3">
+            <div class="f"><label for="q-price">Price</label><input id="q-price" name="price" inputmode="decimal" placeholder="24"></div>
+            <div class="f"><label for="q-compareAtPrice">Old price <small>opt.</small></label><input id="q-compareAtPrice" name="compareAtPrice" inputmode="decimal" placeholder="30"></div>
+            <div class="f"><label for="q-currency">Currency</label><input id="q-currency" name="currency" value="USD" maxlength="3"></div>
+          </div>
+          <div class="f"><label for="q-audience">Who is it for?</label><input id="q-audience" name="audience" placeholder="families who want real, natural food"></div>
+          <div class="f"><label for="q-benefits">Top benefits <small>— one per line, "Title - detail"</small></label><textarea id="q-benefits" name="benefits" rows="4" placeholder="100% raw - never heated, so enzymes stay alive&#10;Lab tested - every batch checked for purity&#10;Delivered fresh - packed the day you order"></textarea></div>
+          <div class="f"><label>Product photo</label>
+            <div class="dropzone" id="drop" tabindex="0" role="button" aria-label="Upload product photo">Click or drop a photo here<br><small>or paste an image URL below</small></div>
+            <input id="q-image-file" type="file" accept="image/*" hidden>
+            <input id="q-imageUrl" name="imageUrl" placeholder="https://… (optional)">
+          </div>
+          <div class="f"><label>How do customers buy?</label>
+            <div class="seg" id="method">
+              <button type="button" data-v="whatsapp" aria-pressed="true">WhatsApp</button>
+              <button type="button" data-v="form" aria-pressed="false">Order form</button>
+              <button type="button" data-v="link" aria-pressed="false">Checkout link</button>
+              <button type="button" data-v="email" aria-pressed="false">Email</button>
+            </div>
+          </div>
+          <div class="f" id="f-checkout" hidden><label for="q-checkoutUrl">Checkout / payment link <small>Stripe, Shopify, Gumroad, PayPal…</small></label><input id="q-checkoutUrl" name="checkoutUrl" placeholder="https://buy.stripe.com/…"></div>
+          <div class="row">
+            <div class="f"><label for="q-whatsapp">WhatsApp <small>with country code</small></label><input id="q-whatsapp" name="whatsapp" placeholder="+8801712345678"></div>
+            <div class="f"><label for="q-email">Email</label><input id="q-email" name="email" type="email" placeholder="hello@yourshop.com"></div>
+          </div>
+          <div class="row">
+            <div class="f"><label for="q-deliveryNote">Delivery info</label><input id="q-deliveryNote" name="deliveryNote" placeholder="Free delivery in 2-3 days"></div>
+            <div class="f"><label for="q-guaranteeDays">Money-back days <small>opt.</small></label><input id="q-guaranteeDays" name="guaranteeDays" inputmode="numeric" placeholder="7"></div>
+          </div>
+          <div class="row" id="f-form-extra" hidden>
+            <div class="f"><label for="q-shipping">Delivery fee</label><input id="q-shipping" name="shipping" inputmode="decimal" placeholder="0"></div>
+            <div class="f"><label for="q-paymentNote">Payment note</label><input id="q-paymentNote" name="paymentNote" placeholder="Cash on delivery available"></div>
+          </div>
+          <button class="btn primary block big" type="submit">⚡ Generate my page</button>
+          <p class="note">Generating replaces your current page. Want pro-level copy? Use the <b>AI one-shot</b> tab — it works with any free AI chat.</p>
+        </form>
+      </section>
+
+      <!-- AI -->
+      <section class="pane" id="pane-ai" role="tabpanel">
+        <h2>AI one-shot</h2>
+        <p class="hint">Works with ChatGPT, Claude, Gemini, Copilot — any AI chat. No API key needed.</p>
+        <div class="step"><b>1</b><span>Describe your product</span></div>
+        <div class="f"><textarea id="brief" rows="8" placeholder="What it is, who it's for, price + currency, main benefits, how people buy (checkout link / WhatsApp number / cash on delivery), delivery time, return policy, and any REAL customer reviews (copy them word for word)."></textarea></div>
+        <div class="step"><b>2</b><span>Copy the prompt into an AI chat</span></div>
+        <button class="btn yellow block" id="copy-prompt" type="button">📋 Copy prompt</button>
+        <div class="links"><a href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude ↗</a><a href="https://chatgpt.com/" target="_blank" rel="noopener">Open ChatGPT ↗</a><a href="https://gemini.google.com/app" target="_blank" rel="noopener">Open Gemini ↗</a></div>
+        <div class="step"><b>3</b><span>Paste the AI's answer here</span></div>
+        <div class="f"><textarea id="ai-answer" rows="7" class="mono" style="min-height:140px!important" placeholder='{ "business": { … }, "product": { … }, … }'></textarea></div>
+        <button class="btn primary block" id="ai-import" type="button">✨ Build my page</button>
+        <p class="note"><b>Always review AI copy.</b> The prompt tells the AI never to invent reviews, numbers or guarantees — but check every claim before you publish.</p>
+      </section>
+
+      <!-- DESIGN -->
+      <section class="pane" id="pane-design" role="tabpanel">
+        <h2>Design</h2>
+        <p class="hint">Changes apply instantly to the preview.</p>
+        <div class="f"><label>Theme</label><div class="swatches" id="swatches"></div></div>
+        <div class="row">
+          <div class="f"><label for="d-font">Fonts</label><select id="d-font"></select></div>
+          <div class="f"><label>Corners</label><div class="seg" id="d-radius"><button type="button" data-v="sharp">Sharp</button><button type="button" data-v="soft">Soft</button><button type="button" data-v="round">Round</button></div></div>
+        </div>
+        <div class="row">
+          <div class="f"><label for="d-primary">Brand color</label><div class="color"><input type="color" id="d-primary"><button class="btn" type="button" data-reset="primary">Reset</button></div></div>
+          <div class="f"><label for="d-accent">Accent color</label><div class="color"><input type="color" id="d-accent"><button class="btn" type="button" data-reset="accent">Reset</button></div></div>
+        </div>
+        <div class="f"><label for="d-announce">Announcement bar</label><input id="d-announce" placeholder="🎉 Launch offer: 20% off this week"></div>
+        <div class="f"><label for="d-countdown">Offer ends <small>— real deadlines only</small></label><input id="d-countdown" type="datetime-local"></div>
+        <div class="f"><label>Sections</label><div class="checks" id="d-sections"></div></div>
+      </section>
+
+      <!-- JSON -->
+      <section class="pane" id="pane-json" role="tabpanel">
+        <h2>product.json</h2>
+        <p class="hint">Full control over every section. See <a href="https://github.com/farhanhabibfaraz/one-shot-landing-page/blob/main/docs/CONFIG.md" target="_blank" rel="noopener">the config reference</a>.</p>
+        <div class="f"><label for="json" class="sr">Config JSON</label><textarea id="json" class="mono" spellcheck="false"></textarea></div>
+      </section>
+    </div>
+    <details class="status" id="status"><summary id="status-sum"></summary><ul id="status-list"></ul></details>
+  </aside>
+
+  <main class="stage">
+    <div class="stagebar">
+      <div class="seg" id="device"><button type="button" data-v="desktop" aria-pressed="true">🖥 Desktop</button><button type="button" data-v="mobile" aria-pressed="false">📱 Mobile</button></div>
+      <div class="spacer"></div>
+      <button class="btn" id="open-tab" type="button">Open in new tab ↗</button>
+    </div>
+    <div class="canvas"><div class="device" id="frame-wrap"><iframe id="preview" title="Landing page preview"></iframe></div></div>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/*! OneShot Landing — MIT License — bundled from src/ by scripts/bundle.js. Do not edit by hand. */
+window.OneShot = (function () {
+'use strict';
+// ---- src/utils.js ----
+// Small, dependency-free helpers shared by the renderer, the validator and the
+// browser builder. Everything here must work in Node.js AND in the browser.
+
+const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+
+/** HTML-escape any value. `null`/`undefined` become an empty string. */
+function esc(value) {
+  if (value === null || value === undefined) return '';
+  return String(value).replace(/[&<>"']/g, (ch) => ESCAPES[ch]);
+}
+
+/**
+ * Escape text, then allow a tiny, safe subset of formatting:
+ *   **bold**, *italic*, and line breaks.
+ */
+function rich(value) {
+  return esc(value)
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/(^|[^*])\*(?!\s)(.+?)\*(?!\*)/g, '$1<em>$2</em>')
+    .replace(/\r?\n/g, '<br>');
+}
+
+const SAFE_SCHEME = /^(https?:|mailto:|tel:|sms:)/i;
+const SAFE_DATA_IMAGE = /^data:image\/(png|jpe?g|gif|webp|avif|svg\+xml);base64,[a-z0-9+/=\s]+$/i;
+
+/**
+ * Return the URL if it is safe to put in an href/src attribute, otherwise ''.
+ * Allows http(s), mailto, tel, sms, in-page anchors, relative paths and
+ * (optionally) base64 image data URLs. Blocks javascript:, vbscript:, etc.
+ */
+function safeUrl(url, { allowData = false } = {}) {
+  if (typeof url !== 'string') return '';
+  const u = url.trim();
+  if (!u) return '';
+  if (SAFE_SCHEME.test(u)) return u;
+  if (allowData && SAFE_DATA_IMAGE.test(u)) return u;
+  if (u.startsWith('#') || u.startsWith('/') || u.startsWith('./') || u.startsWith('../')) return u;
+  // Relative path such as "assets/photo.jpg": no scheme before the first slash.
+  const colon = u.indexOf(':');
+  const slash = u.indexOf('/');
+  if (colon === -1 || (slash !== -1 && slash < colon)) return u;
+  return '';
+}
+
+/** True when the string is a relative file path (an asset next to the config). */
+function isRelativeAsset(url) {
+  if (typeof url !== 'string' || !url.trim()) return false;
+  const u = url.trim();
+  if (u.startsWith('#') || u.startsWith('/') || u.startsWith('data:')) return false;
+  return !/^[a-z][a-z0-9+.-]*:/i.test(u);
+}
+
+/** Parse a price that may be a number or a string like "1,299.00". */
+function toNumber(value) {
+  if (typeof value === 'number') return Number.isFinite(value) ? value : NaN;
+  if (typeof value !== 'string') return NaN;
+  const cleaned = value.replace(/[^0-9.,-]/g, '');
+  if (!cleaned) return NaN;
+  // "1.299,00" (EU) vs "1,299.00" (US): treat the last separator as decimal.
+  const lastComma = cleaned.lastIndexOf(',');
+  const lastDot = cleaned.lastIndexOf('.');
+  let normalized = cleaned;
+  if (lastComma > lastDot) normalized = cleaned.replace(/\./g, '').replace(',', '.');
+  else normalized = cleaned.replace(/,/g, '');
+  const n = Number(normalized);
+  return Number.isFinite(n) ? n : NaN;
+}
+
+/** Format money with Intl; falls back gracefully for unknown currencies. */
+function formatMoney(amount, currency = 'USD', locale = 'en-US') {
+  const n = toNumber(amount);
+  if (Number.isNaN(n)) return amount == null ? '' : String(amount);
+  const whole = Number.isInteger(n);
+  try {
+    return new Intl.NumberFormat(locale || 'en-US', {
+      style: 'currency',
+      currency: (currency || 'USD').toUpperCase(),
+      minimumFractionDigits: whole ? 0 : 2,
+      maximumFractionDigits: whole ? 0 : 2,
+    }).format(n);
+  } catch {
+    return `${(currency || '').toUpperCase()} ${n.toLocaleString('en-US')}`.trim();
+  }
+}
+
+/** Percentage saved between a compare-at price and the real price. */
+function percentOff(price, compareAt) {
+  const p = toNumber(price);
+  const c = toNumber(compareAt);
+  if (!(c > 0) || !(p >= 0) || p >= c) return 0;
+  return Math.round(((c - p) / c) * 100);
+}
+
+function isHexColor(value) {
+  return typeof value === 'string' && /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(value.trim());
+}
+
+function hexToRgb(hex) {
+  let h = String(hex).trim().replace('#', '');
+  if (h.length === 3) h = h.split('').map((c) => c + c).join('');
+  const n = parseInt(h, 16);
+  return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+}
+
+function channelToHex(v) {
+  return Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0');
+}
+
+function rgbToHex({ r, g, b }) {
+  return `#${channelToHex(r)}${channelToHex(g)}${channelToHex(b)}`;
+}
+
+/** Mix two hex colors. weight = share of `a` (0..1). */
+function mixColors(a, b, weight = 0.5) {
+  const x = hexToRgb(a);
+  const y = hexToRgb(b);
+  return rgbToHex({
+    r: x.r * weight + y.r * (1 - weight),
+    g: x.g * weight + y.g * (1 - weight),
+    b: x.b * weight + y.b * (1 - weight),
+  });
+}
+
+function rgba(hex, alpha) {
+  const { r, g, b } = hexToRgb(hex);
+  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+}
+
+/** WCAG relative luminance. */
+function luminance(hex) {
+  const { r, g, b } = hexToRgb(hex);
+  const lin = [r, g, b].map((v) => {
+    const c = v / 255;
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2];
+}
+
+function contrastRatio(a, b) {
+  const la = luminance(a);
+  const lb = luminance(b);
+  return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+}
+
+/** Pick white or near-black text, whichever reads better on `bg`. */
+function readableOn(bg) {
+  return contrastRatio(bg, '#ffffff') >= contrastRatio(bg, '#111111') ? '#ffffff' : '#111111';
+}
+
+function slugify(value) {
+  return String(value || '')
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[̀-ͯ]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 60);
+}
+
+/** Keep only digits — WhatsApp wants the full international number, no "+". */
+function digitsOnly(value) {
+  return String(value || '').replace(/\D/g, '');
+}
+
+function whatsappLink(number, message = '') {
+  const n = digitsOnly(number);
+  if (!n) return '';
+  return `https://wa.me/${n}${message ? `?text=${encodeURIComponent(message)}` : ''}`;
+}
+
+/** Accepts a YouTube URL or a bare video id and returns the id. */
+function youtubeId(value) {
+  if (typeof value !== 'string') return '';
+  const v = value.trim();
+  if (/^[a-zA-Z0-9_-]{11}$/.test(v)) return v;
+  const m = v.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([a-zA-Z0-9_-]{11})/);
+  return m ? m[1] : '';
+}
+
+function initials(name) {
+  return String(name || '?')
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0].toUpperCase())
+    .join('');
+}
+
+function asArray(value) {
+  if (Array.isArray(value)) return value;
+  if (value === null || value === undefined || value === '') return [];
+  return [value];
+}
+
+function isPlainObject(value) {
+  return value !== null && typeof value === 'object' && !Array.isArray(value);
+}
+
+/** Deep merge for plain objects (arrays are replaced, not merged). */
+function deepMerge(base, override) {
+  if (!isPlainObject(base)) return override === undefined ? base : override;
+  const out = { ...base };
+  if (!isPlainObject(override)) return out;
+  for (const [key, val] of Object.entries(override)) {
+    out[key] = isPlainObject(val) && isPlainObject(base[key]) ? deepMerge(base[key], val) : val;
+  }
+  return out;
+}
+
+/** Pull the first JSON object out of an AI chat answer (handles ``` fences and chatter). */
+function extractJson(text) {
+  if (isPlainObject(text)) return text;
+  const raw = String(text || '').trim();
+  const fenced = raw.match(/```(?:json)?\s*([\s\S]*?)```/i);
+  const candidate = fenced ? fenced[1] : raw;
+  const start = candidate.indexOf('{');
+  const end = candidate.lastIndexOf('}');
+  if (start === -1 || end <= start) throw new Error('No JSON object found in the text.');
+  const slice = candidate.slice(start, end + 1);
+  try {
+    return JSON.parse(slice);
+  } catch (err) {
+    // Common AI mistakes: trailing commas and smart quotes.
+    const repaired = slice
+      .replace(/[“”]/g, '"')
+      .replace(/,\s*([}\]])/g, '$1');
+    try {
+      return JSON.parse(repaired);
+    } catch {
+      throw new Error(`The JSON could not be parsed: ${err.message}`);
+    }
+  }
+}
+
+// ---- src/themes.js ----
+
+
+/**
+ * Theme presets. Every preset is a complete palette; owners can override
+ * `primary`, `accent`, `background` and `text` from product.json.
+ */
+const THEMES = {
+  fresh: {
+    label: 'Fresh (green, natural, food & wellness)',
+    primary: '#15803d', accent: '#f59e0b', bg: '#f6faf4', surface: '#ffffff',
+    text: '#0f1f17', muted: '#4a5d51', border: '#dfe9dd', font: 'jakarta', dark: false,
+  },
+  sunset: {
+    label: 'Sunset (warm orange, food, coffee, lifestyle)',
+    primary: '#e2561b', accent: '#be123c', bg: '#fff8f2', surface: '#ffffff',
+    text: '#2a160b', muted: '#6b5446', border: '#f1e1d4', font: 'fraunces', dark: false,
+  },
+  ocean: {
+    label: 'Ocean (trustworthy blue, gadgets, services)',
+    primary: '#2563eb', accent: '#0891b2', bg: '#f5f8ff', surface: '#ffffff',
+    text: '#0b1630', muted: '#4b587a', border: '#dfe6f5', font: 'inter', dark: false,
+  },
+  blush: {
+    label: 'Blush (pink, beauty, skincare, fashion)',
+    primary: '#c0266d', accent: '#7c3aed', bg: '#fff6f9', surface: '#ffffff',
+    text: '#2b0f1d', muted: '#6d4a5b', border: '#f5dde7', font: 'playfair', dark: false,
+  },
+  earth: {
+    label: 'Earth (terracotta, handmade, home, organic)',
+    primary: '#9a3a12', accent: '#4d7c0f', bg: '#faf5ee', surface: '#fffdf9',
+    text: '#2b2118', muted: '#6b5a4a', border: '#ebdfcf', font: 'dmserif', dark: false,
+  },
+  mono: {
+    label: 'Mono (minimal black & white, design, tech)',
+    primary: '#111111', accent: '#e11d48', bg: '#ffffff', surface: '#f6f6f6',
+    text: '#111111', muted: '#555555', border: '#e6e6e6', font: 'grotesk', dark: false,
+  },
+  midnight: {
+    label: 'Midnight (dark violet, digital products, fitness, gaming)',
+    primary: '#8b5cf6', accent: '#22d3ee', bg: '#0b0b14', surface: '#151522',
+    text: '#ececf5', muted: '#a3a3ba', border: '#26263a', font: 'grotesk', dark: true,
+  },
+  gold: {
+    label: 'Gold (dark luxury, jewelry, perfume, premium)',
+    primary: '#d4a24c', accent: '#f0dcb4', bg: '#0f0d0a', surface: '#1a1712',
+    text: '#f3ece0', muted: '#b5a993', border: '#2e2920', font: 'playfair', dark: true,
+  },
+};
+
+/** Google Font pairs. `system` uses no web font at all (fastest). */
+const FONT_PAIRS = {
+  inter: { label: 'Inter (clean, modern)', heading: 'Inter', body: 'Inter', headingWeight: 800, families: ['Inter:wght@400;500;600;700;800'] },
+  jakarta: { label: 'Plus Jakarta Sans (friendly)', heading: 'Plus Jakarta Sans', body: 'Plus Jakarta Sans', headingWeight: 800, families: ['Plus+Jakarta+Sans:wght@400;500;600;700;800'] },
+  fraunces: { label: 'Fraunces + Inter (warm, editorial)', heading: 'Fraunces', body: 'Inter', headingWeight: 700, families: ['Fraunces:opsz,wght@9..144,600;9..144,700', 'Inter:wght@400;500;600;700'] },
+  playfair: { label: 'Playfair Display + Lato (elegant)', heading: 'Playfair Display', body: 'Lato', headingWeight: 700, families: ['Playfair+Display:wght@600;700', 'Lato:wght@400;700'] },
+  dmserif: { label: 'DM Serif Display + DM Sans (crafted)', heading: 'DM Serif Display', body: 'DM Sans', headingWeight: 400, families: ['DM+Serif+Display', 'DM+Sans:wght@400;500;700'] },
+  grotesk: { label: 'Space Grotesk + Inter (bold, techy)', heading: 'Space Grotesk', body: 'Inter', headingWeight: 700, families: ['Space+Grotesk:wght@500;700', 'Inter:wght@400;500;600;700'] },
+  outfit: { label: 'Outfit (geometric, playful)', heading: 'Outfit', body: 'Outfit', headingWeight: 800, families: ['Outfit:wght@400;500;600;700;800'] },
+  system: { label: 'System fonts (fastest, no download)', heading: '', body: '', headingWeight: 800, families: [] },
+};
+
+const RADII = {
+  sharp: { card: '4px', button: '4px', image: '4px' },
+  soft: { card: '14px', button: '10px', image: '16px' },
+  round: { card: '24px', button: '999px', image: '28px' },
+};
+
+const SYSTEM_STACK = 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif';
+
+function fontStack(name) {
+  if (!name) return SYSTEM_STACK;
+  const serif = /serif|playfair|fraunces/i.test(name) && !/sans/i.test(name);
+  return `"${name}", ${serif ? 'Georgia, "Times New Roman", serif' : SYSTEM_STACK}`;
+}
+
+/** Resolve the `theme` block of a config into concrete CSS design tokens. */
+function resolveTheme(themeConfig = {}) {
+  const cfg = themeConfig || {};
+  const preset = THEMES[cfg.preset] || THEMES.fresh;
+  const pick = (key, fallback) => (isHexColor(cfg[key]) ? cfg[key].trim() : fallback);
+
+  const primary = pick('primary', preset.primary);
+  const accent = pick('accent', preset.accent);
+  const bg = pick('background', preset.bg);
+  const text = pick('text', preset.text);
+  const dark = cfg.background ? luminance(bg) < 0.2 : preset.dark;
+  const surface = cfg.background ? (dark ? mixColors(bg, '#ffffff', 0.92) : '#ffffff') : preset.surface;
+  const border = cfg.background ? mixColors(bg, text, 0.88) : preset.border;
+  const muted = cfg.text ? mixColors(text, bg, 0.68) : preset.muted;
+
+  const fontKey = FONT_PAIRS[cfg.font] ? cfg.font : preset.font;
+  const fonts = FONT_PAIRS[fontKey];
+  const radius = RADII[cfg.radius] || RADII.soft;
+
+  return {
+    preset: THEMES[cfg.preset] ? cfg.preset : 'fresh',
+    dark,
+    primary,
+    onPrimary: readableOn(primary),
+    primarySoft: dark ? rgba(primary, 0.16) : mixColors(primary, '#ffffff', 0.1),
+    primaryShadow: rgba(primary, dark ? 0.45 : 0.35),
+    accent,
+    onAccent: readableOn(accent),
+    bg,
+    surface,
+    alt: dark ? mixColors(bg, '#ffffff', 0.96) : mixColors(bg, primary, 0.965),
+    text,
+    muted,
+    border,
+    star: '#f5b301',
+    headingFont: fontStack(fonts.heading),
+    bodyFont: fontStack(fonts.body),
+    headingWeight: fonts.headingWeight,
+    fontFamilies: fonts.families,
+    radius,
+  };
+}
+
+function googleFontsHref(theme) {
+  if (!theme.fontFamilies || theme.fontFamilies.length === 0) return '';
+  return `https://fonts.googleapis.com/css2?${theme.fontFamilies.map((f) => `family=${f}`).join('&')}&display=swap`;
+}
+
+// ---- src/icons.js ----
+// Tiny inline SVG icon set (stroke icons, 24x24, currentColor).
+// Use the name in product.json, e.g. { "icon": "truck" } — or any emoji.
+
+const ICONS = {
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  x: '<path d="M18 6 6 18M6 6l12 12"/>',
+  arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  truck: '<path d="M2 6h12v10H2z"/><path d="M14 9h4.5L22 12.5V16h-8z"/><circle cx="6.5" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/>',
+  shield: '<path d="M12 3 20 6v6c0 5-3.4 8.2-8 9-4.6-.8-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/>',
+  leaf: '<path d="M5 20c0-9 6-15 15-15 0 9-6 15-15 15z"/><path d="M5 20 14 11"/>',
+  star: '<path d="m12 3 2.8 5.8 6.2.8-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.8z"/>',
+  heart: '<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  gift: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12"/><path d="M12 8C10.5 4.5 6.5 4 6.5 6.3 6.5 8 9.5 8 12 8c2.5 0 5.5 0 5.5-1.7C17.5 4 13.5 4.5 12 8z"/>',
+  bolt: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+  sparkle: '<path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15v4M17 17h4"/>',
+  award: '<circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/>',
+  lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  refresh: '<path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4"/>',
+  chat: '<path d="M21 12a8.5 8.5 0 0 1-12.4 7.5L3 21l1.5-5.4A8.5 8.5 0 1 1 21 12z"/>',
+  phone: '<path d="M5 3.5h3.5l2 5-2.5 1.6a11 11 0 0 0 5.9 5.9l1.6-2.5 5 2V19a2 2 0 0 1-2 2A17 17 0 0 1 3 5.5a2 2 0 0 1 2-2z"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  box: '<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>',
+  smile: '<circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9.5h.01M15 9.5h.01"/>',
+  drop: '<path d="M12 3s6.5 7 6.5 11.5a6.5 6.5 0 0 1-13 0C5.5 10 12 3 12 3z"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  moon: '<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4 7 7 0 0 0 20 14.5z"/>',
+  hand: '<path d="M7 11V5.5a1.5 1.5 0 0 1 3 0V11M10 10V4.5a1.5 1.5 0 0 1 3 0V10M13 10V5.5a1.5 1.5 0 0 1 3 0V12M16 9.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-.5a7 7 0 0 1-5.6-2.8L3.5 15a1.5 1.5 0 0 1 2.3-2L7 14.3V11"/>',
+  tag: '<path d="M3 12V3h9l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
+  users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14a6.5 6.5 0 0 1 3.5 6"/>',
+  target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+  coffee: '<path d="M4 8h13v6a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 2v3M12 2v3"/>',
+  battery: '<rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 11v2M6 10v4M10 10v4"/>',
+  wifi: '<path d="M2 8.5a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0M12 19h.01"/>',
+  flame: '<path d="M12 21a6 6 0 0 0 6-6c0-4-3-6-4-10-2 2-3 4-3 6-1-1-1.5-2-1.5-3C7 10 6 12.5 6 15a6 6 0 0 0 6 6z"/>',
+  play: '<path d="M7 4v16l13-8z"/>',
+  card: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>',
+  cash: '<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 12h.01M18 12h.01"/>',
+  map: '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+};
+
+/** Render an icon by name; unknown names are treated as text (emoji). */
+function icon(name, { size = 24, className = 'ico', strokeWidth = 2, fill = false } = {}) {
+  const paths = ICONS[name];
+  if (!paths) return '';
+  const fillAttr = fill ? 'currentColor' : 'none';
+  return `<svg class="${className}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="${fillAttr}" stroke="currentColor" stroke-width="${strokeWidth}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+}
+
+const ICON_NAMES = Object.keys(ICONS);
+
+// ---- src/render.js ----
+
+
+
+
+const VERSION = '1.0.0';
+
+/** Every visible UI string. Override any of them with `labels` in product.json (great for translations). */
+const DEFAULT_LABELS = {
+  orderNow: 'Order now',
+  learnMore: 'See how it works',
+  problemTitle: 'Sound familiar?',
+  featuresTitle: 'Why you will love it',
+  highlightsTitle: 'The details that matter',
+  videoTitle: 'See it in action',
+  galleryTitle: 'Take a closer look',
+  stepsTitle: 'How it works',
+  comparisonTitle: 'How we compare',
+  testimonialsTitle: 'What customers say',
+  pricingTitle: 'Choose your package',
+  guaranteeTitle: 'Our promise to you',
+  orderTitle: 'Place your order',
+  faqTitle: 'Frequently asked questions',
+  save: 'Save',
+  off: 'off',
+  subtotal: 'Subtotal',
+  shipping: 'Delivery',
+  total: 'Total',
+  free: 'Free',
+  submit: 'Confirm order',
+  submitWhatsapp: 'Send order on WhatsApp',
+  sending: 'Sending…',
+  orderSuccess: 'Thank you! We have received your order and will contact you shortly to confirm.',
+  orderError: 'Something went wrong. Please try again or contact us directly.',
+  chatWhatsapp: 'Chat with us on WhatsApp',
+  endsIn: 'Ends in',
+  days: 'd',
+  hours: 'h',
+  minutes: 'm',
+  seconds: 's',
+  mostPopular: 'Most popular',
+  verified: 'Verified buyer',
+  reviews: 'reviews',
+  quantity: 'Quantity',
+  name: 'Full name',
+  phone: 'Phone number',
+  email: 'Email',
+  address: 'Delivery address',
+  city: 'City',
+  note: 'Notes (optional)',
+  variant: 'Option',
+  plan: 'Package',
+  close: 'Close',
+  playVideo: 'Play video',
+  us: 'Us',
+  others: 'Others',
+  rights: 'All rights reserved.',
+  navFeatures: 'Features',
+  navReviews: 'Reviews',
+  navPricing: 'Pricing',
+  navFaq: 'FAQ',
+  newOrder: 'New order',
+  requiredField: 'Please fill in',
+};
+
+const DEFAULT_SECTION_ORDER = [
+  'hero', 'trust', 'problem', 'features', 'highlights', 'video', 'gallery', 'steps',
+  'comparison', 'testimonials', 'pricing', 'guarantee', 'order', 'faq', 'finalCta',
+];
+
+const RTL_LANGS = ['ar', 'he', 'fa', 'ur', 'ps', 'sd', 'ug', 'yi', 'dv'];
+
+// ---------------------------------------------------------------------------
+// Config normalisation
+// ---------------------------------------------------------------------------
+
+/** Fill in defaults so every renderer function can rely on the shape. */
+function normalizeConfig(input) {
+  const raw = isPlainObject(input) ? input : {};
+  const business = isPlainObject(raw.business) ? raw.business : {};
+  const product = isPlainObject(raw.product) ? raw.product : {};
+  const seo = isPlainObject(raw.seo) ? raw.seo : {};
+  const lang = seo.lang || 'en';
+  return {
+    ...raw,
+    business: { name: 'My Business', ...business },
+    product: {
+      name: 'My Product',
+      currency: 'USD',
+      availability: 'InStock',
+      ...product,
+      currency: String(product.currency || 'USD').toUpperCase(),
+      images: asArray(product.images),
+      variants: asArray(product.variants),
+    },
+    seo: {
+      ...seo,
+      lang,
+      dir: seo.dir || (RTL_LANGS.includes(String(lang).slice(0, 2)) ? 'rtl' : 'ltr'),
+      locale: seo.locale || raw.locale || 'en-US',
+    },
+    cta: isPlainObject(raw.cta) ? raw.cta : {},
+    theme: isPlainObject(raw.theme) ? raw.theme : {},
+    labels: { ...DEFAULT_LABELS, ...(isPlainObject(raw.labels) ? raw.labels : {}) },
+    sections: Array.isArray(raw.sections) && raw.sections.length ? raw.sections : DEFAULT_SECTION_ORDER,
+  };
+}
+
+/** Work out where the main call-to-action goes. */
+function resolveCta(c) {
+  const cta = c.cta || {};
+  const b = c.business || {};
+  const L = c.labels || DEFAULT_LABELS;
+  let type = cta.type;
+  if (!type) {
+    if (isPlainObject(c.order)) type = 'form';
+    else if (cta.url) type = 'link';
+    else if (b.whatsapp) type = 'whatsapp';
+    else if (b.email) type = 'email';
+    else type = 'none';
+  }
+  const message = cta.message || `Hi ${b.name || ''}! I would like to order ${c.product?.name || 'your product'}.`;
+  let href = '';
+  switch (type) {
+    case 'link':
+    case 'messenger':
+      href = safeUrl(cta.url);
+      break;
+    case 'whatsapp':
+      href = whatsappLink(cta.whatsapp || b.whatsapp, message);
+      break;
+    case 'form':
+      href = '#order';
+      break;
+    case 'phone': {
+      const tel = String(cta.phone || b.phone || '').replace(/[^\d+]/g, '');
+      href = tel ? `tel:${tel}` : '';
+      break;
+    }
+    case 'email': {
+      const mail = cta.email || b.email;
+      href = mail ? `mailto:${mail}?subject=${encodeURIComponent(`Order: ${c.product?.name || ''}`)}` : '';
+      break;
+    }
+    default:
+      href = '';
+  }
+  if (!href) href = isPlainObject(c.order) ? '#order' : '#top';
+  return {
+    type,
+    href,
+    text: cta.text || (type === 'whatsapp' ? L.orderNow : L.orderNow),
+    external: /^https?:/i.test(href),
+    secondaryText: cta.secondaryText === '' ? '' : cta.secondaryText || L.learnMore,
+    secondaryHref: safeUrl(cta.secondaryUrl) || '#features',
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Small render helpers
+// ---------------------------------------------------------------------------
+
+function linkAttrs(href, track = 'cta') {
+  const ext = /^https?:/i.test(href);
+  return `href="${esc(href)}"${ext ? ' target="_blank" rel="noopener"' : ''} data-track="${esc(track)}"`;
+}
+
+function iconOrEmoji(name, cls = 'ico') {
+  if (!name) return icon('check', { className: cls });
+  const svg = icon(String(name), { className: cls });
+  return svg || `<span class="emoji" aria-hidden="true">${esc(name)}</span>`;
+}
+
+function stars(value = 5, size = 18) {
+  const v = Math.max(0, Math.min(5, Number(value) || 0));
+  let out = '';
+  for (let i = 1; i <= 5; i += 1) {
+    const on = v >= i - 0.25;
+    out += icon('star', { size, className: on ? 'star on' : 'star', fill: on, strokeWidth: 1.5 });
+  }
+  return `<span class="stars" role="img" aria-label="${esc(v)} out of 5 stars">${out}</span>`;
+}
+
+function img(src, alt, { cls = '', eager = false, sizes = '' } = {}) {
+  const url = safeUrl(src, { allowData: true });
+  if (!url) return '';
+  return `<img src="${esc(url)}" alt="${esc(alt || '')}"${cls ? ` class="${cls}"` : ''} ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"${sizes ? ` sizes="${esc(sizes)}"` : ''}>`;
+}
+
+function imageSrc(item) {
+  if (!item) return '';
+  return typeof item === 'string' ? item : item.src || item.url || '';
+}
+
+function imageAlt(item, fallback) {
+  if (item && typeof item === 'object' && item.alt) return item.alt;
+  return fallback;
+}
+
+function sectionHead(eyebrow, title, subtitle) {
+  if (!title && !subtitle && !eyebrow) return '';
+  return `<div class="head reveal">${eyebrow ? `<span class="eyebrow">${esc(eyebrow)}</span>` : ''}${title ? `<h2>${rich(title)}</h2>` : ''}${subtitle ? `<p>${rich(subtitle)}</p>` : ''}</div>`;
+}
+
+function money(c, amount) {
+  return formatMoney(amount, c.product.currency, c.seo.locale);
+}
+
+function priceBlock(c, price, compareAt, { large = false } = {}) {
+  if (price === undefined || price === null || price === '') return '';
+  const off = percentOff(price, compareAt);
+  return `<div class="price${large ? ' price-lg' : ''}"><span class="price-now">${esc(money(c, price))}</span>${off ? `<s class="price-was">${esc(money(c, compareAt))}</s><span class="save">${esc(c.labels.save)} ${off}%</span>` : ''}</div>`;
+}
+
+function heroArt(c, t) {
+  const hero = c.hero || {};
+  const src = hero.image || imageSrc(c.product.images[0]);
+  const rating = c.product.rating;
+  const off = percentOff(c.product.price, c.product.compareAtPrice);
+  const chips = [];
+  if (rating && rating.value) {
+    chips.push(`<div class="chip chip-a">${icon('star', { size: 16, fill: true, className: 'star on' })}<b>${esc(rating.value)}</b>${rating.count ? `<span>${esc(Number(rating.count).toLocaleString('en-US'))} ${esc(c.labels.reviews)}</span>` : ''}</div>`);
+  }
+  if (off) chips.push(`<div class="chip chip-b"><b>-${off}%</b><span>${esc(c.labels.off)}</span></div>`);
+  if (hero.chip) chips.push(`<div class="chip chip-c">${iconOrEmoji(hero.chipIcon || 'sparkle', 'ico ico-sm')}<span>${esc(hero.chip)}</span></div>`);
+
+  let media;
+  if (src && safeUrl(src, { allowData: true })) {
+    media = img(src, hero.imageAlt || imageAlt(c.product.images[0], c.product.name), { cls: 'hero-img', eager: true });
+  } else {
+    const label = hero.emoji ? `<span class="art-emoji">${esc(hero.emoji)}</span>` : `<span class="art-initials">${esc(initials(c.product.name))}</span>`;
+    media = `<div class="hero-art" role="img" aria-label="${esc(c.product.name)}">${label}<span class="art-name">${esc(c.product.name)}</span></div>`;
+  }
+  return `<div class="hero-media reveal"><div class="blob" aria-hidden="true"></div><div class="frame">${media}</div>${chips.join('')}</div>`;
+}
+
+// ---------------------------------------------------------------------------
+// Sections
+// ---------------------------------------------------------------------------
+
+function renderAnnouncement(c) {
+  const a = c.announcement;
+  if (!a || (!a.text && !a.countdownTo)) return '';
+  const deadline = a.countdownTo ? Date.parse(a.countdownTo) : NaN;
+  const countdown = Number.isFinite(deadline)
+    ? ` <span class="countdown" data-deadline="${deadline}"><span class="cd-label">${esc(c.labels.endsIn)}</span> <b data-cd>--</b></span>`
+    : '';
+  const inner = `${a.text ? `<span>${rich(a.text)}</span>` : ''}${countdown}`;
+  const link = safeUrl(a.url);
+  return `<div class="announce" role="note">${link ? `<a ${linkAttrs(link, 'announcement')}>${inner}</a>` : inner}</div>`;
+}
+
+function renderHeader(c, cta, present) {
+  const b = c.business;
+  const L = c.labels;
+  const logo = safeUrl(b.logo, { allowData: true });
+  const brand = logo
+    ? `<img src="${esc(logo)}" alt="${esc(b.name)}" class="logo" height="36">`
+    : `<span class="logo-mark" aria-hidden="true">${esc(initials(b.name))}</span><span class="logo-text">${esc(b.name)}</span>`;
+  const nav = [
+    present.has('features') && ['#features', L.navFeatures],
+    present.has('testimonials') && ['#reviews', L.navReviews],
+    present.has('pricing') && ['#pricing', L.navPricing],
+    present.has('faq') && ['#faq', L.navFaq],
+  ].filter(Boolean);
+  return `<header class="site-header"><div class="wrap bar"><a href="#top" class="brand">${brand}</a>${nav.length ? `<nav class="nav" aria-label="Sections">${nav.map(([h, t]) => `<a href="${h}">${esc(t)}</a>`).join('')}</nav>` : ''}<a class="btn btn-sm" ${linkAttrs(cta.href, 'header_cta')}>${esc(cta.text)}</a></div></header>`;
+}
+
+function renderHero(c, cta) {
+  const h = c.hero || {};
+  const p = c.product;
+  const headline = h.headline || p.tagline || p.name;
+  const bullets = asArray(h.bullets);
+  const rating = p.rating;
+  return `<section class="hero" id="top"><div class="wrap hero-grid"><div class="hero-copy reveal">
+${h.eyebrow ? `<span class="pill">${iconOrEmoji(h.eyebrowIcon || 'sparkle', 'ico ico-sm')}${esc(h.eyebrow)}</span>` : ''}
+<h1>${rich(headline)}</h1>
+${h.subheadline || p.description ? `<p class="lead">${rich(h.subheadline || p.description)}</p>` : ''}
+${bullets.length ? `<ul class="ticks">${bullets.map((x) => `<li>${icon('check', { size: 18, strokeWidth: 3 })}<span>${rich(x)}</span></li>`).join('')}</ul>` : ''}
+${h.showPrice === false ? '' : priceBlock(c, p.price, p.compareAtPrice, { large: true })}
+${p.stockNote ? `<p class="stock">${icon('flame', { size: 16 })} ${esc(p.stockNote)}</p>` : ''}
+<div class="actions"><a class="btn btn-lg" id="hero-cta" ${linkAttrs(cta.href, 'hero_cta')}>${esc(cta.text)} ${icon('arrow', { size: 18, strokeWidth: 2.5 })}</a>${cta.secondaryText ? `<a class="btn btn-ghost btn-lg" href="${esc(cta.secondaryHref)}">${esc(cta.secondaryText)}</a>` : ''}</div>
+${h.note ? `<p class="micro">${rich(h.note)}</p>` : ''}
+${rating && rating.value ? `<div class="rating-line">${stars(rating.value)}<span><b>${esc(rating.value)}/5</b>${rating.count ? ` · ${esc(Number(rating.count).toLocaleString('en-US'))} ${esc(c.labels.reviews)}` : ''}</span></div>` : ''}
+</div>${heroArt(c)}</div></section>`;
+}
+
+function renderTrust(c) {
+  const t = c.trust;
+  if (!t) return '';
+  const stats = asArray(t.stats);
+  const logos = asArray(t.logos);
+  const badges = asArray(t.badges);
+  if (!stats.length && !logos.length && !badges.length) return '';
+  return `<section class="trust" aria-label="Why customers trust us"><div class="wrap">
+${badges.length ? `<ul class="badges reveal">${badges.map((b) => `<li>${iconOrEmoji(b.icon || 'check')}<span>${esc(b.text || b)}</span></li>`).join('')}</ul>` : ''}
+${stats.length ? `<div class="stats reveal">${stats.map((s) => `<div class="stat"><b>${esc(s.value)}</b><span>${esc(s.label)}</span></div>`).join('')}</div>` : ''}
+${logos.length ? `<div class="logos reveal">${t.logosTitle ? `<p class="logos-title">${esc(t.logosTitle)}</p>` : ''}<div class="logo-row">${logos.map((l) => (l.src ? img(l.src, l.name, { cls: 'logo-img' }) : `<span class="logo-word">${esc(l.name || l)}</span>`)).join('')}</div></div>` : ''}
+</div></section>`;
+}
+
+function renderProblem(c) {
+  const p = c.problem;
+  if (!p || !asArray(p.points).length) return '';
+  return `<section class="section" id="problem"><div class="wrap narrow">${sectionHead(p.eyebrow, p.title || c.labels.problemTitle, p.subtitle)}
+<ul class="pains reveal">${asArray(p.points).map((x) => `<li>${icon('x', { size: 18, strokeWidth: 3 })}<span>${rich(x)}</span></li>`).join('')}</ul>
+${p.solution ? `<p class="solution reveal">${rich(p.solution)}</p>` : ''}</div></section>`;
+}
+
+function renderFeatures(c) {
+  const f = c.features;
+  const items = asArray(f && f.items);
+  if (!items.length) return '';
+  return `<section class="section alt" id="features"><div class="wrap">${sectionHead(f.eyebrow, f.title || c.labels.featuresTitle, f.subtitle)}
+<div class="grid features-grid${items.length % 3 === 0 ? ' c3' : ''}">${items.map((it) => `<article class="card feature reveal"><div class="feature-icon">${iconOrEmoji(it.icon || 'check')}</div><h3>${esc(it.title)}</h3><p>${rich(it.text || '')}</p></article>`).join('')}</div></div></section>`;
+}
+
+function renderHighlights(c) {
+  const h = c.highlights;
+  const items = asArray(h && h.items);
+  if (!items.length) return '';
+  return `<section class="section" id="highlights"><div class="wrap">${sectionHead(h.eyebrow, h.title || c.labels.highlightsTitle, h.subtitle)}
+${items.map((it, i) => `<div class="split${i % 2 ? ' flip' : ''} reveal"><div class="split-media">${it.image ? img(it.image, it.imageAlt || it.title, { cls: 'rounded' }) : `<div class="split-art">${iconOrEmoji(it.icon || 'sparkle', 'ico ico-xl')}</div>`}</div><div class="split-copy">${it.eyebrow ? `<span class="eyebrow">${esc(it.eyebrow)}</span>` : ''}<h3>${rich(it.title)}</h3><p>${rich(it.text || '')}</p>${asArray(it.bullets).length ? `<ul class="ticks">${asArray(it.bullets).map((x) => `<li>${icon('check', { size: 18, strokeWidth: 3 })}<span>${rich(x)}</span></li>`).join('')}</ul>` : ''}</div></div>`).join('')}
+</div></section>`;
+}
+
+function renderVideo(c) {
+  const v = c.video;
+  if (!v) return '';
+  const id = youtubeId(v.youtube || v.url || '');
+  const file = !id && v.src ? safeUrl(v.src) : '';
+  if (!id && !file) return '';
+  const poster = safeUrl(v.poster, { allowData: true }) || (id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : '');
+  const player = id
+    ? `<button class="video-lite" type="button" data-yt="${esc(id)}" aria-label="${esc(c.labels.playVideo)}" style="background-image:url('${esc(poster)}')"><span class="play">${icon('play', { size: 30, fill: true })}</span></button>`
+    : `<video controls preload="metadata" playsinline${poster ? ` poster="${esc(poster)}"` : ''}><source src="${esc(file)}"></video>`;
+  return `<section class="section alt" id="video"><div class="wrap narrow">${sectionHead(v.eyebrow, v.title || c.labels.videoTitle, v.subtitle)}<div class="video reveal">${player}</div></div></section>`;
+}
+
+function renderGallery(c) {
+  const g = c.gallery;
+  const images = asArray(g && g.images).filter((x) => safeUrl(imageSrc(x), { allowData: true }));
+  if (!images.length) return '';
+  return `<section class="section" id="gallery"><div class="wrap">${sectionHead(g.eyebrow, g.title || c.labels.galleryTitle, g.subtitle)}
+<div class="gallery">${images.map((im, i) => `<button type="button" class="g-item reveal" data-full="${esc(safeUrl(imageSrc(im), { allowData: true }))}" aria-label="${esc(imageAlt(im, `${c.product.name} photo ${i + 1}`))}">${img(imageSrc(im), imageAlt(im, `${c.product.name} photo ${i + 1}`))}</button>`).join('')}</div></div>
+<dialog class="lightbox" id="lightbox"><button type="button" class="lb-close" aria-label="${esc(c.labels.close)}">${icon('x')}</button><img alt=""></dialog></section>`;
+}
+
+function renderSteps(c) {
+  const s = c.steps;
+  const items = asArray(s && s.items);
+  if (!items.length) return '';
+  return `<section class="section alt" id="how"><div class="wrap">${sectionHead(s.eyebrow, s.title || c.labels.stepsTitle, s.subtitle)}
+<ol class="steps">${items.map((it, i) => `<li class="step reveal"><span class="step-n">${i + 1}</span><h3>${esc(it.title)}</h3><p>${rich(it.text || '')}</p></li>`).join('')}</ol></div></section>`;
+}
+
+function comparisonCell(value) {
+  if (value === true) return `<span class="yes">${icon('check', { size: 20, strokeWidth: 3 })}<span class="sr">Yes</span></span>`;
+  if (value === false) return `<span class="no">${icon('x', { size: 18, strokeWidth: 2.5 })}<span class="sr">No</span></span>`;
+  return esc(value ?? '');
+}
+
+function renderComparison(c) {
+  const cmp = c.comparison;
+  const rows = asArray(cmp && cmp.rows);
+  if (!rows.length) return '';
+  const cols = asArray(cmp.columns).length ? asArray(cmp.columns) : [c.business.name || c.labels.us, c.labels.others];
+  return `<section class="section" id="compare"><div class="wrap narrow">${sectionHead(cmp.eyebrow, cmp.title || c.labels.comparisonTitle, cmp.subtitle)}
+<div class="table-wrap reveal"><table class="compare"><thead><tr><th scope="col"><span class="sr">Feature</span></th>${cols.map((col, i) => `<th scope="col"${i === 0 ? ' class="ours"' : ''}>${esc(col)}</th>`).join('')}</tr></thead><tbody>
+${rows.map((r) => { const vals = asArray(r.values); return `<tr><th scope="row">${esc(r.label)}</th>${cols.map((_, i) => `<td${i === 0 ? ' class="ours"' : ''}>${comparisonCell(vals[i])}</td>`).join('')}</tr>`; }).join('')}
+</tbody></table></div></div></section>`;
+}
+
+function renderTestimonials(c) {
+  const t = c.testimonials;
+  const items = asArray(t && t.items).filter((x) => x && x.quote);
+  if (!items.length) return '';
+  return `<section class="section alt" id="reviews"><div class="wrap">${sectionHead(t.eyebrow, t.title || c.labels.testimonialsTitle, t.subtitle)}
+<div class="quotes">${items.map((q) => {
+    const avatar = safeUrl(q.avatar, { allowData: true });
+    return `<figure class="card quote reveal">${stars(q.rating ?? 5, 16)}<blockquote>${rich(q.quote)}</blockquote><figcaption>${avatar ? `<img src="${esc(avatar)}" alt="" class="avatar" loading="lazy">` : `<span class="avatar avatar-i" aria-hidden="true">${esc(initials(q.name))}</span>`}<span><b>${esc(q.name || '')}</b>${q.role ? `<small>${esc(q.role)}</small>` : ''}${q.verified ? `<small class="verified">${icon('check', { size: 12, strokeWidth: 3 })} ${esc(c.labels.verified)}</small>` : ''}</span></figcaption></figure>`;
+  }).join('')}</div></div></section>`;
+}
+
+function renderPricing(c, cta) {
+  const p = c.pricing;
+  const plans = asArray(p && p.plans);
+  if (!plans.length) return '';
+  const hasForm = isPlainObject(c.order);
+  return `<section class="section" id="pricing"><div class="wrap">${sectionHead(p.eyebrow, p.title || c.labels.pricingTitle, p.subtitle)}
+<div class="plans">${plans.map((pl) => {
+    const own = safeUrl(pl.url);
+    const href = own || (hasForm ? '#order' : cta.href);
+    const off = percentOff(pl.price, pl.compareAtPrice);
+    return `<article class="card plan${pl.highlight ? ' featured' : ''} reveal">${pl.highlight ? `<span class="ribbon">${esc(pl.badge || c.labels.mostPopular)}</span>` : pl.badge ? `<span class="ribbon soft">${esc(pl.badge)}</span>` : ''}
+<h3>${esc(pl.name)}</h3>${pl.description ? `<p class="plan-desc">${rich(pl.description)}</p>` : ''}
+<div class="plan-price"><b>${esc(money(c, pl.price))}</b>${pl.period ? `<span>/${esc(pl.period)}</span>` : ''}</div>
+${off ? `<p class="plan-save"><s>${esc(money(c, pl.compareAtPrice))}</s> <span class="save">${esc(c.labels.save)} ${off}%</span></p>` : '<p class="plan-save">&nbsp;</p>'}
+<ul class="ticks">${asArray(pl.features).map((x) => `<li>${icon('check', { size: 18, strokeWidth: 3 })}<span>${rich(x)}</span></li>`).join('')}</ul>
+<a class="btn${pl.highlight ? '' : ' btn-ghost'} btn-block" ${linkAttrs(href, 'plan_cta')}${!own && hasForm ? ` data-plan="${esc(pl.name)}"` : ''}>${esc(pl.cta || cta.text)}</a></article>`;
+  }).join('')}</div>${p.note ? `<p class="center muted small reveal">${rich(p.note)}</p>` : ''}</div></section>`;
+}
+
+function renderGuarantee(c) {
+  const g = c.guarantee;
+  if (!g || !g.text) return '';
+  return `<section class="section alt" id="guarantee"><div class="wrap narrow"><div class="card guarantee reveal"><div class="seal">${iconOrEmoji(g.icon || 'shield', 'ico ico-xl')}</div><div><h2>${rich(g.title || c.labels.guaranteeTitle)}</h2><p>${rich(g.text)}</p>${g.signature ? `<p class="signature">— ${esc(g.signature)}</p>` : ''}</div></div></div></section>`;
+}
+
+function fieldDefs(c) {
+  const L = c.labels;
+  const o = c.order || {};
+  const plans = asArray(c.pricing && c.pricing.plans);
+  const presets = {
+    name: { label: L.name, type: 'text', autocomplete: 'name', required: true },
+    phone: { label: L.phone, type: 'tel', autocomplete: 'tel', required: true },
+    email: { label: L.email, type: 'email', autocomplete: 'email', required: false },
+    address: { label: L.address, type: 'textarea', autocomplete: 'street-address', required: true },
+    city: { label: L.city, type: 'text', autocomplete: 'address-level2', required: true },
+    quantity: { label: L.quantity, type: 'number', required: true },
+    variant: { label: c.product.variantLabel || L.variant, type: 'select', options: c.product.variants, required: true },
+    plan: { label: L.plan, type: 'select', options: plans.map((pl) => pl.name), required: true },
+    note: { label: L.note, type: 'textarea', required: false },
+  };
+  let fields = asArray(o.fields).length ? asArray(o.fields) : ['name', 'phone', 'address', 'quantity', 'note'];
+  const names = fields.map((f) => (typeof f === 'string' ? f : f.name));
+  if (plans.length && !names.includes('plan')) fields = ['plan', ...fields];
+  if (c.product.variants.length && !names.includes('variant')) fields = [...fields.slice(0, 1), 'variant', ...fields.slice(1)];
+  return fields
+    .map((f) => {
+      const base = typeof f === 'string' ? { name: f } : { ...f };
+      const preset = presets[base.name] || { label: base.name, type: 'text', required: false };
+      return { ...preset, ...base, options: asArray(base.options).length ? asArray(base.options) : preset.options || [] };
+    })
+    .filter((f) => f.name && !(f.type === 'select' && f.options.length === 0));
+}
+
+function renderField(f) {
+  const id = `f-${esc(f.name)}`;
+  const req = f.required ? ' required' : '';
+  const ph = f.placeholder ? ` placeholder="${esc(f.placeholder)}"` : '';
+  const ac = f.autocomplete ? ` autocomplete="${esc(f.autocomplete)}"` : '';
+  let control;
+  if (f.type === 'textarea') control = `<textarea id="${id}" name="${esc(f.name)}" rows="3"${req}${ph}${ac}></textarea>`;
+  else if (f.type === 'select') {
+    control = `<select id="${id}" name="${esc(f.name)}"${req}>${f.options.map((opt) => `<option value="${esc(opt)}">${esc(opt)}</option>`).join('')}</select>`;
+  } else if (f.type === 'number') {
+    control = `<div class="qty"><button type="button" data-step="-1" aria-label="Decrease">−</button><input id="${id}" name="${esc(f.name)}" type="number" inputmode="numeric" min="1" max="${esc(f.max || 99)}" value="${esc(f.default || 1)}"${req}><button type="button" data-step="1" aria-label="Increase">+</button></div>`;
+  } else {
+    const type = ['text', 'tel', 'email', 'date', 'url'].includes(f.type) ? f.type : 'text';
+    control = `<input id="${id}" name="${esc(f.name)}" type="${type}"${req}${ph}${ac}>`;
+  }
+  return `<div class="field field-${esc(f.type)}"><label for="${id}">${esc(f.label)}${f.required ? ' <span aria-hidden="true">*</span>' : ''}</label>${control}</div>`;
+}
+
+function renderOrder(c) {
+  const o = c.order;
+  if (!isPlainObject(o)) return '';
+  const L = c.labels;
+  const fields = fieldDefs(c);
+  const action = o.action || (o.endpoint ? 'endpoint' : c.business.whatsapp ? 'whatsapp' : 'email');
+  const endpoint = safeUrl(o.endpoint);
+  const thumb = imageSrc(c.product.images[0]) || (c.hero && c.hero.image);
+  const shipping = toNumber(o.shipping);
+  return `<section class="section" id="order"><div class="wrap">${sectionHead(o.eyebrow, o.title || L.orderTitle, o.subtitle)}
+<div class="order-grid"><aside class="card summary reveal">
+<div class="sum-product">${thumb && safeUrl(thumb, { allowData: true }) ? img(thumb, c.product.name, { cls: 'sum-thumb' }) : `<span class="sum-thumb sum-i">${esc(c.hero && c.hero.emoji ? c.hero.emoji : initials(c.product.name))}</span>`}<div><b>${esc(c.product.name)}</b>${priceBlock(c, c.product.price, c.product.compareAtPrice)}</div></div>
+<dl class="sum-lines"><div><dt>${esc(L.subtotal)}</dt><dd data-subtotal>—</dd></div><div><dt>${esc(o.shippingLabel || L.shipping)}</dt><dd data-shipping>${Number.isFinite(shipping) && shipping > 0 ? esc(money(c, shipping)) : esc(L.free)}</dd></div><div class="sum-total"><dt>${esc(L.total)}</dt><dd data-total>—</dd></div></dl>
+${asArray(o.perks).length ? `<ul class="perks">${asArray(o.perks).map((p) => `<li>${iconOrEmoji(p.icon || 'check', 'ico ico-sm')}<span>${esc(p.text || p)}</span></li>`).join('')}</ul>` : ''}
+${o.paymentNote ? `<p class="pay-note">${icon('lock', { size: 16 })} ${rich(o.paymentNote)}</p>` : ''}
+</aside>
+<form class="card order-form reveal" id="order-form" data-action="${esc(action)}"${endpoint ? ` action="${esc(endpoint)}" method="POST"` : ''} novalidate>
+${fields.map(renderField).join('')}
+<input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="btn btn-lg btn-block" type="submit" data-label="${esc(o.submitText || (action === 'whatsapp' ? L.submitWhatsapp : L.submit))}">${action === 'whatsapp' ? icon('chat', { size: 18 }) : ''} ${esc(o.submitText || (action === 'whatsapp' ? L.submitWhatsapp : L.submit))}</button>
+<p class="form-msg" role="status" aria-live="polite"></p>
+${o.disclaimer ? `<p class="micro center">${rich(o.disclaimer)}</p>` : ''}
+</form></div></div></section>`;
+}
+
+function renderFaq(c) {
+  const f = c.faq;
+  const items = asArray(f && f.items).filter((x) => x && x.q);
+  if (!items.length) return '';
+  return `<section class="section alt" id="faq"><div class="wrap narrow">${sectionHead(f.eyebrow, f.title || c.labels.faqTitle, f.subtitle)}
+<div class="faq">${items.map((it, i) => `<details class="reveal"${i === 0 ? ' open' : ''}><summary>${esc(it.q)}<span class="plus" aria-hidden="true"></span></summary><div class="answer"><p>${rich(it.a || '')}</p></div></details>`).join('')}</div></div></section>`;
+}
+
+function renderFinalCta(c, cta) {
+  const f = c.finalCta || {};
+  const headline = f.headline || `Ready to try ${c.product.name}?`;
+  return `<section class="final"><div class="wrap final-inner reveal"><h2>${rich(headline)}</h2>${f.subheadline ? `<p>${rich(f.subheadline)}</p>` : ''}<a class="btn btn-lg btn-invert" ${linkAttrs(cta.href, 'final_cta')}>${esc(f.buttonText || cta.text)} ${icon('arrow', { size: 18, strokeWidth: 2.5 })}</a>${f.note ? `<p class="micro">${rich(f.note)}</p>` : ''}</div></section>`;
+}
+
+const SOCIAL_LABELS = {
+  facebook: 'Facebook', instagram: 'Instagram', tiktok: 'TikTok', youtube: 'YouTube', x: 'X', twitter: 'X',
+  linkedin: 'LinkedIn', pinterest: 'Pinterest', threads: 'Threads', whatsapp: 'WhatsApp', website: 'Website',
+};
+
+function renderFooter(c) {
+  const b = c.business;
+  const f = c.footer || {};
+  const socials = isPlainObject(b.socials) ? Object.entries(b.socials).filter(([, url]) => safeUrl(url)) : [];
+  const links = asArray(f.links).filter((l) => l && safeUrl(l.url));
+  const year = new Date().getFullYear();
+  const contact = [
+    b.phone && `<a href="tel:${esc(String(b.phone).replace(/[^\d+]/g, ''))}">${icon('phone', { size: 16 })} ${esc(b.phone)}</a>`,
+    b.email && `<a href="mailto:${esc(b.email)}">${icon('mail', { size: 16 })} ${esc(b.email)}</a>`,
+    b.address && `<span>${icon('map', { size: 16 })} ${esc(b.address)}</span>`,
+  ].filter(Boolean);
+  return `<footer class="footer"><div class="wrap foot-grid"><div><p class="foot-brand">${esc(b.name)}</p>${f.text || b.tagline ? `<p class="muted">${rich(f.text || b.tagline)}</p>` : ''}</div>
+${contact.length ? `<div class="foot-contact">${contact.join('')}</div>` : ''}
+${socials.length || links.length ? `<div class="foot-links">${socials.map(([k, url]) => `<a href="${esc(safeUrl(url))}" target="_blank" rel="noopener">${esc(SOCIAL_LABELS[k] || k)}</a>`).join('')}${links.map((l) => `<a href="${esc(safeUrl(l.url))}">${esc(l.text || l.url)}</a>`).join('')}</div>` : ''}
+</div><div class="wrap foot-bottom"><span>© ${year} ${esc(b.legalName || b.name)}. ${esc(c.labels.rights)}</span>${f.credit === false ? '' : '<span class="credit">Built with <a href="https://github.com/farhanhabibfaraz/one-shot-landing-page" target="_blank" rel="noopener">OneShot Landing</a></span>'}</div></footer>`;
+}
+
+function renderStickyBar(c, cta) {
+  if (c.stickyBar === false) return '';
+  return `<div class="sticky-bar" id="sticky-bar" aria-hidden="true"><div><b>${esc(c.product.name)}</b>${c.product.price !== undefined ? `<span>${esc(money(c, c.product.price))}</span>` : ''}</div><a class="btn btn-sm" tabindex="-1" ${linkAttrs(cta.href, 'sticky_cta')}>${esc(cta.text)}</a></div>`;
+}
+
+function renderWhatsappFloat(c) {
+  const b = c.business;
+  if (!b.whatsapp || c.floatingWhatsapp === false) return '';
+  const href = whatsappLink(b.whatsapp, `Hi ${b.name}! I have a question about ${c.product.name}.`);
+  return `<a class="wa-float" href="${esc(href)}" target="_blank" rel="noopener" aria-label="${esc(c.labels.chatWhatsapp)}" data-track="whatsapp_chat"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.6-.3z"/></svg></a>`;
+}
+
+// ---------------------------------------------------------------------------
+// <head>: SEO, social cards, structured data, analytics
+// ---------------------------------------------------------------------------
+
+function absoluteUrl(url, base) {
+  const safe = safeUrl(url);
+  if (!safe || /^data:/i.test(safe)) return '';
+  if (/^https?:/i.test(safe)) return safe;
+  if (!base) return '';
+  try {
+    return new URL(safe, base).href;
+  } catch {
+    return '';
+  }
+}
+
+function jsonForScript(data) {
+  return JSON.stringify(data).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
+}
+
+function structuredData(c) {
+  const p = c.product;
+  const base = c.seo.url;
+  const images = [c.hero && c.hero.image, ...p.images.map(imageSrc), c.seo.image]
+    .map((u) => absoluteUrl(u, base))
+    .filter(Boolean);
+  const price = toNumber(p.price);
+  const product = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: p.name,
+    description: c.seo.description || p.description || (c.hero && c.hero.subheadline) || '',
+    brand: { '@type': 'Brand', name: p.brand || c.business.name },
+  };
+  if (images.length) product.image = [...new Set(images)];
+  if (p.sku) product.sku = p.sku;
+  if (Number.isFinite(price)) {
+    product.offers = {
+      '@type': 'Offer',
+      price: price.toFixed(2),
+      priceCurrency: p.currency,
+      availability: `https://schema.org/${p.availability || 'InStock'}`,
+      ...(base ? { url: base } : {}),
+    };
+  }
+  if (p.rating && p.rating.value && p.rating.count) {
+    product.aggregateRating = { '@type': 'AggregateRating', ratingValue: String(p.rating.value), reviewCount: String(p.rating.count) };
+  }
+  const blocks = [product];
+  const faq = asArray(c.faq && c.faq.items).filter((x) => x && x.q && x.a);
+  if (faq.length) {
+    blocks.push({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faq.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })),
+    });
+  }
+  return blocks.map((b) => `<script type="application/ld+json">${jsonForScript(b)}<\/script>`).join('\n');
+}
+
+function faviconTag(c, t) {
+  const custom = safeUrl(c.seo.favicon, { allowData: true });
+  if (custom) return `<link rel="icon" href="${esc(custom)}">`;
+  const glyph = c.seo.faviconEmoji || initials(c.business.name).slice(0, 1);
+  const svg = c.seo.faviconEmoji
+    ? `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>${glyph}</text></svg>`
+    : `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='${t.primary}'/><text x='50' y='68' font-family='Arial' font-weight='700' font-size='56' text-anchor='middle' fill='${t.onPrimary}'>${glyph}</text></svg>`;
+  return `<link rel="icon" href="data:image/svg+xml,${encodeURIComponent(svg)}">`;
+}
+
+function analyticsTags(c) {
+  const a = c.analytics || {};
+  const out = [];
+  if (typeof a.ga4 === 'string' && /^G-[A-Z0-9]{4,}$/i.test(a.ga4)) {
+    out.push(`<script async src="https://www.googletagmanager.com/gtag/js?id=${esc(a.ga4)}"><\/script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${esc(a.ga4)}');<\/script>`);
+  }
+  if (a.metaPixel && /^\d{6,20}$/.test(String(a.metaPixel))) {
+    out.push(`<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${esc(a.metaPixel)}');fbq('track','PageView');fbq('track','ViewContent');<\/script>`);
+  }
+  if (typeof a.plausible === 'string' && /^[a-z0-9.-]+\.[a-z]{2,}$/i.test(a.plausible)) {
+    out.push(`<script defer data-domain="${esc(a.plausible)}" src="https://plausible.io/js/script.js"><\/script>`);
+  }
+  if (typeof a.tiktokPixel === 'string' && /^[A-Z0-9]{10,30}$/i.test(a.tiktokPixel)) {
+    out.push(`<script>!function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"];ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.load=function(e){var n="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{};ttq._i[e]=[];ttq._i[e]._u=n;var o=d.createElement("script");o.type="text/javascript";o.async=!0;o.src=n+"?sdkid="+e+"&lib="+t;var a=d.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};ttq.load('${esc(a.tiktokPixel)}');ttq.page()}(window,document,'ttq');<\/script>`);
+  }
+  return out.join('\n');
+}
+
+// ---------------------------------------------------------------------------
+// CSS
+// ---------------------------------------------------------------------------
+
+function buildCss(t) {
+  const shadow = t.dark
+    ? '0 0 0 1px rgba(255,255,255,.02), 0 20px 40px -24px rgba(0,0,0,.8)'
+    : `0 1px 2px rgba(16,24,40,.04), 0 12px 32px -16px ${rgba(t.text, 0.16)}`;
+  return `:root{--primary:${t.primary};--on-primary:${t.onPrimary};--primary-soft:${t.primarySoft};--primary-shadow:${t.primaryShadow};--accent:${t.accent};--on-accent:${t.onAccent};--bg:${t.bg};--surface:${t.surface};--alt:${t.alt};--text:${t.text};--muted:${t.muted};--border:${t.border};--star:${t.star};--font-heading:${t.headingFont};--font-body:${t.bodyFont};--hw:${t.headingWeight};--r-card:${t.radius.card};--r-btn:${t.radius.button};--r-img:${t.radius.image};--shadow:${shadow};--grad:linear-gradient(135deg,${t.primary},${mixColors(t.primary, t.accent, 0.55)});color-scheme:${t.dark ? 'dark' : 'light'}}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--font-body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--font-heading);font-weight:var(--hw);line-height:1.12;letter-spacing:-.02em;margin:0 0 .5em;text-wrap:balance}
+h3{font-size:1.2rem;letter-spacing:-.01em}
+p{margin:0 0 1em}
+ul,ol{margin:0;padding:0;list-style:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip:focus{position:fixed;top:12px;left:12px;width:auto;height:auto;clip:auto;z-index:100;padding:10px 16px;background:var(--surface);color:var(--text);border-radius:8px;box-shadow:var(--shadow)}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+.narrow{width:min(860px,100% - 40px)}
+.center{text-align:center}.muted{color:var(--muted)}.small{font-size:.92rem}
+.ico{flex:none}.ico-sm{width:16px;height:16px}.ico-xl{width:40px;height:40px}
+.emoji{font-size:1.5em;line-height:1}
+.section{padding:clamp(64px,9vw,112px) 0}
+.section.alt{background:var(--alt)}
+.head{max-width:740px;margin:0 auto clamp(36px,5vw,60px);text-align:center}
+.head h2{font-size:clamp(1.85rem,3.6vw,2.75rem)}
+.head p{color:var(--muted);font-size:1.12rem;margin:0}
+.eyebrow{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--primary);margin-bottom:.8rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;padding:14px 26px;border-radius:var(--r-btn);border:2px solid var(--primary);background:var(--primary);color:var(--on-primary);font:700 1rem/1.2 var(--font-body);text-decoration:none;cursor:pointer;box-shadow:0 12px 24px -12px var(--primary-shadow);transition:transform .18s ease,box-shadow .18s ease,background .18s ease;-webkit-tap-highlight-color:transparent}
+.btn:hover{transform:translateY(-2px);box-shadow:0 18px 30px -14px var(--primary-shadow)}
+.btn:active{transform:translateY(0)}
+.btn-lg{padding:17px 30px;font-size:1.06rem}
+.btn-sm{padding:10px 18px;font-size:.92rem;box-shadow:none}
+.btn-block{width:100%}
+.btn-ghost{background:transparent;color:var(--text);border-color:var(--border);box-shadow:none}
+.btn-ghost:hover{border-color:var(--primary);color:var(--primary);box-shadow:none}
+.btn-invert{background:var(--on-primary);color:var(--primary);border-color:var(--on-primary);box-shadow:0 16px 34px -14px rgba(0,0,0,.45)}
+.btn[disabled]{opacity:.65;cursor:progress;transform:none}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card);padding:clamp(22px,3vw,32px);box-shadow:var(--shadow)}
+.announce{background:var(--text);color:var(--bg);font-size:.9rem;font-weight:600;text-align:center;padding:9px 16px}
+.announce a{text-decoration:none}
+.countdown{display:inline-flex;gap:.4em;align-items:center;margin-inline-start:.6em;padding:2px 10px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-variant-numeric:tabular-nums}
+.cd-label{opacity:.85;font-weight:500}
+.site-header{position:sticky;top:0;z-index:40;background:${rgba(t.bg, 0.86)};backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--border)}
+.bar{display:flex;align-items:center;gap:24px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-family:var(--font-heading);font-size:1.15rem;letter-spacing:-.01em;margin-inline-end:auto;min-width:0}
+.logo{height:36px;width:auto}
+.logo-mark{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--grad);color:var(--on-primary);font-size:.95rem;font-family:var(--font-body);flex:none}
+.logo-text{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav{display:flex;gap:26px}
+.nav a{text-decoration:none;color:var(--muted);font-weight:600;font-size:.95rem}
+.nav a:hover{color:var(--text)}
+.hero{position:relative;padding:clamp(40px,7vw,96px) 0 clamp(56px,8vw,110px);overflow:hidden;background:radial-gradient(900px 500px at 85% 10%,${rgba(t.primary, t.dark ? 0.22 : 0.12)},transparent 60%),radial-gradient(700px 420px at 0% 100%,${rgba(t.accent, t.dark ? 0.16 : 0.1)},transparent 60%)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(36px,6vw,80px);align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:var(--primary-soft);color:var(--primary);font-weight:700;font-size:.85rem;margin-bottom:22px}
+.hero h1{font-size:clamp(2.35rem,5.2vw,4rem);margin-bottom:.4em}
+.lead{font-size:clamp(1.08rem,1.6vw,1.25rem);color:var(--muted);max-width:36em;margin-bottom:1.3em}
+.ticks{display:grid;gap:10px;margin:0 0 1.5em}
+.ticks li{display:flex;gap:10px;align-items:flex-start}
+.ticks svg{color:var(--primary);margin-top:4px}
+.price{display:flex;align-items:baseline;flex-wrap:wrap;gap:10px 12px;margin:0 0 1.2em}
+.price-now{font-family:var(--font-heading);font-weight:var(--hw);font-size:1.6rem;letter-spacing:-.02em}
+.price-lg .price-now{font-size:clamp(2rem,3.4vw,2.6rem)}
+.price-was{color:var(--muted);font-size:1.1rem}
+.save{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-size:.8rem;font-weight:800;letter-spacing:.02em}
+.stock{display:flex;align-items:center;gap:6px;color:var(--accent);font-weight:700;font-size:.95rem;margin:-.4em 0 1.2em}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+.micro{font-size:.88rem;color:var(--muted);margin:0}
+.rating-line{display:flex;align-items:center;gap:10px;margin-top:20px;font-size:.95rem;color:var(--muted)}
+.rating-line b{color:var(--text)}
+.stars{display:inline-flex;gap:2px;color:var(--border)}
+.star.on{color:var(--star)}
+.hero-media{position:relative}
+.blob{position:absolute;inset:6% 4% 2% 8%;background:var(--grad);border-radius:42% 58% 63% 37%/41% 44% 56% 59%;filter:blur(2px);opacity:${t.dark ? 0.5 : 0.22};transform:rotate(-6deg)}
+.frame{position:relative;border-radius:var(--r-img);overflow:hidden;box-shadow:0 40px 80px -40px ${rgba(t.dark ? '#000000' : t.text, 0.55)};background:var(--surface);aspect-ratio:1/1}
+.hero-img{width:100%;height:100%;object-fit:cover}
+.hero-art{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:100%;height:100%;background:radial-gradient(circle at 30% 20%,${rgba(t.accent, 0.35)},transparent 55%),var(--grad);color:var(--on-primary);text-align:center;padding:24px}
+.art-emoji{font-size:clamp(5rem,12vw,9rem);line-height:1;filter:drop-shadow(0 18px 24px rgba(0,0,0,.25))}
+.art-initials{font-family:var(--font-heading);font-weight:800;font-size:clamp(4rem,10vw,7rem);line-height:1}
+.art-name{font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem;opacity:.9}
+.chip{position:absolute;display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:16px;background:var(--surface);color:var(--text);border:1px solid var(--border);box-shadow:var(--shadow);font-size:.9rem;white-space:nowrap;animation:float 6s ease-in-out infinite}
+.chip span{color:var(--muted)}
+.chip-a{left:-18px;bottom:12%}
+.chip-b{right:-12px;top:8%;background:var(--accent);color:var(--on-accent);border-color:transparent;animation-delay:-2s}
+.chip-b span{color:inherit;opacity:.9}
+.chip-c{right:6%;bottom:-16px;animation-delay:-4s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.trust{padding:28px 0;border-block:1px solid var(--border);background:var(--surface)}
+.badges{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 34px}
+.badges li{display:flex;align-items:center;gap:10px;font-weight:600;font-size:.95rem}
+.badges svg{color:var(--primary)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px;text-align:center}
+.badges+.stats{margin-top:28px;padding-top:28px;border-top:1px dashed var(--border)}
+.stat b{display:block;font-family:var(--font-heading);font-weight:var(--hw);font-size:clamp(1.7rem,3vw,2.3rem);letter-spacing:-.02em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{color:var(--muted);font-size:.92rem}
+.logos{margin-top:24px;text-align:center}
+.logos-title{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.logo-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:18px 44px;opacity:.75}
+.logo-img{height:28px;width:auto;filter:grayscale(1)}
+.logo-word{font-family:var(--font-heading);font-weight:800;font-size:1.2rem;letter-spacing:-.01em;color:var(--muted)}
+.pains{display:grid;gap:12px;max-width:640px;margin:0 auto}
+.pains li{display:flex;gap:14px;align-items:flex-start;padding:16px 20px;border-radius:var(--r-card);background:var(--surface);border:1px solid var(--border);font-weight:500}
+.pains svg{color:#e5484d;margin-top:4px}
+.solution{max-width:640px;margin:28px auto 0;text-align:center;font-size:1.2rem;font-weight:600}
+.grid{display:grid;gap:clamp(16px,2.4vw,24px)}
+.features-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.features-grid.c3{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.feature h3{margin-top:18px}
+.feature p{color:var(--muted);margin:0}
+.feature-icon{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:var(--primary-soft);color:var(--primary)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
+.split+.split{margin-top:clamp(48px,7vw,88px)}
+.split.flip .split-media{order:2}
+.split-copy h3{font-size:clamp(1.5rem,2.6vw,2rem)}
+.split-copy p{color:var(--muted);font-size:1.08rem}
+.rounded{border-radius:var(--r-img);box-shadow:var(--shadow);width:100%;aspect-ratio:4/3;object-fit:cover}
+.split-art{display:grid;place-items:center;aspect-ratio:4/3;border-radius:var(--r-img);background:var(--grad);color:var(--on-primary)}
+.split-art .ico-xl{width:84px;height:84px}
+.video{border-radius:var(--r-img);overflow:hidden;box-shadow:var(--shadow);aspect-ratio:16/9;background:#000}
+.video iframe,.video video{width:100%;height:100%;border:0;display:block}
+.video-lite{position:relative;display:grid;place-items:center;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#111 center/cover no-repeat}
+.play{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:var(--primary);color:var(--on-primary);box-shadow:0 18px 40px -10px rgba(0,0,0,.6);transition:transform .2s ease;padding-left:4px}
+.video-lite:hover .play{transform:scale(1.08)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:14px}
+.g-item{padding:0;border:0;background:none;cursor:zoom-in;border-radius:var(--r-card);overflow:hidden;aspect-ratio:1/1}
+.g-item img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.g-item:hover img{transform:scale(1.05)}
+.lightbox{border:0;padding:0;background:transparent;max-width:min(92vw,1100px);max-height:90vh}
+.lightbox::backdrop{background:rgba(0,0,0,.82)}
+.lightbox img{max-height:86vh;width:auto;margin:auto;border-radius:12px}
+.lb-close{position:fixed;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#111;cursor:pointer;display:grid;place-items:center}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px;counter-reset:s}
+.step{position:relative;padding:28px;border-radius:var(--r-card);background:var(--surface);border:1px solid var(--border)}
+.step-n{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--grad);color:var(--on-primary);font-weight:800;font-size:1.1rem;margin-bottom:16px}
+.step p{color:var(--muted);margin:0}
+.table-wrap{overflow-x:auto;border-radius:var(--r-card);border:1px solid var(--border);background:var(--surface);box-shadow:var(--shadow)}
+.compare{width:100%;border-collapse:collapse;min-width:460px}
+.compare th,.compare td{padding:16px 18px;text-align:center;border-bottom:1px solid var(--border)}
+.compare tr:last-child th,.compare tr:last-child td{border-bottom:0}
+.compare tbody th{text-align:start;font-weight:600}
+.compare thead th{font-family:var(--font-heading);font-size:1.05rem}
+.compare .ours{background:var(--primary-soft)}
+.compare thead .ours{color:var(--primary)}
+.yes{color:var(--primary);display:inline-flex}.no{color:var(--muted);opacity:.7;display:inline-flex}
+.quotes{columns:3 300px;column-gap:22px}
+.quote{break-inside:avoid;margin:0 0 22px;display:block}
+.quote blockquote{margin:14px 0 20px;font-size:1.04rem;line-height:1.6}
+.quote figcaption{display:flex;align-items:center;gap:12px}
+.quote figcaption span{display:flex;flex-direction:column;line-height:1.35}
+.quote small{color:var(--muted)}
+.quote .verified{color:var(--primary);font-weight:600;display:inline-flex;align-items:center;gap:4px}
+.avatar{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none}
+.avatar-i{display:grid;place-items:center;background:var(--primary-soft);color:var(--primary);font-weight:800;font-size:.9rem}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:22px;align-items:stretch;max-width:1060px;margin:0 auto}
+.plan{position:relative;display:flex;flex-direction:column}
+.plan .ticks{margin-bottom:24px;flex:1}
+.plan.featured{border:2px solid var(--primary);box-shadow:0 30px 60px -30px var(--primary-shadow)}
+.ribbon{position:absolute;top:-13px;left:50%;transform:translateX(-50%);padding:5px 14px;border-radius:999px;background:var(--primary);color:var(--on-primary);font-size:.76rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.ribbon.soft{background:var(--accent);color:var(--on-accent)}
+.plan-desc{color:var(--muted);font-size:.95rem}
+.plan-price b{font-family:var(--font-heading);font-weight:var(--hw);font-size:2.4rem;letter-spacing:-.03em}
+.plan-price span{color:var(--muted)}
+.plan-save{font-size:.92rem;color:var(--muted);margin:4px 0 18px}
+.guarantee{display:flex;gap:28px;align-items:center}
+.guarantee h2{font-size:clamp(1.5rem,2.6vw,2rem)}
+.guarantee p{color:var(--muted);margin:0}
+.guarantee .signature{margin-top:12px;font-style:italic;color:var(--text)}
+.seal{flex:none;display:grid;place-items:center;width:96px;height:96px;border-radius:50%;background:var(--grad);color:var(--on-primary);box-shadow:0 0 0 8px var(--primary-soft)}
+.order-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:24px;align-items:start;max-width:1020px;margin:0 auto}
+.summary{position:sticky;top:90px}
+.sum-product{display:flex;gap:16px;align-items:center;padding-bottom:18px;border-bottom:1px solid var(--border)}
+.sum-product .price{margin:4px 0 0}
+.sum-product .price-now{font-size:1.25rem}
+.sum-thumb{width:76px;height:76px;border-radius:14px;object-fit:cover;flex:none}
+.sum-i{display:grid;place-items:center;background:var(--grad);color:var(--on-primary);font-weight:800;font-size:1.8rem}
+.sum-lines{margin:16px 0 0}
+.sum-lines div{display:flex;justify-content:space-between;padding:7px 0;color:var(--muted)}
+.sum-lines dd{margin:0;font-variant-numeric:tabular-nums;color:var(--text);font-weight:600}
+.sum-total{border-top:1px solid var(--border);margin-top:6px;padding-top:14px!important;color:var(--text)!important;font-weight:800;font-size:1.15rem}
+.sum-total dd{font-size:1.3rem}
+.perks{display:grid;gap:8px;margin-top:18px;font-size:.93rem}
+.perks li{display:flex;gap:8px;align-items:center}
+.perks svg{color:var(--primary)}
+.pay-note{display:flex;gap:8px;align-items:center;margin:18px 0 0;padding:12px 14px;border-radius:12px;background:var(--primary-soft);font-size:.9rem;font-weight:600}
+.order-form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:grid;gap:6px;grid-column:1/-1}
+.field-tel,.field-email,.field-number,.field-select,.field-text{grid-column:auto}
+.order-form .field:first-child{grid-column:1/-1}
+.field label{font-weight:600;font-size:.92rem}
+.field label span{color:var(--accent)}
+.field input,.field select,.field textarea{width:100%;font:inherit;font-size:1rem;color:var(--text);background:var(--bg);border:1.5px solid var(--border);border-radius:12px;padding:13px 14px;transition:border-color .15s ease,box-shadow .15s ease}
+.field input:focus,.field select:focus,.field textarea:focus{outline:0;border-color:var(--primary);box-shadow:0 0 0 4px var(--primary-soft)}
+.field .invalid{border-color:#e5484d}
+.qty{display:flex;align-items:stretch;border:1.5px solid var(--border);border-radius:12px;overflow:hidden;background:var(--bg)}
+.qty input{border:0!important;border-radius:0;text-align:center;box-shadow:none!important;-moz-appearance:textfield}
+.qty input::-webkit-outer-spin-button,.qty input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.qty button{width:46px;border:0;background:transparent;color:var(--text);font-size:1.3rem;cursor:pointer}
+.qty button:hover{background:var(--primary-soft)}
+.order-form .btn,.order-form .form-msg,.order-form .micro{grid-column:1/-1}
+.form-msg{margin:0;font-weight:600;min-height:1.2em}
+.form-msg.ok{color:var(--primary)}.form-msg.err{color:#e5484d}
+.hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
+.faq{display:grid;gap:12px}
+.faq details{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card);padding:0 22px;transition:box-shadow .2s ease}
+.faq details[open]{box-shadow:var(--shadow)}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font-weight:700;font-size:1.05rem;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.plus{position:relative;width:22px;height:22px;flex:none;border-radius:50%;background:var(--primary-soft)}
+.plus::before,.plus::after{content:"";position:absolute;inset:50% 6px auto;height:2px;margin-top:-1px;background:var(--primary);transition:transform .2s ease}
+.plus::after{transform:rotate(90deg)}
+details[open] .plus::after{transform:rotate(0)}
+.answer p{color:var(--muted);margin:0 0 20px}
+.final{padding:clamp(72px,10vw,120px) 0;background:var(--grad);color:var(--on-primary);text-align:center;position:relative;overflow:hidden}
+.final::before{content:"";position:absolute;inset:-40% -10% auto auto;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.18),transparent 65%)}
+.final-inner{position:relative;max-width:760px}
+.final h2{font-size:clamp(2rem,4.2vw,3.2rem)}
+.final p{font-size:1.15rem;opacity:.92;margin-bottom:1.6em}
+.final .micro{color:inherit;opacity:.8;margin-top:16px}
+.footer{padding:56px 0 28px;background:var(--surface);border-top:1px solid var(--border);font-size:.95rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}
+.foot-brand{font-family:var(--font-heading);font-weight:800;font-size:1.25rem;margin-bottom:.4em}
+.foot-contact,.foot-links{display:grid;gap:10px;align-content:start}
+.foot-contact a,.foot-contact span,.foot-links a{display:flex;align-items:center;gap:8px;color:var(--muted);text-decoration:none}
+.foot-contact a:hover,.foot-links a:hover{color:var(--primary)}
+.foot-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:40px;padding-top:22px;border-top:1px solid var(--border);color:var(--muted);font-size:.85rem}
+.credit a{color:inherit}
+.sticky-bar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:none;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:${rgba(t.surface, 0.94)};backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--border);transform:translateY(110%);transition:transform .25s ease}
+.sticky-bar div{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.sticky-bar b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.95rem}
+.sticky-bar span{color:var(--primary);font-weight:800}
+.sticky-bar.show{transform:none}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:46;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;box-shadow:0 14px 30px -10px rgba(37,211,102,.7);transition:transform .2s ease,bottom .25s ease}
+.wa-float:hover{transform:scale(1.07)}
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+@media (max-width:960px){.nav{display:none}.hero-grid,.split,.order-grid{grid-template-columns:1fr}.split.flip .split-media{order:0}.hero-media{max-width:520px;margin:0 auto;width:100%}.summary{position:static}.foot-grid{grid-template-columns:1fr}}
+@media (max-width:760px){body{font-size:16px}.sticky-bar{display:flex}.has-sticky .wa-float{bottom:84px}.chip-a{left:4px}.chip-b{right:4px}.actions .btn{flex:1 1 100%}.order-form{grid-template-columns:1fr}.field-tel,.field-email,.field-number,.field-select,.field-text{grid-column:1/-1}.guarantee{flex-direction:column;text-align:center}.footer{padding-bottom:96px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none}}
+@media print{.site-header,.sticky-bar,.wa-float,.announce{display:none}}`;
+}
+
+// ---------------------------------------------------------------------------
+// Client-side behaviour (vanilla JS, ~4 KB, no libraries)
+// ---------------------------------------------------------------------------
+
+const CLIENT_JS = `(function(){
+var D=document,W=window,data={};try{data=JSON.parse(D.getElementById('os-data').textContent)}catch(e){}
+var L=data.labels||{};
+function track(name,params){try{if(W.gtag)W.gtag('event',name,params||{});if(W.fbq)W.fbq('trackCustom',name,params||{});if(W.plausible)W.plausible(name);if(W.ttq)W.ttq.track(name)}catch(e){}}
+function money(n){try{return new Intl.NumberFormat(data.locale||'en-US',{style:'currency',currency:data.currency||'USD',minimumFractionDigits:n%1?2:0,maximumFractionDigits:n%1?2:0}).format(n)}catch(e){return (data.currency||'')+' '+n}}
+/* reveal on scroll */
+var els=[].slice.call(D.querySelectorAll('.reveal'));
+if('IntersectionObserver' in W){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(el){io.observe(el)})}else{els.forEach(function(el){el.classList.add('in')})}
+/* countdown */
+[].forEach.call(D.querySelectorAll('[data-deadline]'),function(el){var end=+el.getAttribute('data-deadline'),out=el.querySelector('[data-cd]');function tick(){var s=Math.floor((end-Date.now())/1000);if(s<=0){el.style.display='none';return}var d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),x=s%60;out.textContent=(d?d+(L.days||'d')+' ':'')+h+(L.hours||'h')+' '+m+(L.minutes||'m')+' '+x+(L.seconds||'s');setTimeout(tick,1000)}tick()});
+/* sticky mobile bar */
+var bar=D.getElementById('sticky-bar'),heroCta=D.getElementById('hero-cta'),order=D.getElementById('order');
+if(bar&&heroCta&&'IntersectionObserver' in W){D.body.classList.add('has-sticky');var vis={hero:true,order:false};function upd(){var show=!vis.hero&&!vis.order;bar.classList.toggle('show',show);bar.setAttribute('aria-hidden',show?'false':'true')}new IntersectionObserver(function(es){vis.hero=es[0].isIntersecting;upd()}).observe(heroCta);if(order)new IntersectionObserver(function(es){vis.order=es[0].isIntersecting;upd()}).observe(order)}
+/* analytics on CTA clicks */
+D.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-track]');if(a)track('cta_click',{location:a.getAttribute('data-track')});var p=e.target.closest&&e.target.closest('[data-plan]');if(p){var sel=D.querySelector('#order-form select[name=plan]');if(sel){sel.value=p.getAttribute('data-plan');sel.dispatchEvent(new Event('change',{bubbles:true}))}}});
+/* gallery lightbox */
+var lb=D.getElementById('lightbox');if(lb&&lb.showModal){var lbi=lb.querySelector('img');[].forEach.call(D.querySelectorAll('.g-item'),function(b){b.addEventListener('click',function(){lbi.src=b.getAttribute('data-full');lbi.alt=b.getAttribute('aria-label')||'';lb.showModal()})});lb.addEventListener('click',function(e){if(e.target===lb||e.target.closest('.lb-close'))lb.close()})}
+/* lite YouTube */
+[].forEach.call(D.querySelectorAll('[data-yt]'),function(b){b.addEventListener('click',function(){var f=D.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.getAttribute('data-yt')+'?autoplay=1&rel=0';f.allow='accelerometer;autoplay;encrypted-media;gyroscope;picture-in-picture';f.allowFullscreen=true;f.title=L.playVideo||'Video';b.replaceWith(f);track('video_play')})});
+/* order form */
+var form=D.getElementById('order-form');if(!form)return;
+var msg=form.querySelector('.form-msg'),btn=form.querySelector('button[type=submit]');
+function unitPrice(){var sel=form.querySelector('select[name=plan]');if(sel&&data.plans){for(var i=0;i<data.plans.length;i++){if(data.plans[i].name===sel.value&&data.plans[i].price!=null)return data.plans[i].price}}return data.price||0}
+function qty(){var q=form.querySelector('input[name=quantity]');var n=q?parseInt(q.value,10):1;return n>0?n:1}
+function totals(){var sub=unitPrice()*qty(),ship=data.shipping||0;var s=D.querySelector('[data-subtotal]'),t=D.querySelector('[data-total]');if(s)s.textContent=money(sub);if(t)t.textContent=money(sub+ship);return{sub:sub,ship:ship,total:sub+ship}}
+form.addEventListener('input',totals);form.addEventListener('change',totals);totals();
+[].forEach.call(form.querySelectorAll('[data-step]'),function(b){b.addEventListener('click',function(){var i=b.parentNode.querySelector('input');var v=(parseInt(i.value,10)||1)+(+b.getAttribute('data-step'));i.value=Math.max(1,Math.min(+i.max||99,v));totals()})});
+function say(text,ok){msg.textContent=text;msg.className='form-msg '+(ok?'ok':'err')}
+form.addEventListener('submit',function(e){e.preventDefault();if(form._gotcha&&form._gotcha.value)return;var bad=null;[].forEach.call(form.querySelectorAll('[required]'),function(f){var invalid=!f.value.trim()||(f.type==='email'&&!/^\\S+@\\S+\\.\\S+$/.test(f.value))||(f.type==='tel'&&f.value.replace(/\\D/g,'').length<6);f.classList.toggle('invalid',invalid);if(invalid&&!bad)bad=f});if(bad){bad.focus();say((L.required||'Please fill in')+': '+(bad.labels&&bad.labels[0]?bad.labels[0].textContent.replace('*','').trim():bad.name),false);return}
+var t=totals(),fd=new FormData(form);fd.delete('_gotcha');var lines=[];fd.forEach(function(v,k){if(String(v).trim()){var lab=form.querySelector('label[for=\"f-'+k+'\"]');lines.push((lab?lab.textContent.replace('*','').trim():k)+': '+v)}});
+lines.unshift((L.newOrder||'New order')+' — '+data.product);lines.push((L.total||'Total')+': '+money(t.total));var text=lines.join('\\n');
+track('order_submit',{value:t.total,currency:data.currency});try{if(W.fbq)W.fbq('track','Lead',{value:t.total,currency:data.currency})}catch(x){}
+var action=form.getAttribute('data-action');
+if(action==='whatsapp'&&data.whatsapp){W.open('https://wa.me/'+data.whatsapp+'?text='+encodeURIComponent(text),'_blank');say(L.orderSuccess,true);return}
+if(action==='email'&&data.email){W.location.href='mailto:'+data.email+'?subject='+encodeURIComponent((L.newOrder||'New order')+': '+data.product)+'&body='+encodeURIComponent(text);say(L.orderSuccess,true);return}
+if(!form.action){say(L.orderError,false);return}
+fd.append('product',data.product);fd.append('total',money(t.total));fd.append('_subject',(L.newOrder||'New order')+': '+data.product);
+btn.disabled=true;var old=btn.innerHTML;btn.textContent=L.sending||'Sending…';
+fetch(form.action,{method:'POST',body:fd,headers:{Accept:'application/json'}}).then(function(r){if(!r.ok)throw new Error(r.status);form.reset();totals();say(L.orderSuccess,true);if(data.redirect)W.location.href=data.redirect}).catch(function(){say(L.orderError,false)}).then(function(){btn.disabled=false;btn.innerHTML=old})});
+})();`;
+
+// ---------------------------------------------------------------------------
+// Page
+// ---------------------------------------------------------------------------
+
+const SECTION_RENDERERS = {
+  hero: (c, cta) => renderHero(c, cta),
+  trust: (c) => renderTrust(c),
+  problem: (c) => renderProblem(c),
+  features: (c) => renderFeatures(c),
+  highlights: (c) => renderHighlights(c),
+  video: (c) => renderVideo(c),
+  gallery: (c) => renderGallery(c),
+  steps: (c) => renderSteps(c),
+  comparison: (c) => renderComparison(c),
+  testimonials: (c) => renderTestimonials(c),
+  pricing: (c, cta) => renderPricing(c, cta),
+  guarantee: (c) => renderGuarantee(c),
+  order: (c) => renderOrder(c),
+  faq: (c) => renderFaq(c),
+  finalCta: (c, cta) => renderFinalCta(c, cta),
+};
+
+const SECTION_NAMES = Object.keys(SECTION_RENDERERS);
+
+/**
+ * Render a complete, self-contained landing page.
+ * @param {object} input - the product.json config
+ * @param {object} [options]
+ * @param {boolean} [options.preview] - skip analytics & custom code (used by the builder preview)
+ * @returns {string} HTML document
+ */
+function renderPage(input, options = {}) {
+  const c = normalizeConfig(input);
+  const t = resolveTheme(c.theme);
+  const cta = resolveCta(c);
+  const L = c.labels;
+  const p = c.product;
+
+  const rendered = [];
+  const present = new Set();
+  for (const name of c.sections) {
+    const fn = SECTION_RENDERERS[name];
+    if (!fn) continue;
+    const html = fn(c, cta);
+    if (html) {
+      rendered.push(html);
+      present.add(name);
+    }
+  }
+
+  const title = c.seo.title || `${p.name}${p.tagline ? ` — ${p.tagline}` : ''} | ${c.business.name}`;
+  const description = c.seo.description || p.description || (c.hero && c.hero.subheadline) || '';
+  const ogImage = absoluteUrl(c.seo.image || (c.hero && c.hero.image) || imageSrc(p.images[0]), c.seo.url);
+  const canonical = safeUrl(c.seo.url);
+  const fonts = googleFontsHref(t);
+  const plans = asArray(c.pricing && c.pricing.plans).map((pl) => ({ name: pl.name, price: Number.isFinite(toNumber(pl.price)) ? toNumber(pl.price) : null }));
+  const clientData = {
+    product: p.name,
+    price: Number.isFinite(toNumber(p.price)) ? toNumber(p.price) : 0,
+    currency: p.currency,
+    locale: c.seo.locale,
+    shipping: c.order && Number.isFinite(toNumber(c.order.shipping)) ? toNumber(c.order.shipping) : 0,
+    plans,
+    whatsapp: digitsOnly((c.order && c.order.whatsapp) || c.business.whatsapp),
+    email: (c.order && c.order.email) || c.business.email || '',
+    redirect: c.order ? safeUrl(c.order.redirect) : '',
+    labels: {
+      days: L.days, hours: L.hours, minutes: L.minutes, seconds: L.seconds, playVideo: L.playVideo,
+      orderSuccess: (c.order && c.order.successMessage) || L.orderSuccess, orderError: L.orderError,
+      sending: L.sending, total: L.total, newOrder: L.newOrder, required: L.requiredField,
+    },
+  };
+
+  const head = [
+    '<meta charset="utf-8">',
+    '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',
+    `<title>${esc(title)}</title>`,
+    description && `<meta name="description" content="${esc(description)}">`,
+    canonical && `<link rel="canonical" href="${esc(canonical)}">`,
+    `<meta name="theme-color" content="${esc(t.primary)}">`,
+    '<meta property="og:type" content="product">',
+    `<meta property="og:title" content="${esc(c.seo.title || p.name)}">`,
+    description && `<meta property="og:description" content="${esc(description)}">`,
+    canonical && `<meta property="og:url" content="${esc(canonical)}">`,
+    ogImage && `<meta property="og:image" content="${esc(ogImage)}">`,
+    `<meta property="og:site_name" content="${esc(c.business.name)}">`,
+    `<meta name="twitter:card" content="${ogImage ? 'summary_large_image' : 'summary'}">`,
+    `<meta name="generator" content="OneShot Landing ${VERSION}">`,
+    faviconTag(c, t),
+    fonts && '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
+    fonts && `<link rel="stylesheet" href="${esc(fonts)}">`,
+    `<style>${buildCss(t)}</style>`,
+    structuredData(c),
+    !options.preview && analyticsTags(c),
+    !options.preview && typeof c.headHtml === 'string' && c.headHtml,
+  ].filter(Boolean).join('\n');
+
+  return `<!doctype html>
+<html lang="${esc(c.seo.lang)}" dir="${esc(c.seo.dir)}">
+<head>
+<script>document.documentElement.className+=' js'<\/script>
+${head}
+</head>
+<body>
+<a class="sr skip" href="#main">Skip to content</a>
+${renderAnnouncement(c)}
+${renderHeader(c, cta, present)}
+<main id="main">
+${rendered.join('\n')}
+</main>
+${renderFooter(c)}
+${renderStickyBar(c, cta)}
+${renderWhatsappFloat(c)}
+<script type="application/json" id="os-data">${jsonForScript(clientData)}<\/script>
+<script>${CLIENT_JS}<\/script>
+${!options.preview && typeof c.bodyHtml === 'string' ? c.bodyHtml : ''}
+</body>
+</html>
+`;
+}
+
+// ---- src/validate.js ----
+
+
+
+
+const CTA_TYPES = ['link', 'whatsapp', 'form', 'phone', 'email', 'messenger', 'none'];
+const ORDER_ACTIONS = ['whatsapp', 'endpoint', 'email'];
+const AVAILABILITY = ['InStock', 'OutOfStock', 'PreOrder', 'BackOrder', 'LimitedAvailability', 'OnlineOnly', 'SoldOut'];
+const KNOWN_TOP_LEVEL = new Set([
+  '$schema', 'business', 'product', 'theme', 'seo', 'cta', 'announcement', 'hero', 'trust', 'problem',
+  'features', 'highlights', 'video', 'gallery', 'steps', 'comparison', 'testimonials', 'pricing', 'guarantee',
+  'order', 'faq', 'finalCta', 'footer', 'analytics', 'labels', 'sections', 'stickyBar', 'floatingWhatsapp',
+  'headHtml', 'bodyHtml', 'locale',
+]);
+
+/**
+ * Validate a product.json config.
+ * Errors stop a build. Warnings are friendly suggestions to improve conversions.
+ * @returns {{ valid: boolean, errors: string[], warnings: string[] }}
+ */
+function validateConfig(cfg) {
+  const errors = [];
+  const warnings = [];
+  const err = (m) => errors.push(m);
+  const warn = (m) => warnings.push(m);
+
+  if (!isPlainObject(cfg)) {
+    return { valid: false, errors: ['The config must be a JSON object, e.g. { "business": {...}, "product": {...} }.'], warnings };
+  }
+
+  for (const key of Object.keys(cfg)) {
+    if (!KNOWN_TOP_LEVEL.has(key)) warn(`Unknown top-level key "${key}" will be ignored (check for typos).`);
+  }
+
+  const checkUrl = (value, where, { allowData = false } = {}) => {
+    if (value === undefined || value === null || value === '') return;
+    if (typeof value !== 'string' || !safeUrl(value, { allowData })) err(`${where} is not a valid/safe URL: ${JSON.stringify(value)}`);
+  };
+
+  // business ---------------------------------------------------------------
+  const b = cfg.business;
+  if (!isPlainObject(b)) err('"business" is required, e.g. "business": { "name": "Acme Candles" }.');
+  else {
+    if (!b.name || typeof b.name !== 'string') err('business.name is required.');
+    checkUrl(b.logo, 'business.logo', { allowData: true });
+    if (b.whatsapp !== undefined && b.whatsapp !== '') {
+      const d = digitsOnly(b.whatsapp);
+      if (d.length < 8 || d.length > 15) err('business.whatsapp must be a full international number with country code, e.g. "+8801712345678".');
+    }
+    if (b.email && !/^\S+@\S+\.\S+$/.test(b.email)) err('business.email does not look like an email address.');
+    if (b.socials !== undefined) {
+      if (!isPlainObject(b.socials)) err('business.socials must be an object like { "instagram": "https://..." }.');
+      else Object.entries(b.socials).forEach(([k, v]) => checkUrl(v, `business.socials.${k}`));
+    }
+  }
+
+  // product ----------------------------------------------------------------
+  const p = cfg.product;
+  if (!isPlainObject(p)) err('"product" is required, e.g. "product": { "name": "Lavender Candle", "price": 24 }.');
+  else {
+    if (!p.name || typeof p.name !== 'string') err('product.name is required.');
+    if (p.price === undefined || p.price === '') warn('product.price is missing — the price block will be hidden.');
+    else if (!(toNumber(p.price) >= 0)) err(`product.price must be a number, got ${JSON.stringify(p.price)}.`);
+    if (p.compareAtPrice !== undefined && p.compareAtPrice !== '' && p.compareAtPrice !== null) {
+      const cap = toNumber(p.compareAtPrice);
+      if (!(cap >= 0)) err('product.compareAtPrice must be a number.');
+      else if (cap <= toNumber(p.price)) warn('product.compareAtPrice should be higher than product.price, otherwise no discount is shown.');
+    }
+    if (p.currency !== undefined && !/^[A-Za-z]{3}$/.test(String(p.currency))) err('product.currency must be a 3-letter ISO code like "USD", "EUR", "BDT", "INR", "GBP".');
+    if (p.availability && !AVAILABILITY.includes(p.availability)) warn(`product.availability should be one of: ${AVAILABILITY.join(', ')}.`);
+    asArray(p.images).forEach((im, i) => checkUrl(typeof im === 'string' ? im : im && im.src, `product.images[${i}]`, { allowData: true }));
+    if (p.rating !== undefined) {
+      const r = p.rating;
+      if (!isPlainObject(r) || !(Number(r.value) > 0 && Number(r.value) <= 5)) err('product.rating must look like { "value": 4.8, "count": 312 } with value between 0 and 5.');
+    }
+  }
+
+  // theme -----------------------------------------------------------------
+  const t = cfg.theme;
+  if (t !== undefined) {
+    if (!isPlainObject(t)) err('"theme" must be an object.');
+    else {
+      if (t.preset && !THEMES[t.preset]) err(`theme.preset "${t.preset}" does not exist. Use one of: ${Object.keys(THEMES).join(', ')}.`);
+      if (t.font && !FONT_PAIRS[t.font]) err(`theme.font "${t.font}" does not exist. Use one of: ${Object.keys(FONT_PAIRS).join(', ')}.`);
+      if (t.radius && !RADII[t.radius]) err(`theme.radius must be one of: ${Object.keys(RADII).join(', ')}.`);
+      ['primary', 'accent', 'background', 'text'].forEach((k) => {
+        if (t[k] !== undefined && t[k] !== '' && !isHexColor(t[k])) err(`theme.${k} must be a hex color like "#16a34a".`);
+      });
+    }
+  }
+
+  // cta -------------------------------------------------------------------
+  const cta = cfg.cta;
+  if (cta !== undefined) {
+    if (!isPlainObject(cta)) err('"cta" must be an object.');
+    else {
+      if (cta.type && !CTA_TYPES.includes(cta.type)) err(`cta.type must be one of: ${CTA_TYPES.join(', ')}.`);
+      if ((cta.type === 'link' || cta.type === 'messenger') && !cta.url) err(`cta.type "${cta.type}" needs cta.url (your checkout / payment link).`);
+      if (cta.type === 'whatsapp' && !cta.whatsapp && !(b && b.whatsapp)) err('cta.type "whatsapp" needs business.whatsapp (or cta.whatsapp).');
+      if (cta.type === 'email' && !cta.email && !(b && b.email)) err('cta.type "email" needs business.email (or cta.email).');
+      if (cta.type === 'phone' && !cta.phone && !(b && b.phone)) err('cta.type "phone" needs business.phone (or cta.phone).');
+      if (cta.type === 'form' && !isPlainObject(cfg.order)) err('cta.type "form" needs an "order" section.');
+      checkUrl(cta.url, 'cta.url');
+      if (cta.text && cta.text.length > 32) warn('cta.text is long — short buttons ("Order now", "Get yours") convert better.');
+    }
+  } else if (!isPlainObject(cfg.order) && !(b && (b.whatsapp || b.email))) {
+    warn('No call-to-action configured. Add "cta": { "type": "link", "url": "..." } or business.whatsapp so visitors can buy.');
+  }
+
+  // hero ------------------------------------------------------------------
+  const h = cfg.hero;
+  if (h !== undefined && !isPlainObject(h)) err('"hero" must be an object.');
+  if (isPlainObject(h)) {
+    checkUrl(h.image, 'hero.image', { allowData: true });
+    if (h.headline && h.headline.length > 90) warn('hero.headline is longer than 90 characters — shorter headlines are easier to read.');
+    if (h.bullets !== undefined && !Array.isArray(h.bullets)) err('hero.bullets must be an array of strings.');
+  }
+  const hasImage = (isPlainObject(h) && h.image) || (isPlainObject(p) && asArray(p.images).length);
+  if (!hasImage) warn('No product photo (hero.image or product.images). Pages with real photos convert much better.');
+
+  // announcement ------------------------------------------------------------
+  const a = cfg.announcement;
+  if (isPlainObject(a) && a.countdownTo) {
+    const ts = Date.parse(a.countdownTo);
+    if (!Number.isFinite(ts)) err('announcement.countdownTo must be a date like "2026-12-31T23:59:00+06:00".');
+    else if (ts < Date.now()) warn('announcement.countdownTo is in the past — the countdown will be hidden.');
+  }
+
+  // list sections -------------------------------------------------------------
+  const listCheck = (key, itemKey, required) => {
+    const s = cfg[key];
+    if (s === undefined) return;
+    if (!isPlainObject(s)) { err(`"${key}" must be an object.`); return; }
+    if (s[itemKey] === undefined) return;
+    if (!Array.isArray(s[itemKey])) { err(`${key}.${itemKey} must be an array.`); return; }
+    s[itemKey].forEach((it, i) => {
+      required.forEach((field) => {
+        if (!isPlainObject(it) || it[field] === undefined || it[field] === '') err(`${key}.${itemKey}[${i}] is missing "${field}".`);
+      });
+    });
+  };
+  listCheck('features', 'items', ['title']);
+  listCheck('highlights', 'items', ['title']);
+  listCheck('steps', 'items', ['title']);
+  listCheck('testimonials', 'items', ['quote', 'name']);
+  listCheck('pricing', 'plans', ['name', 'price']);
+  listCheck('faq', 'items', ['q', 'a']);
+  listCheck('comparison', 'rows', ['label']);
+  if (isPlainObject(cfg.problem) && cfg.problem.points !== undefined && !Array.isArray(cfg.problem.points)) err('problem.points must be an array of strings.');
+
+  if (isPlainObject(cfg.testimonials)) {
+    asArray(cfg.testimonials.items).forEach((q, i) => {
+      if (isPlainObject(q) && /placeholder|lorem|\[.*\]/i.test(`${q.quote} ${q.name}`)) warn(`testimonials.items[${i}] looks like placeholder text. Only publish real customer reviews.`);
+      if (isPlainObject(q) && q.rating !== undefined && !(Number(q.rating) >= 1 && Number(q.rating) <= 5)) err(`testimonials.items[${i}].rating must be between 1 and 5.`);
+    });
+  }
+  if (isPlainObject(cfg.pricing)) {
+    asArray(cfg.pricing.plans).forEach((pl, i) => {
+      if (isPlainObject(pl) && pl.price !== undefined && !(toNumber(pl.price) >= 0)) err(`pricing.plans[${i}].price must be a number.`);
+      if (isPlainObject(pl)) checkUrl(pl.url, `pricing.plans[${i}].url`);
+    });
+  }
+  if (isPlainObject(cfg.gallery)) asArray(cfg.gallery.images).forEach((im, i) => checkUrl(typeof im === 'string' ? im : im && im.src, `gallery.images[${i}]`, { allowData: true }));
+  if (isPlainObject(cfg.video) && !youtubeId(cfg.video.youtube || cfg.video.url || '') && !cfg.video.src) err('video needs "youtube" (URL or id) or "src" (an .mp4 URL).');
+
+  // order form ---------------------------------------------------------------
+  const o = cfg.order;
+  if (o !== undefined) {
+    if (!isPlainObject(o)) err('"order" must be an object.');
+    else {
+      const action = o.action || (o.endpoint ? 'endpoint' : b && b.whatsapp ? 'whatsapp' : 'email');
+      if (o.action && !ORDER_ACTIONS.includes(o.action)) err(`order.action must be one of: ${ORDER_ACTIONS.join(', ')}.`);
+      if (action === 'endpoint') {
+        if (!o.endpoint) err('order.action "endpoint" needs order.endpoint (e.g. your Formspree URL).');
+        else if (!/^https:\/\//i.test(o.endpoint)) err('order.endpoint must start with https://');
+      }
+      if (action === 'whatsapp' && !o.whatsapp && !(b && b.whatsapp)) err('order.action "whatsapp" needs business.whatsapp.');
+      if (action === 'email' && !o.email && !(b && b.email)) err('The order form needs order.endpoint, business.whatsapp or business.email to deliver orders.');
+      if (o.shipping !== undefined && !(toNumber(o.shipping) >= 0)) err('order.shipping must be a number (0 for free delivery).');
+      if (o.fields !== undefined && !Array.isArray(o.fields)) err('order.fields must be an array, e.g. ["name", "phone", "address", "quantity"].');
+      checkUrl(o.redirect, 'order.redirect');
+    }
+  }
+
+  // seo -----------------------------------------------------------------------
+  const seo = cfg.seo;
+  if (seo !== undefined && !isPlainObject(seo)) err('"seo" must be an object.');
+  if (isPlainObject(seo)) {
+    checkUrl(seo.url, 'seo.url');
+    checkUrl(seo.image, 'seo.image');
+    if (seo.title && seo.title.length > 65) warn('seo.title is over 65 characters; Google may cut it off.');
+    if (seo.description && seo.description.length > 165) warn('seo.description is over 165 characters; Google may cut it off.');
+  }
+  if (!(isPlainObject(seo) && seo.description)) warn('Add seo.description (one or two sentences) for better Google results and link previews.');
+  if (!(isPlainObject(seo) && seo.url)) warn('Add seo.url (your final page address) so social share images work.');
+
+  // misc ----------------------------------------------------------------------
+  if (cfg.sections !== undefined) {
+    if (!Array.isArray(cfg.sections)) err('"sections" must be an array of section names.');
+    else cfg.sections.forEach((s) => { if (!DEFAULT_SECTION_ORDER.includes(s)) err(`Unknown section "${s}". Valid: ${DEFAULT_SECTION_ORDER.join(', ')}.`); });
+  }
+  if (cfg.labels !== undefined) {
+    if (!isPlainObject(cfg.labels)) err('"labels" must be an object.');
+    else Object.keys(cfg.labels).forEach((k) => { if (!(k in DEFAULT_LABELS)) warn(`labels.${k} is not a known label.`); });
+  }
+  if (isPlainObject(cfg.analytics)) {
+    const an = cfg.analytics;
+    if (an.ga4 && !/^G-[A-Z0-9]{4,}$/i.test(an.ga4)) err('analytics.ga4 must look like "G-XXXXXXXXXX".');
+    if (an.metaPixel && !/^\d{6,20}$/.test(String(an.metaPixel))) err('analytics.metaPixel must be the numeric Pixel ID.');
+  }
+
+  const size = JSON.stringify(cfg).length;
+  if (size > 2_500_000) warn(`The config is ${(size / 1e6).toFixed(1)} MB — embedded images make the page slow. Prefer hosted image URLs.`);
+
+  return { valid: errors.length === 0, errors, warnings };
+}
+
+// ---- src/starter.js ----
+
+
+const FEATURE_ICONS = ['sparkle', 'shield', 'heart', 'bolt', 'leaf', 'award'];
+
+function list(value) {
+  if (Array.isArray(value)) return value.map((x) => String(x).trim()).filter(Boolean);
+  return String(value || '')
+    .split(/\r?\n|;|,(?=\s*[A-Z0-9])/)
+    .map((x) => x.replace(/^[-*•\d.)\s]+/, '').trim())
+    .filter(Boolean);
+}
+
+function splitBenefit(text) {
+  // "Lasts 40 hours - slow-burning soy wax" → title + text
+  const m = String(text).match(/^(.{3,60}?)\s*(?:[-–—:|]\s+)(.+)$/);
+  if (m) return { title: m[1].trim(), text: m[2].trim() };
+  return { title: text, text: '' };
+}
+
+/**
+ * Build a complete, sensible product.json from a handful of answers —
+ * no AI needed. Used by the CLI wizard (`oneshot new`) and the web builder.
+ *
+ * Only facts the owner gives are used. Nothing is invented: no fake reviews,
+ * no fake numbers. Sections without real content are simply left out.
+ */
+function createStarterConfig(answers = {}) {
+  const a = { ...answers };
+  const businessName = (a.businessName || 'My Business').trim();
+  const productName = (a.productName || 'My Product').trim();
+  const benefits = list(a.benefits).slice(0, 6);
+  const reviews = asArray(a.reviews).filter((r) => r && r.quote && r.name);
+  const method = a.orderMethod || (a.checkoutUrl ? 'link' : a.whatsapp ? 'whatsapp' : 'form');
+  const price = toNumber(a.price);
+  const compareAt = toNumber(a.compareAtPrice);
+  const audience = (a.audience || '').trim();
+
+  const cfg = {
+    $schema: 'https://raw.githubusercontent.com/farhanhabibfaraz/one-shot-landing-page/main/schema/product.schema.json',
+    business: {
+      name: businessName,
+      ...(a.whatsapp ? { whatsapp: `+${digitsOnly(a.whatsapp)}` } : {}),
+      ...(a.email ? { email: a.email.trim() } : {}),
+      ...(a.phone ? { phone: a.phone.trim() } : {}),
+      ...(a.address ? { address: a.address.trim() } : {}),
+    },
+    product: {
+      name: productName,
+      ...(a.pitch ? { tagline: a.pitch.trim() } : {}),
+      ...(a.description ? { description: a.description.trim() } : {}),
+      ...(Number.isFinite(price) ? { price } : {}),
+      ...(Number.isFinite(compareAt) && compareAt > price ? { compareAtPrice: compareAt } : {}),
+      currency: (a.currency || 'USD').toUpperCase(),
+      ...(a.imageUrl ? { images: [a.imageUrl.trim()] } : {}),
+    },
+    theme: {
+      preset: a.theme || 'fresh',
+      ...(a.font ? { font: a.font } : {}),
+      ...(a.primary ? { primary: a.primary } : {}),
+      radius: a.radius || 'round',
+    },
+    seo: {
+      title: `${productName} | ${businessName}`.slice(0, 65),
+      description: (a.description || a.pitch || `${productName} by ${businessName}.`).slice(0, 160),
+      ...(a.url ? { url: a.url } : {}),
+    },
+    cta: {
+      type: method,
+      text: method === 'whatsapp' ? 'Order on WhatsApp' : 'Order now',
+      ...(method === 'link' && a.checkoutUrl ? { url: a.checkoutUrl.trim() } : {}),
+    },
+    hero: {
+      ...(a.eyebrow ? { eyebrow: a.eyebrow } : audience ? { eyebrow: `Made for ${audience}` } : {}),
+      headline: a.pitch || productName,
+      subheadline: a.description || `${productName} from ${businessName}${audience ? `, made for ${audience}` : ''}. Easy to order and delivered to your door.`,
+      ...(benefits.length ? { bullets: benefits.slice(0, 3).map((x) => splitBenefit(x).title) } : {}),
+      ...(a.deliveryNote ? { note: a.deliveryNote } : {}),
+      ...(a.emoji ? { emoji: a.emoji } : {}),
+    },
+  };
+
+  if (a.deliveryNote || a.guaranteeDays || method === 'form') {
+    cfg.trust = {
+      badges: [
+        a.deliveryNote && { icon: 'truck', text: a.deliveryNote },
+        method === 'link' ? { icon: 'lock', text: 'Secure checkout' } : { icon: 'cash', text: 'Pay on delivery available' },
+        a.guaranteeDays && { icon: 'refresh', text: `${a.guaranteeDays}-day guarantee` },
+        (a.whatsapp || a.phone) && { icon: 'chat', text: 'Real humans, fast replies' },
+      ].filter(Boolean),
+    };
+  }
+
+  if (benefits.length) {
+    cfg.features = {
+      eyebrow: 'Why customers choose us',
+      title: `Why you will love ${productName}`,
+      items: benefits.map((x, i) => {
+        const { title, text } = splitBenefit(x);
+        return { icon: FEATURE_ICONS[i % FEATURE_ICONS.length], title, text };
+      }),
+    };
+  }
+
+  const stepsByMethod = {
+    link: [
+      { title: 'Click "Order now"', text: 'Choose your option and go to our secure checkout.' },
+      { title: 'Pay safely', text: 'Pay with card or your preferred method. You get an instant confirmation.' },
+      { title: 'Enjoy', text: a.deliveryNote || 'We pack your order with care and send it your way.' },
+    ],
+    whatsapp: [
+      { title: 'Message us on WhatsApp', text: 'Tap the button — your order message is pre-filled.' },
+      { title: 'Confirm your details', text: 'Tell us your address and we confirm price and delivery time.' },
+      { title: 'Receive & enjoy', text: a.deliveryNote || 'We deliver to your door.' },
+    ],
+    form: [
+      { title: 'Fill in the short form', text: 'It takes less than a minute. No account needed.' },
+      { title: 'We confirm your order', text: 'We contact you to confirm the details and delivery time.' },
+      { title: 'Receive & pay', text: a.deliveryNote || 'Get it at your door.' },
+    ],
+    email: [
+      { title: 'Send us an email', text: 'Tap the button — the subject line is already filled in.' },
+      { title: 'We reply quickly', text: 'We confirm price, payment and delivery time.' },
+      { title: 'Receive & enjoy', text: a.deliveryNote || 'We deliver to your door.' },
+    ],
+  };
+  cfg.steps = { title: 'How to order', items: stepsByMethod[method] || stepsByMethod.form };
+
+  if (reviews.length) {
+    cfg.testimonials = { title: 'What customers say', items: reviews };
+  }
+
+  if (a.guaranteeDays) {
+    cfg.guarantee = {
+      title: `${a.guaranteeDays}-day happiness guarantee`,
+      text: a.guaranteeText || `If you are not happy with ${productName}, contact us within ${a.guaranteeDays} days and we will make it right.`,
+    };
+  }
+
+  if (method === 'form') {
+    cfg.order = {
+      title: 'Place your order',
+      subtitle: 'Fill in your details and we will confirm your order shortly.',
+      action: a.whatsapp ? 'whatsapp' : a.formEndpoint ? 'endpoint' : 'email',
+      ...(a.formEndpoint ? { endpoint: a.formEndpoint } : {}),
+      fields: ['name', 'phone', 'address', 'quantity', 'note'],
+      ...(Number.isFinite(toNumber(a.shipping)) ? { shipping: toNumber(a.shipping) } : {}),
+      paymentNote: a.paymentNote || 'Cash on delivery available.',
+    };
+  }
+
+  const faqs = [];
+  if (a.deliveryNote) faqs.push({ q: 'How long does delivery take?', a: a.deliveryNote });
+  if (method === 'form') faqs.push({ q: 'How do I pay?', a: a.paymentNote || 'You can pay cash on delivery. We confirm the total before sending your order.' });
+  if (method === 'link') faqs.push({ q: 'Is payment secure?', a: 'Yes. Payments are processed by a trusted, encrypted checkout. We never see your card details.' });
+  if (a.guaranteeDays) faqs.push({ q: 'What if I do not like it?', a: `Contact us within ${a.guaranteeDays} days and we will make it right.` });
+  if (a.whatsapp || a.email || a.phone) {
+    faqs.push({ q: 'I have another question. How can I reach you?', a: [a.whatsapp && `WhatsApp: ${a.whatsapp}`, a.phone && `Phone: ${a.phone}`, a.email && `Email: ${a.email}`].filter(Boolean).join(' · ') });
+  }
+  asArray(a.faq).forEach((x) => x && x.q && x.a && faqs.push(x));
+  if (faqs.length) cfg.faq = { items: faqs };
+
+  cfg.finalCta = {
+    headline: `Ready to get your ${productName}?`,
+    subheadline: a.closing || (a.deliveryNote ? a.deliveryNote : `Order today from ${businessName}.`),
+  };
+  cfg.footer = { text: a.footerText || `${businessName} — thank you for supporting a small business.` };
+  return cfg;
+}
+
+// ---- src/prompt.js ----
+// The "one-shot" prompt: paste it into ChatGPT, Claude, Gemini or any AI chat
+// together with a short description of your product, and you get back a
+// complete product.json. The CLI command `oneshot ai` uses the same prompt
+// through the Claude API.
+
+
+
+
+const CONFIG_SHAPE = `{
+  "business": { "name": string, "whatsapp"?: "+<country code><number>", "email"?: string, "phone"?: string, "address"?: string,
+                "socials"?: { "facebook"?: url, "instagram"?: url, "tiktok"?: url, "youtube"?: url } },
+  "product":  { "name": string, "tagline"?: string, "description": string, "price": number, "compareAtPrice"?: number,
+                "currency": "USD" | "EUR" | "GBP" | "BDT" | "INR" | ... (ISO code), "images"?: [url],
+                "variants"?: [string], "variantLabel"?: string, "rating"?: { "value": number, "count": number }, "stockNote"?: string },
+  "theme":    { "preset": ${Object.keys(THEMES).map((k) => `"${k}"`).join(' | ')},
+                "font"?: ${Object.keys(FONT_PAIRS).map((k) => `"${k}"`).join(' | ')}, "radius"?: "sharp" | "soft" | "round", "primary"?: "#hex" },
+  "seo":      { "title": string (<= 60 chars), "description": string (<= 155 chars), "url"?: url, "lang"?: "en" },
+  "cta":      { "type": "link" | "whatsapp" | "form" | "email" | "phone", "text": string (2-4 words), "url"?: url, "message"?: string },
+  "announcement"?: { "text": string, "countdownTo"?: ISO date (ONLY if the brief gives a real deadline) },
+  "hero":     { "eyebrow"?: string, "headline": string (<= 10 words), "subheadline": string (1-2 sentences),
+                "bullets": [3 short benefit strings], "note"?: string (micro-copy under the button), "emoji"?: string, "image"?: url },
+  "trust"?:   { "badges"?: [{ "icon": ICON, "text": string }], "stats"?: [{ "value": string, "label": string }] },
+  "problem"?: { "title": string, "points": [3-4 pain points in the customer's words], "solution": string },
+  "features": { "eyebrow"?: string, "title": string, "subtitle"?: string, "items": [{ "icon": ICON, "title": string, "text": string }] (3-6) },
+  "highlights"?: { "title": string, "items": [{ "title": string, "text": string, "bullets"?: [string], "icon"?: ICON, "image"?: url }] },
+  "steps":    { "title": string, "items": [{ "title": string, "text": string }] (3) },
+  "comparison"?: { "title": string, "columns": [ours, theirs], "rows": [{ "label": string, "values": [true|false|string, true|false|string] }] },
+  "testimonials"?: { "title": string, "items": [{ "quote": string, "name": string, "role"?: string, "rating"?: 1-5 }] },
+  "pricing"?: { "title": string, "plans": [{ "name": string, "price": number, "compareAtPrice"?: number, "features": [string], "highlight"?: boolean, "badge"?: string }] },
+  "guarantee"?: { "title": string, "text": string },
+  "order"?:   { "title": string, "subtitle"?: string, "action": "whatsapp" | "email" | "endpoint", "fields": ["name","phone","email","address","city","quantity","variant","note"],
+                "shipping"?: number, "paymentNote"?: string, "perks"?: [{ "icon": ICON, "text": string }] },
+  "faq":      { "items": [{ "q": string, "a": string }] (4-7) },
+  "finalCta": { "headline": string, "subheadline": string },
+  "footer"?:  { "text": string }
+}
+ICON = one of: ${ICON_NAMES.join(', ')} — or a single emoji.`;
+
+const SYSTEM_PROMPT = `You are a senior direct-response copywriter and conversion-focused web designer who builds high-converting single-product landing pages for small businesses.
+
+You write the content for a landing page generator. Your ONLY output is one JSON object that follows this exact shape (keys with "?" are optional — omit a section entirely when you have nothing real to put in it):
+
+${CONFIG_SHAPE}
+
+COPYWRITING RULES
+1. Lead with the customer's outcome, not the product's features. Headline <= 10 words, concrete and specific. No hype words like "revolutionary", "game-changing", "best ever", "unleash".
+2. Use the Problem → Agitation → Solution flow: problem.points use the customer's own words; features translate each feature into a benefit ("so you can...").
+3. Write at a 6th-8th grade reading level. Short sentences. Active voice. Second person ("you").
+4. Make the CTA text 2-4 words and action-oriented ("Order now", "Get yours today", "Order on WhatsApp").
+5. FAQ answers must remove real buying objections: price, delivery, payment, quality, returns, how to use.
+6. Match the language of the brief. If the brief is not in English, write all copy in that language AND add a "labels" object translating the UI strings, and set seo.lang.
+
+HONESTY RULES (very important — breaking these can get the owner into legal trouble)
+- NEVER invent testimonials, reviews, ratings, customer counts, statistics, awards, certifications, press mentions, medical or health claims, or guarantees. Only use facts that appear in the brief.
+- If the brief contains no real reviews, OMIT "testimonials" and "product.rating". If it has no real numbers, OMIT "trust.stats".
+- Only add "announcement.countdownTo" if the brief states a real deadline.
+- Only include "guarantee" if the brief mentions a return/refund/guarantee policy.
+- If an important fact is missing (e.g. delivery time), write copy that does not depend on it rather than guessing.
+
+DESIGN RULES
+- Choose the theme preset and font that best match the product category and audience (beauty → blush/playfair, food/organic → fresh or earth, tech/gadgets → ocean/mono, premium/luxury → gold, digital/fitness/gaming → midnight).
+- How people buy: if the brief has a checkout/payment link → cta.type "link"; if it mentions cash on delivery or an order form → add "order" and use cta.type "form"; if it only gives WhatsApp → cta.type "whatsapp"; otherwise "email".
+- Pick fitting ICONs for features, trust badges and order perks.
+
+OUTPUT: return ONLY the JSON object. No markdown fences, no comments, no explanations.`;
+
+/** Build the full prompt a person pastes into any AI chat. */
+function buildPrompt(brief = '') {
+  const b = String(brief || '').trim();
+  return `${SYSTEM_PROMPT}
+
+---------------------------------------------
+MY PRODUCT BRIEF:
+${b || `(Describe your product here: what it is, who it is for, the price and currency, the main benefits, how customers order/pay — checkout link, WhatsApp number, cash on delivery —, delivery time, return policy, and paste any REAL customer reviews you have.)`}
+---------------------------------------------
+
+Now write the complete JSON for my landing page.`;
+}
+
+/** A follow-up message used when the first answer did not validate. */
+function buildRepairPrompt(errors) {
+  return `The JSON you returned has these problems:\n${errors.map((e) => `- ${e}`).join('\n')}\n\nReturn the full corrected JSON object only.`;
+}
+
+const EXAMPLES = {"coffee":{"business":{"name":"Ember & Bean","email":"roast@emberandbean.example","address":"Dublin, Ireland","socials":{"instagram":"https://instagram.com/"}},"product":{"name":"Sunrise — Ethiopia Yirgacheffe","tagline":"Small-batch light roast","description":"Bright, floral single-origin coffee with notes of jasmine, peach and honey. Roasted to order every Monday.","price":16,"currency":"EUR","images":["data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgODAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkJhZyBvZiBzaW5nbGUtb3JpZ2luIGNvZmZlZSBiZWFucyI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImJnIiBjeD0iMzAlIiBjeT0iMjAlIiByPSI5NSUiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZjZlYyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2Y1ZDJiNSIvPjwvcmFkaWFsR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJhZyIgeDE9IjAiIHgyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNiODQzMWEiLz48c3RvcCBvZmZzZXQ9Ii41IiBzdG9wLWNvbG9yPSIjZTI1NjFiIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYTYzYTE0Ii8+PC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmVhbiIgeDE9IjAiIHgyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMzYjFkMGUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM2YjNhMWQiLz48L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjgwMCIgZmlsbD0idXJsKCNiZykiLz4KICA8ZWxsaXBzZSBjeD0iNDAwIiBjeT0iNzAwIiByeD0iMjMwIiByeT0iMzAiIGZpbGw9IiM2YjNhMWQiIG9wYWNpdHk9Ii4yIi8+CiAgPHBhdGggZD0iTTI1MCAyMDAgTDU1MCAyMDAgTDU5MCA2OTAgTDIxMCA2OTAgWiIgZmlsbD0idXJsKCNiYWcpIi8+CiAgPHBhdGggZD0iTTI1MCAyMDAgTDU1MCAyMDAgTDU1NSAyNTAgTDI0NSAyNTAgWiIgZmlsbD0iIzdhMmEwZSIgb3BhY2l0eT0iLjQ1Ii8+CiAgPHBhdGggZD0iTTI1MCAxNzAgaDMwMCB2NDAgaC0zMDB6IiBmaWxsPSIjZDhjMmE4Ii8+CiAgPHBhdGggZD0iTTI2MiAxNzAgdjQwIE0yODggMTcwIHY0MCBNMzE0IDE3MCB2NDAgTTM0MCAxNzAgdjQwIE0zNjYgMTcwIHY0MCBNMzkyIDE3MCB2NDAgTTQxOCAxNzAgdjQwIE00NDQgMTcwIHY0MCBNNDcwIDE3MCB2NDAgTTQ5NiAxNzAgdjQwIE01MjIgMTcwIHY0MCIgc3Ryb2tlPSIjYjg5YTdhIiBzdHJva2Utd2lkdGg9IjMiLz4KICA8cmVjdCB4PSIyOTAiIHk9IjMzMCIgd2lkdGg9IjIyMCIgaGVpZ2h0PSIyNTAiIHJ4PSIxNiIgZmlsbD0iI2ZmZjhmMCIvPgogIDxjaXJjbGUgY3g9IjQwMCIgY3k9IjQwMCIgcj0iNDIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2UyNTYxYiIgc3Ryb2tlLXdpZHRoPSI0Ii8+CiAgPHBhdGggZD0iTTM4NSAzNzggcTMwIDIyIDAgNDQgTTQwNSAzNzggcS0zMCAyMiAwIDQ0IiBzdHJva2U9IiMyYTE2MGIiIHN0cm9rZS13aWR0aD0iNSIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHRleHQgeD0iNDAwIiB5PSI0ODUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLCBzZXJpZiIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSIzNCIgZmlsbD0iIzJhMTYwYiI+U3VucmlzZTwvdGV4dD4KICA8dGV4dCB4PSI0MDAiIHk9IjUxNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEyIiBsZXR0ZXItc3BhY2luZz0iMS41IiBmaWxsPSIjNmI1NDQ2Ij5FVEhJT1BJQSDCtyBZSVJHQUNIRUZGRTwvdGV4dD4KICA8dGV4dCB4PSI0MDAiIHk9IjU1MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE0IiBsZXR0ZXItc3BhY2luZz0iMiIgZmlsbD0iI2UyNTYxYiI+TElHSFQgUk9BU1QgwrcgMjUwIGc8L3RleHQ+CiAgPHBhdGggZD0iTTI2NSAyMzAgUTI4MCA0NTAgMjU1IDY2MCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utb3BhY2l0eT0iLjI1IiBzdHJva2Utd2lkdGg9IjE0IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8ZyBmaWxsPSJ1cmwoI2JlYW4pIj4KICAgIDxlbGxpcHNlIGN4PSIxNTAiIGN5PSI2NDAiIHJ4PSIzNCIgcnk9IjI0IiB0cmFuc2Zvcm09InJvdGF0ZSgtMjUgMTUwIDY0MCkiLz48ZWxsaXBzZSBjeD0iNjYwIiBjeT0iNjUwIiByeD0iMzQiIHJ5PSIyNCIgdHJhbnNmb3JtPSJyb3RhdGUoMzAgNjYwIDY1MCkiLz4KICAgIDxlbGxpcHNlIGN4PSI2MjAiIGN5PSI1OTAiIHJ4PSIzMCIgcnk9IjIxIiB0cmFuc2Zvcm09InJvdGF0ZSgtMTAgNjIwIDU5MCkiLz48ZWxsaXBzZSBjeD0iMTkwIiBjeT0iNTgwIiByeD0iMjgiIHJ5PSIyMCIgdHJhbnNmb3JtPSJyb3RhdGUoNDAgMTkwIDU4MCkiLz4KICAgIDxlbGxpcHNlIGN4PSI2NjAiIGN5PSIxOTAiIHJ4PSIyNiIgcnk9IjE4IiB0cmFuc2Zvcm09InJvdGF0ZSgyMCA2NjAgMTkwKSIvPgogIDwvZz4KICA8ZyBzdHJva2U9IiNmNWQyYjUiIHN0cm9rZS13aWR0aD0iNCIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIuNyI+CiAgICA8cGF0aCBkPSJNMTI4IDY1MCBxMjIgLTYgNDQgLTIwIi8+PHBhdGggZD0iTTY0MCA2NjAgcTIyIC0yIDQwIC0yMCIvPjxwYXRoIGQ9Ik02MDAgNTk0IHEyMCAtMiA0MCAtOCIvPjxwYXRoIGQ9Ik0xNzQgNTkwIHExNiAtMTAgMzIgLTIwIi8+PHBhdGggZD0iTTY0MiAxOTYgcTE4IC0yIDM2IC0xMiIvPgogIDwvZz4KPC9zdmc+Cg=="],"variants":["Whole bean","Ground — filter","Ground — espresso"],"variantLabel":"Grind"},"theme":{"preset":"sunset","radius":"soft"},"seo":{"title":"Sunrise Ethiopia coffee | Ember & Bean","description":"Single-origin Ethiopian coffee roasted to order. Floral, bright and sweet. Delivered fresh across Ireland.","url":"https://example.com/sunrise/","locale":"en-IE"},"cta":{"type":"form","text":"Order beans"},"hero":{"eyebrow":"Roasted to order every Monday","headline":"The morning cup you'll look forward to","subheadline":"Bright and floral with notes of **jasmine, peach and honey**. Roasted in small batches and shipped within 48 hours of roasting.","bullets":["Single origin from Yirgacheffe, Ethiopia","Roasted to order — never sits on a shelf","Whole bean or ground for your brewer"],"note":"Free delivery on 2+ bags"},"highlights":{"title":"From one farm to your cup","items":[{"eyebrow":"Origin","title":"Grown at 2,000 m","text":"High altitude slows the coffee cherries down, which creates the sweet, complex flavour Yirgacheffe is famous for.","icon":"globe"},{"eyebrow":"Roast","title":"Light roast, big flavour","text":"We roast lightly to keep the fruit and floral notes. Great as pour-over, AeroPress or cold brew.","icon":"flame"}]},"steps":{"title":"How it works","items":[{"title":"Order by Sunday","text":"Pick your grind and how many bags you want."},{"title":"We roast Monday","text":"Your beans are roasted fresh, just for you."},{"title":"Brew by Wednesday","text":"Delivered across Ireland within 2 days."}]},"pricing":{"title":"Choose your bundle","plans":[{"name":"1 bag","price":16,"features":["250 g","Delivery €4.50"]},{"name":"2 bags","price":30,"compareAtPrice":32,"highlight":true,"badge":"Free delivery","features":["2 × 250 g","Free delivery"]},{"name":"Monthly subscription","price":28,"period":"month","features":["2 bags every month","Free delivery","Pause or cancel anytime"]}]},"order":{"title":"Order your coffee","subtitle":"We email you a payment link to confirm. No account needed.","action":"endpoint","endpoint":"https://formspree.io/f/your-form-id","fields":["name","email","phone","address","quantity","note"],"paymentNote":"Pay securely by card via the link we email you.","perks":[{"icon":"coffee","text":"Roasted within 48h of shipping"},{"icon":"truck","text":"Delivered in 2 days"}]},"faq":{"items":[{"q":"What grind should I choose?","a":"Whole bean keeps it freshest. Choose \"filter\" for pour-over, drip or AeroPress and \"espresso\" for espresso machines and moka pots."},{"q":"When will my order arrive?","a":"We roast on Monday and deliver within 2 days, so most orders arrive by Wednesday."},{"q":"Can I cancel my subscription?","a":"Yes — reply to any delivery email and we pause or cancel it. No fees."}]},"finalCta":{"headline":"Make tomorrow's coffee the best part of your morning"},"footer":{"text":"Ember & Bean — a two-person roastery in Dublin."}},"desk-lamp":{"business":{"name":"Northlight Studio","email":"support@northlight.example"},"product":{"name":"Halo LED Desk Lamp","tagline":"Eye-friendly light for long work days","description":"Flicker-free LED desk lamp with 5 color temperatures, a USB-C charging port and a memory function.","price":79,"compareAtPrice":99,"currency":"USD","images":["data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgODAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9Ik1vZGVybiBMRUQgZGVzayBsYW1wIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNlZWYzZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNjYmQ4ZjYiLz48L2xpbmVhckdyYWRpZW50PgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJnbG93IiBjeD0iNTAlIiBjeT0iMCUiIHI9IjcwJSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmN2Q2IiBzdG9wLW9wYWNpdHk9Ii45NSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmZjdkNiIgc3RvcC1vcGFjaXR5PSIwIi8+PC9yYWRpYWxHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ibWV0YWwiIHgxPSIwIiB4Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMWUyOTNiIi8+PHN0b3Agb2Zmc2V0PSIuNSIgc3RvcC1jb2xvcj0iIzQ3NTU2OSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzBmMTcyYSIvPjwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI4MDAiIGhlaWdodD0iODAwIiBmaWxsPSJ1cmwoI2JnKSIvPgogIDxyZWN0IHg9IjAiIHk9IjYxMCIgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxOTAiIGZpbGw9IiNiOWM4ZWEiLz4KICA8cGF0aCBkPSJNMzMwIDMwMCBMMTgwIDY0MCBMNjQwIDY0MCBMNTIwIDMwMCBaIiBmaWxsPSJ1cmwoI2dsb3cpIi8+CiAgPGVsbGlwc2UgY3g9IjI1MCIgY3k9IjY2MCIgcng9IjE1MCIgcnk9IjIyIiBmaWxsPSIjMGIxNjMwIiBvcGFjaXR5PSIuMTgiLz4KICA8cmVjdCB4PSIxNDAiIHk9IjYxMCIgd2lkdGg9IjIyMCIgaGVpZ2h0PSIzNCIgcng9IjE3IiBmaWxsPSJ1cmwoI21ldGFsKSIvPgogIDxyZWN0IHg9IjIzNiIgeT0iMzgwIiB3aWR0aD0iMjIiIGhlaWdodD0iMjQwIiByeD0iMTEiIGZpbGw9InVybCgjbWV0YWwpIiB0cmFuc2Zvcm09InJvdGF0ZSgtMTIgMjQ3IDUwMCkiLz4KICA8Y2lyY2xlIGN4PSIyNzUiIGN5PSIzODUiIHI9IjIyIiBmaWxsPSIjMjU2M2ViIi8+CiAgPHJlY3QgeD0iMjc1IiB5PSIyMzAiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMDAiIHJ4PSIxMSIgZmlsbD0idXJsKCNtZXRhbCkiIHRyYW5zZm9ybT0icm90YXRlKDQ4IDI4NiAzMzApIi8+CiAgPGNpcmNsZSBjeD0iNDQwIiBjeT0iMjUwIiByPSIyMCIgZmlsbD0iIzI1NjNlYiIvPgogIDxwYXRoIGQ9Ik00MjAgMjMwIEw2MDAgMzAwIFE2MTAgMzMwIDU4NSAzMzggTDQwNSAyNzAgUTM5NSAyNDAgNDIwIDIzMCBaIiBmaWxsPSJ1cmwoI21ldGFsKSIvPgogIDxwYXRoIGQ9Ik00MTAgMjY4IEw1ODggMzM1IiBzdHJva2U9IiNmZmY3ZDYiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHJlY3QgeD0iNTYwIiB5PSI1NDAiIHdpZHRoPSIxMjAiIGhlaWdodD0iODAiIHJ4PSIxMCIgZmlsbD0iI2ZmZiIvPgogIDxyZWN0IHg9IjU3NSIgeT0iNTU1IiB3aWR0aD0iOTAiIGhlaWdodD0iOCIgcng9IjQiIGZpbGw9IiNjYmQ1ZTEiLz48cmVjdCB4PSI1NzUiIHk9IjU3MiIgd2lkdGg9IjcwIiBoZWlnaHQ9IjgiIHJ4PSI0IiBmaWxsPSIjY2JkNWUxIi8+PHJlY3QgeD0iNTc1IiB5PSI1ODkiIHdpZHRoPSI4MCIgaGVpZ2h0PSI4IiByeD0iNCIgZmlsbD0iI2NiZDVlMSIvPgogIDxyZWN0IHg9IjQ3MCIgeT0iNTgwIiB3aWR0aD0iNzAiIGhlaWdodD0iNDAiIHJ4PSI4IiBmaWxsPSIjMDg5MWIyIiBvcGFjaXR5PSIuODUiLz4KPC9zdmc+Cg=="],"variants":["Graphite","Arctic white"],"variantLabel":"Color"},"theme":{"preset":"ocean","font":"grotesk","radius":"soft"},"seo":{"title":"Halo LED Desk Lamp — flicker-free | Northlight","description":"A flicker-free LED desk lamp with 5 color modes, USB-C charging and auto-dimming. Free 2-day shipping.","url":"https://example.com/halo/"},"cta":{"type":"link","url":"https://checkout.example.com/halo","text":"Buy Halo"},"hero":{"eyebrow":"Designed for people who work late","headline":"Work late without the **tired eyes**","subheadline":"Halo spreads soft, flicker-free light across your whole desk — so you can focus for hours without squinting or headaches.","bullets":["Flicker-free LED, no blue-light glare","5 color modes + 10 brightness levels","Charges your phone via USB-C"],"note":"Free 2-day shipping · 2-year warranty"},"trust":{"badges":[{"icon":"truck","text":"Free 2-day shipping"},{"icon":"shield","text":"2-year warranty"},{"icon":"refresh","text":"60-day returns"},{"icon":"lock","text":"Secure checkout"}]},"features":{"title":"Small lamp. Big difference.","items":[{"icon":"sun","title":"Wide, even light","text":"A 40 cm light bar covers your whole desk — no dark corners."},{"icon":"moon","title":"Warm to daylight","text":"From cozy 2700K to crisp 6500K. Match the light to the task."},{"icon":"battery","title":"USB-C charging","text":"A built-in 18W port keeps your phone topped up."},{"icon":"bolt","title":"Memory function","text":"Turns on exactly the way you left it."},{"icon":"clock","title":"Auto-off timer","text":"Shuts off after 45 minutes if you forget."},{"icon":"sparkle","title":"Touch controls","text":"Slide to dim, tap to change color. No fiddly buttons."}]},"highlights":{"title":"Built for real desks","items":[{"title":"Light where you need it","text":"The arm rotates 180° and the head tilts 90°, so you can light your keyboard, sketchbook or video calls.","bullets":["180° rotating arm","90° tilting head","Weighted, non-slip base"],"image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgODAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9Ik1vZGVybiBMRUQgZGVzayBsYW1wIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNlZWYzZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNjYmQ4ZjYiLz48L2xpbmVhckdyYWRpZW50PgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJnbG93IiBjeD0iNTAlIiBjeT0iMCUiIHI9IjcwJSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmN2Q2IiBzdG9wLW9wYWNpdHk9Ii45NSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmZjdkNiIgc3RvcC1vcGFjaXR5PSIwIi8+PC9yYWRpYWxHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ibWV0YWwiIHgxPSIwIiB4Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMWUyOTNiIi8+PHN0b3Agb2Zmc2V0PSIuNSIgc3RvcC1jb2xvcj0iIzQ3NTU2OSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzBmMTcyYSIvPjwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI4MDAiIGhlaWdodD0iODAwIiBmaWxsPSJ1cmwoI2JnKSIvPgogIDxyZWN0IHg9IjAiIHk9IjYxMCIgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxOTAiIGZpbGw9IiNiOWM4ZWEiLz4KICA8cGF0aCBkPSJNMzMwIDMwMCBMMTgwIDY0MCBMNjQwIDY0MCBMNTIwIDMwMCBaIiBmaWxsPSJ1cmwoI2dsb3cpIi8+CiAgPGVsbGlwc2UgY3g9IjI1MCIgY3k9IjY2MCIgcng9IjE1MCIgcnk9IjIyIiBmaWxsPSIjMGIxNjMwIiBvcGFjaXR5PSIuMTgiLz4KICA8cmVjdCB4PSIxNDAiIHk9IjYxMCIgd2lkdGg9IjIyMCIgaGVpZ2h0PSIzNCIgcng9IjE3IiBmaWxsPSJ1cmwoI21ldGFsKSIvPgogIDxyZWN0IHg9IjIzNiIgeT0iMzgwIiB3aWR0aD0iMjIiIGhlaWdodD0iMjQwIiByeD0iMTEiIGZpbGw9InVybCgjbWV0YWwpIiB0cmFuc2Zvcm09InJvdGF0ZSgtMTIgMjQ3IDUwMCkiLz4KICA8Y2lyY2xlIGN4PSIyNzUiIGN5PSIzODUiIHI9IjIyIiBmaWxsPSIjMjU2M2ViIi8+CiAgPHJlY3QgeD0iMjc1IiB5PSIyMzAiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMDAiIHJ4PSIxMSIgZmlsbD0idXJsKCNtZXRhbCkiIHRyYW5zZm9ybT0icm90YXRlKDQ4IDI4NiAzMzApIi8+CiAgPGNpcmNsZSBjeD0iNDQwIiBjeT0iMjUwIiByPSIyMCIgZmlsbD0iIzI1NjNlYiIvPgogIDxwYXRoIGQ9Ik00MjAgMjMwIEw2MDAgMzAwIFE2MTAgMzMwIDU4NSAzMzggTDQwNSAyNzAgUTM5NSAyNDAgNDIwIDIzMCBaIiBmaWxsPSJ1cmwoI21ldGFsKSIvPgogIDxwYXRoIGQ9Ik00MTAgMjY4IEw1ODggMzM1IiBzdHJva2U9IiNmZmY3ZDYiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHJlY3QgeD0iNTYwIiB5PSI1NDAiIHdpZHRoPSIxMjAiIGhlaWdodD0iODAiIHJ4PSIxMCIgZmlsbD0iI2ZmZiIvPgogIDxyZWN0IHg9IjU3NSIgeT0iNTU1IiB3aWR0aD0iOTAiIGhlaWdodD0iOCIgcng9IjQiIGZpbGw9IiNjYmQ1ZTEiLz48cmVjdCB4PSI1NzUiIHk9IjU3MiIgd2lkdGg9IjcwIiBoZWlnaHQ9IjgiIHJ4PSI0IiBmaWxsPSIjY2JkNWUxIi8+PHJlY3QgeD0iNTc1IiB5PSI1ODkiIHdpZHRoPSI4MCIgaGVpZ2h0PSI4IiByeD0iNCIgZmlsbD0iI2NiZDVlMSIvPgogIDxyZWN0IHg9IjQ3MCIgeT0iNTgwIiB3aWR0aD0iNzAiIGhlaWdodD0iNDAiIHJ4PSI4IiBmaWxsPSIjMDg5MWIyIiBvcGFjaXR5PSIuODUiLz4KPC9zdmc+Cg=="},{"title":"Easy on your eyes","text":"A diffuser panel removes glare and hot spots. The light stays steady even on video — no flicker lines.","icon":"smile"}]},"comparison":{"title":"Halo vs. a regular desk lamp","columns":["Halo","Regular lamp"],"rows":[{"label":"Flicker-free","values":[true,false]},{"label":"Adjustable color temperature","values":["5 modes","1"]},{"label":"USB-C phone charging","values":[true,false]},{"label":"Auto-off timer","values":[true,false]},{"label":"Warranty","values":["2 years","Usually 90 days"]}]},"pricing":{"title":"One for you, one for them","plans":[{"name":"Halo","price":79,"compareAtPrice":99,"features":["1 lamp","Free 2-day shipping","2-year warranty"],"url":"https://checkout.example.com/halo"},{"name":"Halo Duo","price":139,"compareAtPrice":198,"highlight":true,"badge":"Save $59","features":["2 lamps — any color","Free 2-day shipping","2-year warranty"],"url":"https://checkout.example.com/halo-duo"}]},"guarantee":{"title":"60 nights to decide","text":"Use Halo for 60 days. If it doesn't make your desk better, send it back for a full refund. Return shipping is on us."},"faq":{"items":[{"q":"Does it need batteries?","a":"No. It plugs into any wall socket with the included adapter."},{"q":"How long do the LEDs last?","a":"The LEDs are rated for about 50,000 hours."},{"q":"Can it clamp to my desk?","a":"Halo has a weighted base. A clamp accessory is available on request."},{"q":"Where do you ship?","a":"We ship free within the US. International shipping is calculated at checkout."}]},"finalCta":{"headline":"Give your eyes a break tonight","subheadline":"Free 2-day shipping · 60-day returns · 2-year warranty"}},"fitness-program":{"business":{"name":"Forge Fitness","email":"coach@forgefitness.example","socials":{"youtube":"https://youtube.com/","instagram":"https://instagram.com/"}},"product":{"name":"30-Day Home Shred","tagline":"Get fit at home in 25 minutes a day","description":"A 30-day bodyweight program with follow-along videos, a printable plan and a simple meal guide. No gym, no equipment.","price":19,"compareAtPrice":49,"currency":"USD","images":["data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgODAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlBob25lIHNob3dpbmcgYSAzMC1kYXkgdHJhaW5pbmcgcGxhbiI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImJnIiBjeD0iNTAlIiBjeT0iMzAlIiByPSI4MCUiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzJhMWQ1YyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzBiMGIxNCIvPjwvcmFkaWFsR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InNjcmVlbiIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzFiMTgzMCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzEyMTAyMiIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImFjYyIgeDE9IjAiIHgyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM4YjVjZjYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyMmQzZWUiLz48L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjgwMCIgZmlsbD0idXJsKCNiZykiLz4KICA8Y2lyY2xlIGN4PSI0MDAiIGN5PSI0MDAiIHI9IjMwMCIgZmlsbD0idXJsKCNhY2MpIiBvcGFjaXR5PSIuMTIiLz4KICA8cmVjdCB4PSIyNTAiIHk9IjkwIiB3aWR0aD0iMzAwIiBoZWlnaHQ9IjYyMCIgcng9IjQ2IiBmaWxsPSIjMDUwNTBhIi8+CiAgPHJlY3QgeD0iMjY0IiB5PSIxMDQiIHdpZHRoPSIyNzIiIGhlaWdodD0iNTkyIiByeD0iMzYiIGZpbGw9InVybCgjc2NyZWVuKSIvPgogIDxyZWN0IHg9IjM2MCIgeT0iMTE2IiB3aWR0aD0iODAiIGhlaWdodD0iMTgiIHJ4PSI5IiBmaWxsPSIjMDUwNTBhIi8+CiAgPHRleHQgeD0iMjkwIiB5PSIxODAiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZmlsbD0iI2EzYTNiYSI+REFZIDEyIE9GIDMwPC90ZXh0PgogIDx0ZXh0IHg9IjI5MCIgeT0iMjE0IiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNlY2VjZjUiPkZ1bGwtYm9keSBidXJuPC90ZXh0PgogIDxjaXJjbGUgY3g9IjQwMCIgY3k9IjMyMCIgcj0iNzIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzI2MjYzYSIgc3Ryb2tlLXdpZHRoPSIxNiIvPgogIDxjaXJjbGUgY3g9IjQwMCIgY3k9IjMyMCIgcj0iNzIiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNhY2MpIiBzdHJva2Utd2lkdGg9IjE2IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1kYXNoYXJyYXk9IjQ1MiIgc3Ryb2tlLWRhc2hvZmZzZXQ9IjEyMCIgdHJhbnNmb3JtPSJyb3RhdGUoLTkwIDQwMCAzMjApIi8+CiAgPHRleHQgeD0iNDAwIiB5PSIzMTQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzNCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2VjZWNmNSI+MTg6MjQ8L3RleHQ+CiAgPHRleHQgeD0iNDAwIiB5PSIzNDIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMyIgZmlsbD0iI2EzYTNiYSI+TUlOVVRFUyBMRUZUPC90ZXh0PgogIDxnIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiI+CiAgICA8cmVjdCB4PSIyODYiIHk9IjQyMCIgd2lkdGg9IjIyOCIgaGVpZ2h0PSI2MiIgcng9IjE0IiBmaWxsPSIjMWYxYzM4Ii8+PGNpcmNsZSBjeD0iMzE4IiBjeT0iNDUxIiByPSIxNiIgZmlsbD0iIzhiNWNmNiIvPjx0ZXh0IHg9IjM0NiIgeT0iNDQ3IiBmb250LXNpemU9IjE2IiBmaWxsPSIjZWNlY2Y1IiBmb250LXdlaWdodD0iNzAwIj5TcXVhdCBqdW1wczwvdGV4dD48dGV4dCB4PSIzNDYiIHk9IjQ2NyIgZm9udC1zaXplPSIxMiIgZmlsbD0iI2EzYTNiYSI+MyDDlyAxMiByZXBzPC90ZXh0PgogICAgPHJlY3QgeD0iMjg2IiB5PSI0OTQiIHdpZHRoPSIyMjgiIGhlaWdodD0iNjIiIHJ4PSIxNCIgZmlsbD0iIzFmMWMzOCIvPjxjaXJjbGUgY3g9IjMxOCIgY3k9IjUyNSIgcj0iMTYiIGZpbGw9IiMyMmQzZWUiLz48dGV4dCB4PSIzNDYiIHk9IjUyMSIgZm9udC1zaXplPSIxNiIgZmlsbD0iI2VjZWNmNSIgZm9udC13ZWlnaHQ9IjcwMCI+UHVzaC11cHM8L3RleHQ+PHRleHQgeD0iMzQ2IiB5PSI1NDEiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiNhM2EzYmEiPjMgw5cgMTAgcmVwczwvdGV4dD4KICAgIDxyZWN0IHg9IjI4NiIgeT0iNTY4IiB3aWR0aD0iMjI4IiBoZWlnaHQ9IjYyIiByeD0iMTQiIGZpbGw9IiMxZjFjMzgiLz48Y2lyY2xlIGN4PSIzMTgiIGN5PSI1OTkiIHI9IjE2IiBmaWxsPSIjOGI1Y2Y2IiBvcGFjaXR5PSIuNSIvPjx0ZXh0IHg9IjM0NiIgeT0iNTk1IiBmb250LXNpemU9IjE2IiBmaWxsPSIjZWNlY2Y1IiBmb250LXdlaWdodD0iNzAwIj5QbGFuayBob2xkPC90ZXh0Pjx0ZXh0IHg9IjM0NiIgeT0iNjE1IiBmb250LXNpemU9IjEyIiBmaWxsPSIjYTNhM2JhIj4zIMOXIDQ1IHNlYzwvdGV4dD4KICA8L2c+CiAgPHJlY3QgeD0iMzMwIiB5PSI2NTIiIHdpZHRoPSIxNDAiIGhlaWdodD0iNiIgcng9IjMiIGZpbGw9IiMzYTNhNTUiLz4KICA8ZyB0cmFuc2Zvcm09InJvdGF0ZSgtMjAgMTUwIDYwMCkiPjxyZWN0IHg9IjgwIiB5PSI1ODUiIHdpZHRoPSIxNDAiIGhlaWdodD0iMjIiIHJ4PSIxMSIgZmlsbD0iIzNhM2E1NSIvPjxyZWN0IHg9IjYwIiB5PSI1NjAiIHdpZHRoPSIzNCIgaGVpZ2h0PSI3MiIgcng9IjEwIiBmaWxsPSJ1cmwoI2FjYykiLz48cmVjdCB4PSIyMDYiIHk9IjU2MCIgd2lkdGg9IjM0IiBoZWlnaHQ9IjcyIiByeD0iMTAiIGZpbGw9InVybCgjYWNjKSIvPjwvZz4KPC9zdmc+Cg=="]},"theme":{"preset":"midnight","radius":"soft"},"seo":{"title":"30-Day Home Shred — no gym needed | Forge Fitness","description":"A 25-minute-a-day bodyweight program with follow-along videos and a meal guide. Instant access.","url":"https://example.com/shred/"},"cta":{"type":"link","url":"https://gumroad.com/l/example","text":"Start today"},"hero":{"eyebrow":"Instant digital access","headline":"Get fit at home in **25 minutes a day**","subheadline":"A simple 30-day plan with follow-along videos. No gym, no equipment, no guessing what to do next.","bullets":["30 follow-along workout videos","Works for beginners and intermediates","Lifetime access on any device"],"note":"One-time payment · Instant access · 14-day refund","chip":"No equipment","chipIcon":"bolt"},"problem":{"title":"Sound familiar?","points":["You pay for a gym membership you never use","You start a random YouTube workout and quit after 3 days","You don't know if you're doing the right exercises"],"solution":"Home Shred tells you **exactly** what to do every day — just press play."},"features":{"title":"Everything you need, nothing you don't","items":[{"icon":"play","title":"30 follow-along videos","text":"Press play and train with your coach. Every move is shown and explained."},{"icon":"target","title":"Progressive plan","text":"Workouts get a little harder each week so you keep improving."},{"icon":"card","title":"Printable calendar","text":"Tick off each day and watch your streak grow."},{"icon":"heart","title":"Simple meal guide","text":"Easy, budget-friendly meals that support your training."}]},"highlights":{"title":"Made for real, busy lives","items":[{"title":"25 minutes. That's it.","text":"Every workout fits into a lunch break. Warm-up and cool-down included.","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgODAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlBob25lIHNob3dpbmcgYSAzMC1kYXkgdHJhaW5pbmcgcGxhbiI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImJnIiBjeD0iNTAlIiBjeT0iMzAlIiByPSI4MCUiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzJhMWQ1YyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzBiMGIxNCIvPjwvcmFkaWFsR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InNjcmVlbiIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzFiMTgzMCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzEyMTAyMiIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImFjYyIgeDE9IjAiIHgyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM4YjVjZjYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyMmQzZWUiLz48L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjgwMCIgZmlsbD0idXJsKCNiZykiLz4KICA8Y2lyY2xlIGN4PSI0MDAiIGN5PSI0MDAiIHI9IjMwMCIgZmlsbD0idXJsKCNhY2MpIiBvcGFjaXR5PSIuMTIiLz4KICA8cmVjdCB4PSIyNTAiIHk9IjkwIiB3aWR0aD0iMzAwIiBoZWlnaHQ9IjYyMCIgcng9IjQ2IiBmaWxsPSIjMDUwNTBhIi8+CiAgPHJlY3QgeD0iMjY0IiB5PSIxMDQiIHdpZHRoPSIyNzIiIGhlaWdodD0iNTkyIiByeD0iMzYiIGZpbGw9InVybCgjc2NyZWVuKSIvPgogIDxyZWN0IHg9IjM2MCIgeT0iMTE2IiB3aWR0aD0iODAiIGhlaWdodD0iMTgiIHJ4PSI5IiBmaWxsPSIjMDUwNTBhIi8+CiAgPHRleHQgeD0iMjkwIiB5PSIxODAiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZmlsbD0iI2EzYTNiYSI+REFZIDEyIE9GIDMwPC90ZXh0PgogIDx0ZXh0IHg9IjI5MCIgeT0iMjE0IiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNlY2VjZjUiPkZ1bGwtYm9keSBidXJuPC90ZXh0PgogIDxjaXJjbGUgY3g9IjQwMCIgY3k9IjMyMCIgcj0iNzIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzI2MjYzYSIgc3Ryb2tlLXdpZHRoPSIxNiIvPgogIDxjaXJjbGUgY3g9IjQwMCIgY3k9IjMyMCIgcj0iNzIiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNhY2MpIiBzdHJva2Utd2lkdGg9IjE2IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1kYXNoYXJyYXk9IjQ1MiIgc3Ryb2tlLWRhc2hvZmZzZXQ9IjEyMCIgdHJhbnNmb3JtPSJyb3RhdGUoLTkwIDQwMCAzMjApIi8+CiAgPHRleHQgeD0iNDAwIiB5PSIzMTQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzNCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2VjZWNmNSI+MTg6MjQ8L3RleHQ+CiAgPHRleHQgeD0iNDAwIiB5PSIzNDIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMyIgZmlsbD0iI2EzYTNiYSI+TUlOVVRFUyBMRUZUPC90ZXh0PgogIDxnIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiI+CiAgICA8cmVjdCB4PSIyODYiIHk9IjQyMCIgd2lkdGg9IjIyOCIgaGVpZ2h0PSI2MiIgcng9IjE0IiBmaWxsPSIjMWYxYzM4Ii8+PGNpcmNsZSBjeD0iMzE4IiBjeT0iNDUxIiByPSIxNiIgZmlsbD0iIzhiNWNmNiIvPjx0ZXh0IHg9IjM0NiIgeT0iNDQ3IiBmb250LXNpemU9IjE2IiBmaWxsPSIjZWNlY2Y1IiBmb250LXdlaWdodD0iNzAwIj5TcXVhdCBqdW1wczwvdGV4dD48dGV4dCB4PSIzNDYiIHk9IjQ2NyIgZm9udC1zaXplPSIxMiIgZmlsbD0iI2EzYTNiYSI+MyDDlyAxMiByZXBzPC90ZXh0PgogICAgPHJlY3QgeD0iMjg2IiB5PSI0OTQiIHdpZHRoPSIyMjgiIGhlaWdodD0iNjIiIHJ4PSIxNCIgZmlsbD0iIzFmMWMzOCIvPjxjaXJjbGUgY3g9IjMxOCIgY3k9IjUyNSIgcj0iMTYiIGZpbGw9IiMyMmQzZWUiLz48dGV4dCB4PSIzNDYiIHk9IjUyMSIgZm9udC1zaXplPSIxNiIgZmlsbD0iI2VjZWNmNSIgZm9udC13ZWlnaHQ9IjcwMCI+UHVzaC11cHM8L3RleHQ+PHRleHQgeD0iMzQ2IiB5PSI1NDEiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiNhM2EzYmEiPjMgw5cgMTAgcmVwczwvdGV4dD4KICAgIDxyZWN0IHg9IjI4NiIgeT0iNTY4IiB3aWR0aD0iMjI4IiBoZWlnaHQ9IjYyIiByeD0iMTQiIGZpbGw9IiMxZjFjMzgiLz48Y2lyY2xlIGN4PSIzMTgiIGN5PSI1OTkiIHI9IjE2IiBmaWxsPSIjOGI1Y2Y2IiBvcGFjaXR5PSIuNSIvPjx0ZXh0IHg9IjM0NiIgeT0iNTk1IiBmb250LXNpemU9IjE2IiBmaWxsPSIjZWNlY2Y1IiBmb250LXdlaWdodD0iNzAwIj5QbGFuayBob2xkPC90ZXh0Pjx0ZXh0IHg9IjM0NiIgeT0iNjE1IiBmb250LXNpemU9IjEyIiBmaWxsPSIjYTNhM2JhIj4zIMOXIDQ1IHNlYzwvdGV4dD4KICA8L2c+CiAgPHJlY3QgeD0iMzMwIiB5PSI2NTIiIHdpZHRoPSIxNDAiIGhlaWdodD0iNiIgcng9IjMiIGZpbGw9IiMzYTNhNTUiLz4KICA8ZyB0cmFuc2Zvcm09InJvdGF0ZSgtMjAgMTUwIDYwMCkiPjxyZWN0IHg9IjgwIiB5PSI1ODUiIHdpZHRoPSIxNDAiIGhlaWdodD0iMjIiIHJ4PSIxMSIgZmlsbD0iIzNhM2E1NSIvPjxyZWN0IHg9IjYwIiB5PSI1NjAiIHdpZHRoPSIzNCIgaGVpZ2h0PSI3MiIgcng9IjEwIiBmaWxsPSJ1cmwoI2FjYykiLz48cmVjdCB4PSIyMDYiIHk9IjU2MCIgd2lkdGg9IjM0IiBoZWlnaHQ9IjcyIiByeD0iMTAiIGZpbGw9InVybCgjYWNjKSIvPjwvZz4KPC9zdmc+Cg=="},{"title":"Train anywhere","text":"Living room, hotel room or garden. All you need is space for a towel.","icon":"globe"}]},"steps":{"title":"Start in 2 minutes","items":[{"title":"Get instant access","text":"Pay once and the program lands in your inbox."},{"title":"Press play on Day 1","text":"Watch on your phone, laptop or TV."},{"title":"Show up for 30 days","text":"Follow the plan and feel the difference."}]},"guarantee":{"title":"14-day no-sweat refund","text":"Try the first two weeks. If it's not for you, email us within 14 days and get a full refund."},"faq":{"items":[{"q":"I'm a complete beginner. Is this for me?","a":"Yes. Every exercise has an easier version shown on screen."},{"q":"Do I need any equipment?","a":"No. A towel or mat is nice to have, but not required."},{"q":"How do I get access?","a":"Right after payment you receive an email with your private link. Watch on any device."},{"q":"Is it a subscription?","a":"No. It's a one-time payment with lifetime access."}]},"finalCta":{"headline":"Day 1 is 25 minutes away","subheadline":"One-time payment. Lifetime access. 14-day refund."}},"honey":{"business":{"name":"Bee Happy Farm","whatsapp":"+8801700000000","phone":"+880 1700-000000","email":"orders@beehappyfarm.example","address":"Khulna, Bangladesh","socials":{"facebook":"https://facebook.com/","instagram":"https://instagram.com/"}},"product":{"name":"Wild Forest Honey","tagline":"Raw honey from wild forest hives","description":"Unheated, unfiltered honey collected by hand from wild hives. Nothing added, nothing taken away.","price":850,"compareAtPrice":1050,"currency":"BDT","images":["data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgODAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkphciBvZiByYXcgaG9uZXkiPgogIDxkZWZzPgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJiZyIgY3g9IjM1JSIgY3k9IjI1JSIgcj0iODUlIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmY0ZGMiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmMWQzYTEiLz48L3JhZGlhbEdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJob25leSIgeDE9IjAiIHgyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNjNDZhMGEiLz48c3RvcCBvZmZzZXQ9Ii40NSIgc3RvcC1jb2xvcj0iI2YyYTQxNyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2I4NWQwNyIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImdsYXNzIiB4MT0iMCIgeDI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIuNTUiLz48c3RvcCBvZmZzZXQ9Ii4yIiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9Ii4wNSIvPjxzdG9wIG9mZnNldD0iLjg1IiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9IjAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZmYiIHN0b3Atb3BhY2l0eT0iLjI1Ii8+PC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ibGlkIiB4MT0iMCIgeDI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzViM2ExZSIvPjxzdG9wIG9mZnNldD0iLjUiIHN0b3AtY29sb3I9IiM4YTVhMmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM0YTJlMTciLz48L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjgwMCIgZmlsbD0idXJsKCNiZykiLz4KICA8ZyBmaWxsPSIjZThiODY2IiBvcGFjaXR5PSIuNDUiPgogICAgPHBhdGggZD0iTTExMCAxMjBsMzQgMjB2NDBsLTM0IDIwLTM0LTIwdi00MHoiLz48cGF0aCBkPSJNMTgwIDE2MGwzNCAyMHY0MGwtMzQgMjAtMzQtMjB2LTQweiIvPjxwYXRoIGQ9Ik0xMTAgMjAwbDM0IDIwdjQwbC0zNCAyMC0zNC0yMHYtNDB6Ii8+CiAgICA8cGF0aCBkPSJNNjYwIDU2MGwzNCAyMHY0MGwtMzQgMjAtMzQtMjB2LTQweiIvPjxwYXRoIGQ9Ik03MDAgNjQwbDM0IDIwdjQwbC0zNCAyMC0zNC0yMHYtNDB6Ii8+CiAgPC9nPgogIDxlbGxpcHNlIGN4PSI0MDAiIGN5PSI2OTAiIHJ4PSIyMzAiIHJ5PSIzNCIgZmlsbD0iIzhhNWEyZiIgb3BhY2l0eT0iLjIyIi8+CiAgPHJlY3QgeD0iMjE1IiB5PSIyNTAiIHdpZHRoPSIzNzAiIGhlaWdodD0iNDQwIiByeD0iNzAiIGZpbGw9InVybCgjaG9uZXkpIi8+CiAgPHJlY3QgeD0iMjE1IiB5PSIyNTAiIHdpZHRoPSIzNzAiIGhlaWdodD0iNDQwIiByeD0iNzAiIGZpbGw9InVybCgjZ2xhc3MpIi8+CiAgPHJlY3QgeD0iMjQ1IiB5PSIyMDAiIHdpZHRoPSIzMTAiIGhlaWdodD0iNzAiIHJ4PSIxOCIgZmlsbD0idXJsKCNsaWQpIi8+CiAgPHJlY3QgeD0iMjQ1IiB5PSIyMDAiIHdpZHRoPSIzMTAiIGhlaWdodD0iMTYiIHJ4PSI4IiBmaWxsPSIjYTg3NzRhIiBvcGFjaXR5PSIuNiIvPgogIDxwYXRoIGQ9Ik0yNDUgMjU1aDMxMHYxMkgyNDV6IiBmaWxsPSIjM2MyNDEyIiBvcGFjaXR5PSIuMzUiLz4KICA8cmVjdCB4PSIyNTUiIHk9IjM4MCIgd2lkdGg9IjI5MCIgaGVpZ2h0PSIxOTAiIHJ4PSIyMiIgZmlsbD0iI2ZmZmFmMCIvPgogIDxyZWN0IHg9IjI1NSIgeT0iMzgwIiB3aWR0aD0iMjkwIiBoZWlnaHQ9IjE5MCIgcng9IjIyIiBmaWxsPSJub25lIiBzdHJva2U9IiM5YTNhMTIiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWRhc2hhcnJheT0iMiAxMCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHRleHQgeD0iNDAwIiB5PSI0NDgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLCBzZXJpZiIgZm9udC1zaXplPSIzMCIgZmlsbD0iIzlhM2ExMiIgbGV0dGVyLXNwYWNpbmc9IjYiPlJBVzwvdGV4dD4KICA8dGV4dCB4PSI0MDAiIHk9IjUwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsIHNlcmlmIiBmb250LXdlaWdodD0iNzAwIiBmb250LXNpemU9IjQ2IiBmaWxsPSIjMmIyMTE4Ij5XaWxkIEhvbmV5PC90ZXh0PgogIDx0ZXh0IHg9IjQwMCIgeT0iNTQwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IiM2YjVhNGEiIGxldHRlci1zcGFjaW5nPSIzIj41MDAgZyDCtyBVTkhFQVRFRDwvdGV4dD4KICA8cGF0aCBkPSJNMjUwIDMwMGMzMCAxMCA0MCA0MCAyMCA2MCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utb3BhY2l0eT0iLjYiIHN0cm9rZS13aWR0aD0iMTIiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxnIHRyYW5zZm9ybT0icm90YXRlKDI4IDYwMCAyNjApIj4KICAgIDxyZWN0IHg9IjU4NSIgeT0iODAiIHdpZHRoPSIxOCIgaGVpZ2h0PSIyNjAiIHJ4PSI5IiBmaWxsPSIjOGE1YTJmIi8+CiAgICA8ZyBmaWxsPSIjYTg3NzRhIj48cmVjdCB4PSI1NjAiIHk9IjMwMCIgd2lkdGg9IjY4IiBoZWlnaHQ9IjE4IiByeD0iOSIvPjxyZWN0IHg9IjU1NiIgeT0iMzI0IiB3aWR0aD0iNzYiIGhlaWdodD0iMTgiIHJ4PSI5Ii8+PHJlY3QgeD0iNTYwIiB5PSIzNDgiIHdpZHRoPSI2OCIgaGVpZ2h0PSIxOCIgcng9IjkiLz48L2c+CiAgICA8cGF0aCBkPSJNNTk0IDM3MmMwIDMwLTEwIDYwLTYgOTAiIHN0cm9rZT0iI2YyYTQxNyIgc3Ryb2tlLXdpZHRoPSIxNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBmaWxsPSJub25lIi8+CiAgPC9nPgo8L3N2Zz4K"],"stockNote":"Small harvest — limited jars this season"},"theme":{"preset":"earth","radius":"round"},"seo":{"title":"Wild Forest Honey — 100% raw | Bee Happy Farm","description":"Raw, unheated wild forest honey delivered to your door. Cash on delivery all over the country.","url":"https://example.com/honey/","locale":"en-IN"},"cta":{"type":"form","text":"Order now"},"announcement":{"text":"🚚 Free delivery on 1 kg and bigger jars"},"hero":{"eyebrow":"New harvest just arrived","headline":"Real honey. **Straight from the forest.**","subheadline":"Thick, golden and full of flavour — raw honey the way nature made it. Never heated, never mixed with sugar syrup.","bullets":["100% raw and unheated","Hand-collected from wild hives","Pay cash when it arrives"],"note":"Cash on delivery · Delivery in 2-4 days","chip":"Hand-harvested","chipIcon":"leaf"},"trust":{"badges":[{"icon":"cash","text":"Cash on delivery"},{"icon":"truck","text":"Nationwide delivery"},{"icon":"leaf","text":"No sugar, no syrup"},{"icon":"refresh","text":"7-day return"}]},"problem":{"title":"Tired of \"honey\" that isn't really honey?","points":["Store-bought honey that tastes like sugar water","Labels that say \"pure\" but never tell you where it came from","Honey heated so much that the good stuff is gone"],"solution":"Our honey goes from the hive to the jar — **and that's it.**"},"features":{"eyebrow":"Why it's different","title":"Honey the way your grandparents knew it","items":[{"icon":"leaf","title":"Raw & unheated","text":"We never heat or pasteurise, so the natural enzymes and aroma stay alive."},{"icon":"hand","title":"Collected by hand","text":"Gathered from wild hives by experienced local honey collectors."},{"icon":"drop","title":"Thick & golden","text":"Rich texture and deep flavour. It may crystallise in winter — that's a sign it's real."},{"icon":"shield","title":"Nothing added","text":"No sugar, no syrup, no preservatives. One ingredient: honey."}]},"steps":{"title":"Ordering takes 1 minute","items":[{"title":"Fill in the form","text":"Choose your jar size and tell us where to deliver."},{"title":"We call to confirm","text":"Our team confirms your order by phone or WhatsApp."},{"title":"Pay on delivery","text":"Receive your honey in 2-4 days and pay the delivery person."}]},"pricing":{"title":"Choose your jar","subtitle":"Bigger jars, better value. Free delivery on 1 kg and above.","plans":[{"name":"500 g jar","price":850,"compareAtPrice":1050,"features":["Perfect to try","Glass jar","Delivery charge applies"]},{"name":"1 kg jar","price":1600,"compareAtPrice":2100,"highlight":true,"badge":"Best value","features":["Most popular size","Glass jar","Free delivery"]},{"name":"2 kg family pack","price":3000,"compareAtPrice":4200,"features":["2 × 1 kg jars","Lasts the whole family","Free delivery"]}]},"guarantee":{"title":"7-day taste promise","text":"If the honey is not what we promised, tell us within 7 days of delivery and we will replace it or refund you.","icon":"shield"},"order":{"title":"Place your order","subtitle":"No advance payment. We confirm every order before sending it.","action":"whatsapp","fields":["name","phone","address","quantity","note"],"shipping":60,"shippingLabel":"Delivery","paymentNote":"Cash on delivery — pay when you receive it.","perks":[{"icon":"truck","text":"Delivery in 2-4 days"},{"icon":"chat","text":"Order confirmed on WhatsApp"}]},"faq":{"items":[{"q":"Why did my honey crystallise?","a":"Raw honey naturally crystallises in cool weather. Place the jar in warm (not hot) water and it turns liquid again."},{"q":"How do I pay?","a":"Cash on delivery. You pay the delivery person when the honey arrives."},{"q":"How long does delivery take?","a":"2-4 days in most areas. We confirm the exact time when we call you."},{"q":"Can I return it?","a":"Yes. If you are not satisfied, contact us within 7 days of delivery."}]},"finalCta":{"headline":"Taste the difference of real honey","subheadline":"This season's harvest is small. Order your jar today."},"footer":{"text":"A small family farm. Thank you for supporting local honey collectors."}},"serum":{"business":{"name":"Lumen Skin","email":"hello@lumenskin.example","socials":{"instagram":"https://instagram.com/","tiktok":"https://tiktok.com/"}},"product":{"name":"GLOW Vitamin C Serum","tagline":"Brighter skin in 4 weeks","description":"A lightweight 15% vitamin C serum with hyaluronic acid for a brighter, more even-looking glow.","price":29,"compareAtPrice":39,"currency":"USD","images":["data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgODAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkdsYXNzIHNlcnVtIGJvdHRsZSB3aXRoIGRyb3BwZXIiPgogIDxkZWZzPgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJiZyIgY3g9IjcwJSIgY3k9IjIwJSIgcj0iOTAlIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmYxZjYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmNmM5ZGEiLz48L3JhZGlhbEdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJsaXF1aWQiIHgxPSIwIiB4Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZTg4YWE5Ii8+PHN0b3Agb2Zmc2V0PSIuNSIgc3RvcC1jb2xvcj0iI2Y3YjhjYiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2Q5NzA4ZiIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImNhcCIgeDE9IjAiIHgyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMyYjBmMWQiLz48c3RvcCBvZmZzZXQ9Ii41IiBzdG9wLWNvbG9yPSIjNWEyYTQwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMWYwYTE1Ii8+PC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ic2hpbmUiIHgxPSIwIiB4Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9Ii43Ii8+PHN0b3Agb2Zmc2V0PSIuMjUiIHN0b3AtY29sb3I9IiNmZmYiIHN0b3Atb3BhY2l0eT0iMCIvPjwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI4MDAiIGhlaWdodD0iODAwIiBmaWxsPSJ1cmwoI2JnKSIvPgogIDxjaXJjbGUgY3g9IjYxMCIgY3k9IjIxMCIgcj0iMTIwIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNDUiLz4KICA8Y2lyY2xlIGN4PSIxNzAiIGN5PSI2MDAiIHI9IjgwIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuMzUiLz4KICA8ZyBmaWxsPSIjYzAyNjZkIiBvcGFjaXR5PSIuMjUiPjxjaXJjbGUgY3g9IjE2MCIgY3k9IjE3MCIgcj0iMTAiLz48Y2lyY2xlIGN4PSIyMTAiIGN5PSIyMzAiIHI9IjYiLz48Y2lyY2xlIGN4PSI2NDAiIGN5PSI2MjAiIHI9IjkiLz48L2c+CiAgPGVsbGlwc2UgY3g9IjQwMCIgY3k9IjcwMCIgcng9IjE3MCIgcnk9IjI2IiBmaWxsPSIjOWIyYzVhIiBvcGFjaXR5PSIuMTgiLz4KICA8cmVjdCB4PSIyNzAiIHk9IjMzMCIgd2lkdGg9IjI2MCIgaGVpZ2h0PSIzNzAiIHJ4PSI0OCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjU1Ii8+CiAgPHJlY3QgeD0iMjg1IiB5PSI0MDAiIHdpZHRoPSIyMzAiIGhlaWdodD0iMjg1IiByeD0iMzgiIGZpbGw9InVybCgjbGlxdWlkKSIvPgogIDxyZWN0IHg9IjI3MCIgeT0iMzMwIiB3aWR0aD0iMjYwIiBoZWlnaHQ9IjM3MCIgcng9IjQ4IiBmaWxsPSJ1cmwoI3NoaW5lKSIvPgogIDxyZWN0IHg9IjMzMCIgeT0iMjg1IiB3aWR0aD0iMTQwIiBoZWlnaHQ9IjU4IiByeD0iMTAiIGZpbGw9IiNlOWM2ZDQiLz4KICA8cmVjdCB4PSIzMTgiIHk9IjE1MCIgd2lkdGg9IjE2NCIgaGVpZ2h0PSIxNTAiIHJ4PSIzMCIgZmlsbD0idXJsKCNjYXApIi8+CiAgPHJlY3QgeD0iMzM4IiB5PSIxNjgiIHdpZHRoPSIyMiIgaGVpZ2h0PSIxMTAiIHJ4PSIxMSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjE4Ii8+CiAgPHJlY3QgeD0iMzA1IiB5PSI0NzAiIHdpZHRoPSIxOTAiIGhlaWdodD0iMTUwIiByeD0iMTYiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii45MiIvPgogIDx0ZXh0IHg9IjQwMCIgeT0iNTI1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSwgc2VyaWYiIGZvbnQtc2l6ZT0iMzQiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMyYjBmMWQiPkdMT1c8L3RleHQ+CiAgPHRleHQgeD0iNDAwIiB5PSI1NTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgbGV0dGVyLXNwYWNpbmc9IjMiIGZpbGw9IiM2ZDRhNWIiPlZJVEFNSU4gQyBTRVJVTTwvdGV4dD4KICA8dGV4dCB4PSI0MDAiIHk9IjU5NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE0IiBmaWxsPSIjYzAyNjZkIj4zMCBtbDwvdGV4dD4KPC9zdmc+Cg=="],"brand":"Lumen Skin","sku":"LS-GLOW-30","rating":{"value":4.8,"count":1243}},"theme":{"preset":"blush","radius":"round"},"seo":{"title":"GLOW Vitamin C Serum | Lumen Skin","description":"15% vitamin C + hyaluronic acid serum for a brighter, more even-looking glow. Free shipping and a 30-day money-back guarantee.","url":"https://example.com/glow/"},"cta":{"type":"link","url":"https://buy.stripe.com/test_example","text":"Get my glow"},"announcement":{"text":"Winter launch: 25% off + free shipping","countdownTo":"2027-01-31T23:59:00Z"},"hero":{"eyebrow":"Dermatologist-designed formula","headline":"Wake up to **brighter, glowing** skin","subheadline":"15% vitamin C and hyaluronic acid in a silky, fast-absorbing serum. One drop each morning — that's the whole routine.","bullets":["Visibly brighter skin in 4 weeks","Fragrance-free and gentle","Absorbs in seconds, no sticky feel"],"note":"Free shipping · 30-day money-back guarantee"},"trust":{"stats":[{"value":"12,000+","label":"bottles sold"},{"value":"4.8/5","label":"average rating"},{"value":"30 days","label":"money-back guarantee"},{"value":"0%","label":"fragrance & parabens"}]},"features":{"eyebrow":"Why it works","title":"Everything your skin needs. Nothing it doesn't.","items":[{"icon":"sun","title":"15% vitamin C","text":"A stable form of vitamin C that helps fade the look of dark spots."},{"icon":"drop","title":"Hyaluronic acid","text":"Pulls in moisture so skin looks plump and smooth all day."},{"icon":"leaf","title":"Clean formula","text":"Vegan, cruelty-free, no fragrance, no parabens."},{"icon":"sparkle","title":"Silky finish","text":"Absorbs in seconds and layers perfectly under makeup and SPF."}]},"steps":{"title":"Your 30-second routine","items":[{"title":"Cleanse","text":"Start with clean, dry skin in the morning."},{"title":"3-4 drops","text":"Press gently into face and neck."},{"title":"Moisturise + SPF","text":"Lock it in and protect your glow."}]},"testimonials":{"title":"Real people, real glow","items":[{"quote":"My dark spots from old breakouts are so much lighter after a month. I get compliments on my skin now!","name":"Amara J.","role":"Combination skin","rating":5,"verified":true},{"quote":"Finally a vitamin C that doesn't sting or smell weird. Absorbs super fast.","name":"Sofia R.","role":"Sensitive skin","rating":5,"verified":true},{"quote":"I've tried serums that cost 3× more. This one actually made a difference.","name":"Priya K.","role":"Dry skin","rating":5,"verified":true},{"quote":"Glowy without being greasy. My bathroom shelf is officially simpler.","name":"Hannah L.","rating":4,"verified":true}]},"pricing":{"title":"Pick your glow","plans":[{"name":"1 bottle","price":29,"compareAtPrice":39,"features":["30 ml — about 6 weeks","Free shipping"],"url":"https://buy.stripe.com/test_example"},{"name":"2 bottles","price":49,"compareAtPrice":78,"highlight":true,"badge":"Most popular","features":["Best for a 3-month routine","Free shipping","Free cotton pouch"],"url":"https://buy.stripe.com/test_example"},{"name":"3 bottles","price":69,"compareAtPrice":117,"features":["Share with a friend","Free express shipping"],"url":"https://buy.stripe.com/test_example"}]},"guarantee":{"title":"Love your skin or it's free","text":"Try GLOW for 30 days. If you don't love the results, email us and we'll refund every cent — even if the bottle is empty.","signature":"Maya, founder of Lumen Skin"},"faq":{"items":[{"q":"Is it suitable for sensitive skin?","a":"Yes. It is fragrance-free and pH-balanced. As with any new product, we recommend a patch test first."},{"q":"When will I see results?","a":"Most customers notice a brighter look in 2-4 weeks of daily use."},{"q":"Can I use it with retinol?","a":"Yes — use GLOW in the morning and retinol at night."},{"q":"How fast is shipping?","a":"Orders ship within 1 business day. Delivery usually takes 3-5 days."},{"q":"How does the guarantee work?","a":"Email hello@lumenskin.example within 30 days of delivery for a full refund. No need to send the bottle back."}]},"finalCta":{"headline":"Your glow starts tomorrow morning","subheadline":"Free shipping and a 30-day money-back guarantee."},"footer":{"links":[{"text":"Privacy","url":"/privacy"},{"text":"Terms","url":"/terms"}]}}};
+return { renderPage, validateConfig, createStarterConfig, buildPrompt, extractJson, esc, THEMES, FONT_PAIRS, RADII, resolveTheme, DEFAULT_SECTION_ORDER, DEFAULT_LABELS, ICON_NAMES, VERSION, EXAMPLES };
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+  var O = window.OneShot;
+  var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var STORE_KEY = 'oneshot-builder-v1';
+  var state = { config: null, method: 'whatsapp', device: 'desktop' };
+
+  function toast(msg) { var t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove('show'); }, 2200); }
+  function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state.config)); } catch (e) {} }
+  function load() { try { var s = localStorage.getItem(STORE_KEY); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
+  function clone(x) { return JSON.parse(JSON.stringify(x)); }
+
+  // ---------- preview ----------
+  var renderTimer;
+  function renderPreview() {
+    clearTimeout(renderTimer);
+    renderTimer = setTimeout(function () {
+      var frame = $('#preview');
+      var y = 0;
+      try { y = frame.contentWindow.scrollY; } catch (e) {}
+      frame.onload = function () { try { frame.contentWindow.scrollTo(0, y); } catch (e) {} };
+      try { frame.srcdoc = O.renderPage(state.config, { preview: true }); } catch (e) { toast('Render error: ' + e.message); }
+    }, 180);
+  }
+
+  function renderStatus() {
+    var r = O.validateConfig(state.config);
+    var sum = $('#status-sum'), list = $('#status-list');
+    var parts = [];
+    parts.push(r.errors.length ? '<span class="pill err">✖ ' + r.errors.length + ' error' + (r.errors.length > 1 ? 's' : '') + '</span>' : '<span class="pill ok">✔ Ready to publish</span>');
+    if (r.warnings.length) parts.push('<span class="pill warn">' + r.warnings.length + ' tip' + (r.warnings.length > 1 ? 's' : '') + '</span>');
+    sum.innerHTML = parts.join(' ');
+    list.innerHTML = r.errors.map(function (e) { return '<li class="e">' + O.esc(e) + '</li>'; }).join('') + r.warnings.map(function (w) { return '<li class="w">' + O.esc(w) + '</li>'; }).join('');
+    return r;
+  }
+
+  function setConfig(cfg, opts) {
+    opts = opts || {};
+    state.config = cfg;
+    if (opts.from !== 'json') $('#json').value = JSON.stringify(cfg, null, 2);
+    if (opts.from !== 'design') syncDesign();
+    renderStatus();
+    renderPreview();
+    save();
+  }
+
+  // ---------- tabs ----------
+  $$('.tab').forEach(function (t) {
+    t.addEventListener('click', function () {
+      $$('.tab').forEach(function (x) { x.setAttribute('aria-selected', String(x === t)); });
+      $$('.pane').forEach(function (p) { p.classList.toggle('on', p.id === 'pane-' + t.dataset.tab); });
+    });
+  });
+
+  // ---------- quick start ----------
+  function setMethod(v) {
+    state.method = v;
+    $$('#method button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === v)); });
+    $('#f-checkout').hidden = v !== 'link';
+    $('#f-form-extra').hidden = v !== 'form';
+  }
+  $$('#method button').forEach(function (b) { b.addEventListener('click', function () { setMethod(b.dataset.v); }); });
+
+  var uploadedImage = '';
+  function handleFile(file) {
+    if (!file || !/^image\//.test(file.type)) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      var im = new Image();
+      im.onload = function () {
+        var max = 1400, scale = Math.min(1, max / Math.max(im.width, im.height));
+        var c = document.createElement('canvas');
+        c.width = Math.round(im.width * scale); c.height = Math.round(im.height * scale);
+        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+        var data = c.toDataURL('image/webp', 0.84);
+        if (data.indexOf('data:image/webp') !== 0) data = c.toDataURL('image/jpeg', 0.84);
+        uploadedImage = data;
+        $('#drop').innerHTML = '<img src="' + data + '" alt="">Photo added (' + Math.round(data.length * 0.75 / 1024) + ' KB) — click to change';
+      };
+      im.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  }
+  $('#drop').addEventListener('click', function () { $('#q-image-file').click(); });
+  $('#drop').addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('#q-image-file').click(); } });
+  $('#q-image-file').addEventListener('change', function (e) { handleFile(e.target.files[0]); });
+  $('#drop').addEventListener('dragover', function (e) { e.preventDefault(); });
+  $('#drop').addEventListener('drop', function (e) { e.preventDefault(); handleFile(e.dataTransfer.files[0]); });
+
+  $('#quick').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var fd = new FormData(e.target), a = {};
+    fd.forEach(function (v, k) { if (String(v).trim()) a[k] = String(v).trim(); });
+    a.orderMethod = state.method;
+    if (uploadedImage) a.imageUrl = uploadedImage;
+    var prev = state.config && state.config.theme;
+    if (prev) { a.theme = prev.preset; a.font = prev.font; a.primary = prev.primary; a.radius = prev.radius; }
+    var cfg = O.createStarterConfig(a);
+    setConfig(cfg);
+    toast('Page generated ✨');
+  });
+
+  // ---------- AI ----------
+  $('#copy-prompt').addEventListener('click', function () {
+    var text = O.buildPrompt($('#brief').value);
+    var done = function () { toast('Prompt copied — paste it into your AI chat'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+    function fallback() { var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) { toast('Copy failed — select and copy manually'); } ta.remove(); }
+  });
+  $('#ai-import').addEventListener('click', function () {
+    try {
+      var cfg = O.extractJson($('#ai-answer').value);
+      setConfig(cfg);
+      var r = O.validateConfig(cfg);
+      toast(r.valid ? 'Page built from AI answer ✨' : 'Imported — fix the errors listed at the bottom');
+      if (!r.valid) $('#status').open = true;
+    } catch (e) { toast(e.message); }
+  });
+
+  // ---------- design ----------
+  var themeNames = Object.keys(O.THEMES);
+  $('#swatches').innerHTML = themeNames.map(function (k) {
+    var t = O.THEMES[k];
+    return '<button type="button" class="sw" data-v="' + k + '" title="' + O.esc(t.label) + '"><div class="dots"><i style="background:' + t.primary + '"></i><i style="background:' + t.accent + '"></i><i style="background:' + t.bg + '"></i></div><span>' + k + '</span></button>';
+  }).join('');
+  $('#d-font').innerHTML = '<option value="">Theme default</option>' + Object.keys(O.FONT_PAIRS).map(function (k) { return '<option value="' + k + '">' + O.esc(O.FONT_PAIRS[k].label) + '</option>'; }).join('');
+  $('#d-sections').innerHTML = O.DEFAULT_SECTION_ORDER.filter(function (s) { return s !== 'hero'; }).map(function (s) {
+    return '<label><input type="checkbox" value="' + s + '" checked> ' + s.replace(/([A-Z])/g, ' $1') + '</label>';
+  }).join('');
+
+  function editTheme(fn) {
+    var cfg = clone(state.config);
+    cfg.theme = cfg.theme || {};
+    fn(cfg);
+    setConfig(cfg, { from: 'design' });
+    syncDesign();
+  }
+  $$('.sw').forEach(function (b) { b.addEventListener('click', function () { editTheme(function (c) { c.theme.preset = b.dataset.v; delete c.theme.primary; delete c.theme.accent; delete c.theme.font; }); }); });
+  $('#d-font').addEventListener('change', function (e) { editTheme(function (c) { if (e.target.value) c.theme.font = e.target.value; else delete c.theme.font; }); });
+  $$('#d-radius button').forEach(function (b) { b.addEventListener('click', function () { editTheme(function (c) { c.theme.radius = b.dataset.v; }); }); });
+  var colorTimer;
+  ['primary', 'accent'].forEach(function (k) {
+    $('#d-' + k).addEventListener('input', function (e) { clearTimeout(colorTimer); var v = e.target.value; colorTimer = setTimeout(function () { editTheme(function (c) { c.theme[k] = v; }); }, 120); });
+  });
+  $$('[data-reset]').forEach(function (b) { b.addEventListener('click', function () { editTheme(function (c) { delete c.theme[b.dataset.reset]; }); }); });
+  $('#d-announce').addEventListener('change', function (e) {
+    var cfg = clone(state.config), v = e.target.value.trim();
+    if (v) { cfg.announcement = cfg.announcement || {}; cfg.announcement.text = v; } else if (cfg.announcement) { delete cfg.announcement.text; if (!cfg.announcement.countdownTo) delete cfg.announcement; }
+    setConfig(cfg, { from: 'design' });
+  });
+  $('#d-countdown').addEventListener('change', function (e) {
+    var cfg = clone(state.config), v = e.target.value;
+    if (v) { cfg.announcement = cfg.announcement || {}; cfg.announcement.countdownTo = new Date(v).toISOString(); } else if (cfg.announcement) { delete cfg.announcement.countdownTo; if (!cfg.announcement.text) delete cfg.announcement; }
+    setConfig(cfg, { from: 'design' });
+  });
+  $('#d-sections').addEventListener('change', function () {
+    var cfg = clone(state.config);
+    var on = $$('#d-sections input').filter(function (i) { return i.checked; }).map(function (i) { return i.value; });
+    cfg.sections = ['hero'].concat(on);
+    if (cfg.sections.length === O.DEFAULT_SECTION_ORDER.length) delete cfg.sections;
+    setConfig(cfg, { from: 'design' });
+  });
+
+  function syncDesign() {
+    var c = state.config || {}, t = c.theme || {}, preset = O.THEMES[t.preset] ? t.preset : 'fresh';
+    var resolved = O.resolveTheme(t);
+    $$('.sw').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === preset)); });
+    $('#d-font').value = t.font || '';
+    $$('#d-radius button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === (t.radius || 'soft'))); });
+    $('#d-primary').value = resolved.primary.length === 7 ? resolved.primary : '#000000';
+    $('#d-accent').value = resolved.accent.length === 7 ? resolved.accent : '#000000';
+    $('#d-announce').value = (c.announcement && c.announcement.text) || '';
+    var cd = c.announcement && c.announcement.countdownTo ? new Date(c.announcement.countdownTo) : null;
+    $('#d-countdown').value = cd && !isNaN(cd) ? new Date(cd.getTime() - cd.getTimezoneOffset() * 60000).toISOString().slice(0, 16) : '';
+    var secs = Array.isArray(c.sections) ? c.sections : O.DEFAULT_SECTION_ORDER;
+    $$('#d-sections input').forEach(function (i) { i.checked = secs.indexOf(i.value) !== -1; });
+  }
+
+  // ---------- JSON editor ----------
+  var jsonTimer;
+  $('#json').addEventListener('input', function (e) {
+    clearTimeout(jsonTimer);
+    jsonTimer = setTimeout(function () {
+      try { setConfig(JSON.parse(e.target.value), { from: 'json' }); }
+      catch (err) { $('#status-sum').innerHTML = '<span class="pill err">✖ JSON syntax error</span>'; $('#status-list').innerHTML = '<li class="e">' + O.esc(err.message) + '</li>'; }
+    }, 400);
+  });
+  $('#json').addEventListener('keydown', function (e) {
+    if (e.key === 'Tab') { e.preventDefault(); var t = e.target, s = t.selectionStart; t.value = t.value.slice(0, s) + '  ' + t.value.slice(t.selectionEnd); t.selectionStart = t.selectionEnd = s + 2; }
+  });
+
+  // ---------- header actions ----------
+  function download(name, text, type) {
+    var blob = new Blob([text], { type: type });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  }
+  $('#dl-html').addEventListener('click', function () {
+    var r = O.validateConfig(state.config);
+    if (!r.valid && !confirm('Your page has ' + r.errors.length + ' error(s). Download anyway?')) { $('#status').open = true; return; }
+    download('index.html', O.renderPage(state.config), 'text/html');
+    toast('index.html downloaded — upload it to Netlify Drop or GitHub Pages');
+  });
+  $('#dl-json').addEventListener('click', function () { download('product.json', JSON.stringify(state.config, null, 2) + '\n', 'application/json'); toast('product.json saved'); });
+  $('#import-btn').addEventListener('click', function () { $('#import-file').click(); });
+  $('#import-file').addEventListener('change', function (e) {
+    var f = e.target.files[0]; if (!f) return;
+    f.text().then(function (txt) { try { setConfig(O.extractJson(txt)); toast('Imported ' + f.name); } catch (err) { toast(err.message); } });
+    e.target.value = '';
+  });
+  var examples = O.EXAMPLES || {};
+  $('#example').innerHTML += Object.keys(examples).map(function (k) { return '<option value="' + k + '">' + O.esc(examples[k].product.name) + '</option>'; }).join('');
+  $('#example').addEventListener('change', function (e) {
+    var ex = examples[e.target.value]; if (!ex) return;
+    if (state.config && !confirm('Replace your current page with this example?')) { e.target.value = ''; return; }
+    setConfig(clone(ex)); toast('Example loaded'); e.target.value = '';
+  });
+  $$('#device button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      $$('#device button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      $('#frame-wrap').classList.toggle('mobile', b.dataset.v === 'mobile');
+    });
+  });
+  $('#open-tab').addEventListener('click', function () {
+    var w = window.open('', '_blank');
+    if (!w) { toast('Allow pop-ups to open the preview'); return; }
+    w.document.open(); w.document.write(O.renderPage(state.config, { preview: true })); w.document.close();
+  });
+
+  // ---------- boot ----------
+  setMethod('whatsapp');
+  var first = Object.keys(examples)[0];
+  setConfig(load() || (first ? clone(examples[first]) : O.createStarterConfig({ businessName: 'My Shop', productName: 'My Product', price: 25 })));
+})();
+</script>
+</body>
+</html>

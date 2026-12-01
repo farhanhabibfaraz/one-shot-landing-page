@@ -1,0 +1,10 @@
+{
+  "json.schemas": [
+    {
+      "fileMatch": ["product.json", "examples/*.json", "site/*.json"],
+      "url": "./schema/product.schema.json"
+    }
+  ],
+  "editor.formatOnSave": false,
+  "files.eol": "\n"
+}

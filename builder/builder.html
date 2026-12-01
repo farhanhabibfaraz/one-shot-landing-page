@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OneShot Landing Builder</title>
+<meta name="description" content="Build a high-converting product landing page in one shot. Free, open source, works offline. No sign-up.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23111827'/%3E%3Cpath d='M56 14 26 56h20l-4 30 32-44H54z' fill='%23facc15'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#f4f5f7;--panel:#ffffff;--ink:#111827;--muted:#6b7280;--line:#e5e7eb;--soft:#f3f4f6;--brand:#111827;--accent:#facc15;--ok:#059669;--warn:#b45309;--err:#dc2626;--focus:#2563eb;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b0d12;--panel:#14171f;--ink:#e8eaf0;--muted:#9aa1b1;--line:#262b36;--soft:#1b1f29;--brand:#e8eaf0;--ok:#34d399;--warn:#fbbf24;--err:#f87171;--focus:#60a5fa;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0b0d12;--panel:#14171f;--ink:#e8eaf0;--muted:#9aa1b1;--line:#262b36;--soft:#1b1f29;--brand:#e8eaf0;--ok:#34d399;--warn:#fbbf24;--err:#f87171;--focus:#60a5fa;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Inter,Arial,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.top{display:flex;align-items:center;gap:12px;height:56px;padding:0 16px;background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;letter-spacing:-.01em;white-space:nowrap}
+.logo i{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:#111827;color:#facc15;font-style:normal}
+.logo small{font-weight:600;color:var(--muted)}
+.spacer{flex:1}
+.btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:9px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-weight:600;white-space:nowrap;text-decoration:none}
+.btn:hover{background:var(--soft)}
+.btn.primary{background:var(--brand);color:var(--panel);border-color:var(--brand)}
+.btn.primary:hover{opacity:.9}
+.btn.block{width:100%;justify-content:center;height:42px}
+.btn.big{height:46px;font-size:15px}
+.btn.yellow{background:#facc15;color:#111827;border-color:#facc15}
+select.btn{padding-right:8px}
+.app{display:grid;grid-template-columns:minmax(340px,440px) 1fr;height:calc(100vh - 56px)}
+.side{display:flex;flex-direction:column;background:var(--panel);border-right:1px solid var(--line);min-height:0}
+.tabs{display:flex;gap:4px;padding:10px 12px 0;border-bottom:1px solid var(--line)}
+.tab{flex:1;padding:9px 6px 11px;border:0;background:none;cursor:pointer;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+.panes{flex:1;overflow:auto;min-height:0}
+.pane{padding:18px 18px 28px;display:none}
+.pane.on{display:block}
+.pane h2{font-size:17px;margin:0 0 4px;letter-spacing:-.01em}
+.pane p.hint{color:var(--muted);margin:0 0 16px}
+.f{display:grid;gap:5px;margin-bottom:12px}
+.f label{font-weight:600;font-size:13px}
+.f label small{font-weight:400;color:var(--muted)}
+.f input,.f select,.f textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:9px;padding:9px 11px}
+.f textarea{resize:vertical;min-height:70px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1.2fr 1.2fr .8fr;gap:10px}
+.seg{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.seg button{flex:1;border:0;background:var(--bg);padding:8px;cursor:pointer;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+.step{display:flex;gap:12px;margin:18px 0 8px;align-items:center}
+.step b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--panel);font-size:13px;flex:none}
+.step span{font-weight:700}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.links a{font-size:13px;color:var(--focus)}
+.swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.sw{border:2px solid var(--line);border-radius:12px;padding:8px;cursor:pointer;background:var(--bg);text-align:left}
+.sw[aria-pressed=true]{border-color:var(--ink)}
+.sw .dots{display:flex;gap:3px;margin-bottom:6px}
+.sw .dots i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.08)}
+.sw span{font-size:12px;font-weight:700;text-transform:capitalize}
+.color{display:flex;gap:8px;align-items:center}
+.color input[type=color]{width:42px;height:38px;padding:2px;border-radius:9px;border:1px solid var(--line);background:var(--bg)}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}
+.checks label{display:flex;gap:8px;align-items:center;font-weight:500;text-transform:capitalize}
+.mono{font:12.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace!important;min-height:58vh!important;white-space:pre;tab-size:2}
+.status{border-top:1px solid var(--line);padding:10px 14px;font-size:13px;max-height:30vh;overflow:auto;background:var(--panel)}
+.status summary{cursor:pointer;font-weight:700;list-style:none;display:flex;gap:10px;align-items:center}
+.status summary::-webkit-details-marker{display:none}
+.status ul{margin:8px 0 0;padding-left:18px}
+.status li{margin:3px 0}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:999px;font-weight:700;font-size:12px}
+.pill.ok{background:rgba(5,150,105,.12);color:var(--ok)}
+.pill.warn{background:rgba(180,83,9,.12);color:var(--warn)}
+.pill.err{background:rgba(220,38,38,.12);color:var(--err)}
+li.e{color:var(--err)}li.w{color:var(--warn)}
+.stage{display:flex;flex-direction:column;min-width:0;min-height:0}
+.stagebar{display:flex;gap:8px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--panel)}
+.stagebar .seg{width:auto}
+.stagebar .seg button{padding:6px 14px;white-space:nowrap}
+.canvas{flex:1;display:flex;justify-content:center;overflow:auto;padding:16px;min-height:0}
+.device{width:100%;height:100%;background:#fff;border-radius:12px;box-shadow:0 20px 50px -24px rgba(0,0,0,.35);overflow:hidden;transition:width .25s ease;border:1px solid var(--line)}
+.device.mobile{width:390px;max-width:100%;border-radius:28px;border:10px solid #111827}
+.device iframe{width:100%;height:100%;border:0;display:block;background:#fff}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;background:#111827;color:#fff;padding:10px 16px;border-radius:10px;font-weight:600;transition:all .25s ease;pointer-events:none;z-index:20}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.note{padding:12px 14px;border-radius:10px;background:var(--soft);color:var(--muted);font-size:13px;margin:14px 0}
+.note b{color:var(--ink)}
+.dropzone{border:1.5px dashed var(--line);border-radius:10px;padding:12px;text-align:center;color:var(--muted);cursor:pointer;background:var(--bg)}
+.dropzone img{max-height:90px;margin:0 auto 6px;border-radius:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:900px){.app{grid-template-columns:1fr;height:auto}.side{border-right:0}.panes{overflow:visible}.stage{height:85vh}.top .hide-sm{display:none}.mono{min-height:40vh!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="logo"><i>⚡</i>OneShot Landing <small>Builder</small></div>
+  <div class="spacer"></div>
+  <select class="btn hide-sm" id="example" aria-label="Load an example">
+    <option value="">Load example…</option>
+  </select>
+  <button class="btn hide-sm" id="import-btn" type="button">Import JSON</button>
+  <input type="file" id="import-file" accept=".json,application/json" hidden>
+  <button class="btn" id="dl-json" type="button" title="Save your editable config">Save JSON</button>
+  <button class="btn primary" id="dl-html" type="button">⬇ Download page</button>
+</header>
+
+<div class="app">
+  <aside class="side">
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-tab="quick">Quick start</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="ai">AI one-shot</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="design">Design</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="json">JSON</button>
+    </div>
+    <div class="panes">
+      <!-- QUICK START -->
+      <section class="pane on" id="pane-quick" role="tabpanel">
+        <h2>Your product in 2 minutes</h2>
+        <p class="hint">Fill in what you know, click <b>Generate</b>. Everything stays in your browser.</p>
+        <form id="quick">
+          <div class="row">
+            <div class="f"><label for="q-businessName">Business name</label><input id="q-businessName" name="businessName" placeholder="Bee Happy Farm" required></div>
+            <div class="f"><label for="q-productName">Product name</label><input id="q-productName" name="productName" placeholder="Wild Forest Honey" required></div>
+          </div>
+          <div class="f"><label for="q-pitch">One-line promise <small>— what does the customer get?</small></label><input id="q-pitch" name="pitch" placeholder="Pure raw honey, straight from the hive to your table"></div>
+          <div class="f"><label for="q-description">Short description</label><textarea id="q-description" name="description" rows="2" placeholder="Unheated, unfiltered honey from wildflower hives. Nothing added, nothing taken away."></textarea></div>
+          <div class="row3">
+            <div class="f"><label for="q-price">Price</label><input id="q-price" name="price" inputmode="decimal" placeholder="24"></div>
+            <div class="f"><label for="q-compareAtPrice">Old price <small>opt.</small></label><input id="q-compareAtPrice" name="compareAtPrice" inputmode="decimal" placeholder="30"></div>
+            <div class="f"><label for="q-currency">Currency</label><input id="q-currency" name="currency" value="USD" maxlength="3"></div>
+          </div>
+          <div class="f"><label for="q-audience">Who is it for?</label><input id="q-audience" name="audience" placeholder="families who want real, natural food"></div>
+          <div class="f"><label for="q-benefits">Top benefits <small>— one per line, "Title - detail"</small></label><textarea id="q-benefits" name="benefits" rows="4" placeholder="100% raw - never heated, so enzymes stay alive&#10;Lab tested - every batch checked for purity&#10;Delivered fresh - packed the day you order"></textarea></div>
+          <div class="f"><label>Product photo</label>
+            <div class="dropzone" id="drop" tabindex="0" role="button" aria-label="Upload product photo">Click or drop a photo here<br><small>or paste an image URL below</small></div>
+            <input id="q-image-file" type="file" accept="image/*" hidden>
+            <input id="q-imageUrl" name="imageUrl" placeholder="https://… (optional)">
+          </div>
+          <div class="f"><label>How do customers buy?</label>
+            <div class="seg" id="method">
+              <button type="button" data-v="whatsapp" aria-pressed="true">WhatsApp</button>
+              <button type="button" data-v="form" aria-pressed="false">Order form</button>
+              <button type="button" data-v="link" aria-pressed="false">Checkout link</button>
+              <button type="button" data-v="email" aria-pressed="false">Email</button>
+            </div>
+          </div>
+          <div class="f" id="f-checkout" hidden><label for="q-checkoutUrl">Checkout / payment link <small>Stripe, Shopify, Gumroad, PayPal…</small></label><input id="q-checkoutUrl" name="checkoutUrl" placeholder="https://buy.stripe.com/…"></div>
+          <div class="row">
+            <div class="f"><label for="q-whatsapp">WhatsApp <small>with country code</small></label><input id="q-whatsapp" name="whatsapp" placeholder="+8801712345678"></div>
+            <div class="f"><label for="q-email">Email</label><input id="q-email" name="email" type="email" placeholder="hello@yourshop.com"></div>
+          </div>
+          <div class="row">
+            <div class="f"><label for="q-deliveryNote">Delivery info</label><input id="q-deliveryNote" name="deliveryNote" placeholder="Free delivery in 2-3 days"></div>
+            <div class="f"><label for="q-guaranteeDays">Money-back days <small>opt.</small></label><input id="q-guaranteeDays" name="guaranteeDays" inputmode="numeric" placeholder="7"></div>
+          </div>
+          <div class="row" id="f-form-extra" hidden>
+            <div class="f"><label for="q-shipping">Delivery fee</label><input id="q-shipping" name="shipping" inputmode="decimal" placeholder="0"></div>
+            <div class="f"><label for="q-paymentNote">Payment note</label><input id="q-paymentNote" name="paymentNote" placeholder="Cash on delivery available"></div>
+          </div>
+          <button class="btn primary block big" type="submit">⚡ Generate my page</button>
+          <p class="note">Generating replaces your current page. Want pro-level copy? Use the <b>AI one-shot</b> tab — it works with any free AI chat.</p>
+        </form>
+      </section>
+
+      <!-- AI -->
+      <section class="pane" id="pane-ai" role="tabpanel">
+        <h2>AI one-shot</h2>
+        <p class="hint">Works with ChatGPT, Claude, Gemini, Copilot — any AI chat. No API key needed.</p>
+        <div class="step"><b>1</b><span>Describe your product</span></div>
+        <div class="f"><textarea id="brief" rows="8" placeholder="What it is, who it's for, price + currency, main benefits, how people buy (checkout link / WhatsApp number / cash on delivery), delivery time, return policy, and any REAL customer reviews (copy them word for word)."></textarea></div>
+        <div class="step"><b>2</b><span>Copy the prompt into an AI chat</span></div>
+        <button class="btn yellow block" id="copy-prompt" type="button">📋 Copy prompt</button>
+        <div class="links"><a href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude ↗</a><a href="https://chatgpt.com/" target="_blank" rel="noopener">Open ChatGPT ↗</a><a href="https://gemini.google.com/app" target="_blank" rel="noopener">Open Gemini ↗</a></div>
+        <div class="step"><b>3</b><span>Paste the AI's answer here</span></div>
+        <div class="f"><textarea id="ai-answer" rows="7" class="mono" style="min-height:140px!important" placeholder='{ "business": { … }, "product": { … }, … }'></textarea></div>
+        <button class="btn primary block" id="ai-import" type="button">✨ Build my page</button>
+        <p class="note"><b>Always review AI copy.</b> The prompt tells the AI never to invent reviews, numbers or guarantees — but check every claim before you publish.</p>
+      </section>
+
+      <!-- DESIGN -->
+      <section class="pane" id="pane-design" role="tabpanel">
+        <h2>Design</h2>
+        <p class="hint">Changes apply instantly to the preview.</p>
+        <div class="f"><label>Theme</label><div class="swatches" id="swatches"></div></div>
+        <div class="row">
+          <div class="f"><label for="d-font">Fonts</label><select id="d-font"></select></div>
+          <div class="f"><label>Corners</label><div class="seg" id="d-radius"><button type="button" data-v="sharp">Sharp</button><button type="button" data-v="soft">Soft</button><button type="button" data-v="round">Round</button></div></div>
+        </div>
+        <div class="row">
+          <div class="f"><label for="d-primary">Brand color</label><div class="color"><input type="color" id="d-primary"><button class="btn" type="button" data-reset="primary">Reset</button></div></div>
+          <div class="f"><label for="d-accent">Accent color</label><div class="color"><input type="color" id="d-accent"><button class="btn" type="button" data-reset="accent">Reset</button></div></div>
+        </div>
+        <div class="f"><label for="d-announce">Announcement bar</label><input id="d-announce" placeholder="🎉 Launch offer: 20% off this week"></div>
+        <div class="f"><label for="d-countdown">Offer ends <small>— real deadlines only</small></label><input id="d-countdown" type="datetime-local"></div>
+        <div class="f"><label>Sections</label><div class="checks" id="d-sections"></div></div>
+      </section>
+
+      <!-- JSON -->
+      <section class="pane" id="pane-json" role="tabpanel">
+        <h2>product.json</h2>
+        <p class="hint">Full control over every section. See <a href="https://github.com/farhanhabibfaraz/one-shot-landing-page/blob/main/docs/CONFIG.md" target="_blank" rel="noopener">the config reference</a>.</p>
+        <div class="f"><label for="json" class="sr">Config JSON</label><textarea id="json" class="mono" spellcheck="false"></textarea></div>
+      </section>
+    </div>
+    <details class="status" id="status"><summary id="status-sum"></summary><ul id="status-list"></ul></details>
+  </aside>
+
+  <main class="stage">
+    <div class="stagebar">
+      <div class="seg" id="device"><button type="button" data-v="desktop" aria-pressed="true">🖥 Desktop</button><button type="button" data-v="mobile" aria-pressed="false">📱 Mobile</button></div>
+      <div class="spacer"></div>
+      <button class="btn" id="open-tab" type="button">Open in new tab ↗</button>
+    </div>
+    <div class="canvas"><div class="device" id="frame-wrap"><iframe id="preview" title="Landing page preview"></iframe></div></div>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/*__ONESHOT_BUNDLE__*/
+</script>
+<script>
+(function () {
+  'use strict';
+  var O = window.OneShot;
+  var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var STORE_KEY = 'oneshot-builder-v1';
+  var state = { config: null, method: 'whatsapp', device: 'desktop' };
+
+  function toast(msg) { var t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove('show'); }, 2200); }
+  function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state.config)); } catch (e) {} }
+  function load() { try { var s = localStorage.getItem(STORE_KEY); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
+  function clone(x) { return JSON.parse(JSON.stringify(x)); }
+
+  // ---------- preview ----------
+  var renderTimer;
+  function renderPreview() {
+    clearTimeout(renderTimer);
+    renderTimer = setTimeout(function () {
+      var frame = $('#preview');
+      var y = 0;
+      try { y = frame.contentWindow.scrollY; } catch (e) {}
+      frame.onload = function () { try { frame.contentWindow.scrollTo(0, y); } catch (e) {} };
+      try { frame.srcdoc = O.renderPage(state.config, { preview: true }); } catch (e) { toast('Render error: ' + e.message); }
+    }, 180);
+  }
+
+  function renderStatus() {
+    var r = O.validateConfig(state.config);
+    var sum = $('#status-sum'), list = $('#status-list');
+    var parts = [];
+    parts.push(r.errors.length ? '<span class="pill err">✖ ' + r.errors.length + ' error' + (r.errors.length > 1 ? 's' : '') + '</span>' : '<span class="pill ok">✔ Ready to publish</span>');
+    if (r.warnings.length) parts.push('<span class="pill warn">' + r.warnings.length + ' tip' + (r.warnings.length > 1 ? 's' : '') + '</span>');
+    sum.innerHTML = parts.join(' ');
+    list.innerHTML = r.errors.map(function (e) { return '<li class="e">' + O.esc(e) + '</li>'; }).join('') + r.warnings.map(function (w) { return '<li class="w">' + O.esc(w) + '</li>'; }).join('');
+    return r;
+  }
+
+  function setConfig(cfg, opts) {
+    opts = opts || {};
+    state.config = cfg;
+    if (opts.from !== 'json') $('#json').value = JSON.stringify(cfg, null, 2);
+    if (opts.from !== 'design') syncDesign();
+    renderStatus();
+    renderPreview();
+    save();
+  }
+
+  // ---------- tabs ----------
+  $$('.tab').forEach(function (t) {
+    t.addEventListener('click', function () {
+      $$('.tab').forEach(function (x) { x.setAttribute('aria-selected', String(x === t)); });
+      $$('.pane').forEach(function (p) { p.classList.toggle('on', p.id === 'pane-' + t.dataset.tab); });
+    });
+  });
+
+  // ---------- quick start ----------
+  function setMethod(v) {
+    state.method = v;
+    $$('#method button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === v)); });
+    $('#f-checkout').hidden = v !== 'link';
+    $('#f-form-extra').hidden = v !== 'form';
+  }
+  $$('#method button').forEach(function (b) { b.addEventListener('click', function () { setMethod(b.dataset.v); }); });
+
+  var uploadedImage = '';
+  function handleFile(file) {
+    if (!file || !/^image\//.test(file.type)) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      var im = new Image();
+      im.onload = function () {
+        var max = 1400, scale = Math.min(1, max / Math.max(im.width, im.height));
+        var c = document.createElement('canvas');
+        c.width = Math.round(im.width * scale); c.height = Math.round(im.height * scale);
+        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+        var data = c.toDataURL('image/webp', 0.84);
+        if (data.indexOf('data:image/webp') !== 0) data = c.toDataURL('image/jpeg', 0.84);
+        uploadedImage = data;
+        $('#drop').innerHTML = '<img src="' + data + '" alt="">Photo added (' + Math.round(data.length * 0.75 / 1024) + ' KB) — click to change';
+      };
+      im.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  }
+  $('#drop').addEventListener('click', function () { $('#q-image-file').click(); });
+  $('#drop').addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('#q-image-file').click(); } });
+  $('#q-image-file').addEventListener('change', function (e) { handleFile(e.target.files[0]); });
+  $('#drop').addEventListener('dragover', function (e) { e.preventDefault(); });
+  $('#drop').addEventListener('drop', function (e) { e.preventDefault(); handleFile(e.dataTransfer.files[0]); });
+
+  $('#quick').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var fd = new FormData(e.target), a = {};
+    fd.forEach(function (v, k) { if (String(v).trim()) a[k] = String(v).trim(); });
+    a.orderMethod = state.method;
+    if (uploadedImage) a.imageUrl = uploadedImage;
+    var prev = state.config && state.config.theme;
+    if (prev) { a.theme = prev.preset; a.font = prev.font; a.primary = prev.primary; a.radius = prev.radius; }
+    var cfg = O.createStarterConfig(a);
+    setConfig(cfg);
+    toast('Page generated ✨');
+  });
+
+  // ---------- AI ----------
+  $('#copy-prompt').addEventListener('click', function () {
+    var text = O.buildPrompt($('#brief').value);
+    var done = function () { toast('Prompt copied — paste it into your AI chat'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+    function fallback() { var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) { toast('Copy failed — select and copy manually'); } ta.remove(); }
+  });
+  $('#ai-import').addEventListener('click', function () {
+    try {
+      var cfg = O.extractJson($('#ai-answer').value);
+      setConfig(cfg);
+      var r = O.validateConfig(cfg);
+      toast(r.valid ? 'Page built from AI answer ✨' : 'Imported — fix the errors listed at the bottom');
+      if (!r.valid) $('#status').open = true;
+    } catch (e) { toast(e.message); }
+  });
+
+  // ---------- design ----------
+  var themeNames = Object.keys(O.THEMES);
+  $('#swatches').innerHTML = themeNames.map(function (k) {
+    var t = O.THEMES[k];
+    return '<button type="button" class="sw" data-v="' + k + '" title="' + O.esc(t.label) + '"><div class="dots"><i style="background:' + t.primary + '"></i><i style="background:' + t.accent + '"></i><i style="background:' + t.bg + '"></i></div><span>' + k + '</span></button>';
+  }).join('');
+  $('#d-font').innerHTML = '<option value="">Theme default</option>' + Object.keys(O.FONT_PAIRS).map(function (k) { return '<option value="' + k + '">' + O.esc(O.FONT_PAIRS[k].label) + '</option>'; }).join('');
+  $('#d-sections').innerHTML = O.DEFAULT_SECTION_ORDER.filter(function (s) { return s !== 'hero'; }).map(function (s) {
+    return '<label><input type="checkbox" value="' + s + '" checked> ' + s.replace(/([A-Z])/g, ' $1') + '</label>';
+  }).join('');
+
+  function editTheme(fn) {
+    var cfg = clone(state.config);
+    cfg.theme = cfg.theme || {};
+    fn(cfg);
+    setConfig(cfg, { from: 'design' });
+    syncDesign();
+  }
+  $$('.sw').forEach(function (b) { b.addEventListener('click', function () { editTheme(function (c) { c.theme.preset = b.dataset.v; delete c.theme.primary; delete c.theme.accent; delete c.theme.font; }); }); });
+  $('#d-font').addEventListener('change', function (e) { editTheme(function (c) { if (e.target.value) c.theme.font = e.target.value; else delete c.theme.font; }); });
+  $$('#d-radius button').forEach(function (b) { b.addEventListener('click', function () { editTheme(function (c) { c.theme.radius = b.dataset.v; }); }); });
+  var colorTimer;
+  ['primary', 'accent'].forEach(function (k) {
+    $('#d-' + k).addEventListener('input', function (e) { clearTimeout(colorTimer); var v = e.target.value; colorTimer = setTimeout(function () { editTheme(function (c) { c.theme[k] = v; }); }, 120); });
+  });
+  $$('[data-reset]').forEach(function (b) { b.addEventListener('click', function () { editTheme(function (c) { delete c.theme[b.dataset.reset]; }); }); });
+  $('#d-announce').addEventListener('change', function (e) {
+    var cfg = clone(state.config), v = e.target.value.trim();
+    if (v) { cfg.announcement = cfg.announcement || {}; cfg.announcement.text = v; } else if (cfg.announcement) { delete cfg.announcement.text; if (!cfg.announcement.countdownTo) delete cfg.announcement; }
+    setConfig(cfg, { from: 'design' });
+  });
+  $('#d-countdown').addEventListener('change', function (e) {
+    var cfg = clone(state.config), v = e.target.value;
+    if (v) { cfg.announcement = cfg.announcement || {}; cfg.announcement.countdownTo = new Date(v).toISOString(); } else if (cfg.announcement) { delete cfg.announcement.countdownTo; if (!cfg.announcement.text) delete cfg.announcement; }
+    setConfig(cfg, { from: 'design' });
+  });
+  $('#d-sections').addEventListener('change', function () {
+    var cfg = clone(state.config);
+    var on = $$('#d-sections input').filter(function (i) { return i.checked; }).map(function (i) { return i.value; });
+    cfg.sections = ['hero'].concat(on);
+    if (cfg.sections.length === O.DEFAULT_SECTION_ORDER.length) delete cfg.sections;
+    setConfig(cfg, { from: 'design' });
+  });
+
+  function syncDesign() {
+    var c = state.config || {}, t = c.theme || {}, preset = O.THEMES[t.preset] ? t.preset : 'fresh';
+    var resolved = O.resolveTheme(t);
+    $$('.sw').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === preset)); });
+    $('#d-font').value = t.font || '';
+    $$('#d-radius button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === (t.radius || 'soft'))); });
+    $('#d-primary').value = resolved.primary.length === 7 ? resolved.primary : '#000000';
+    $('#d-accent').value = resolved.accent.length === 7 ? resolved.accent : '#000000';
+    $('#d-announce').value = (c.announcement && c.announcement.text) || '';
+    var cd = c.announcement && c.announcement.countdownTo ? new Date(c.announcement.countdownTo) : null;
+    $('#d-countdown').value = cd && !isNaN(cd) ? new Date(cd.getTime() - cd.getTimezoneOffset() * 60000).toISOString().slice(0, 16) : '';
+    var secs = Array.isArray(c.sections) ? c.sections : O.DEFAULT_SECTION_ORDER;
+    $$('#d-sections input').forEach(function (i) { i.checked = secs.indexOf(i.value) !== -1; });
+  }
+
+  // ---------- JSON editor ----------
+  var jsonTimer;
+  $('#json').addEventListener('input', function (e) {
+    clearTimeout(jsonTimer);
+    jsonTimer = setTimeout(function () {
+      try { setConfig(JSON.parse(e.target.value), { from: 'json' }); }
+      catch (err) { $('#status-sum').innerHTML = '<span class="pill err">✖ JSON syntax error</span>'; $('#status-list').innerHTML = '<li class="e">' + O.esc(err.message) + '</li>'; }
+    }, 400);
+  });
+  $('#json').addEventListener('keydown', function (e) {
+    if (e.key === 'Tab') { e.preventDefault(); var t = e.target, s = t.selectionStart; t.value = t.value.slice(0, s) + '  ' + t.value.slice(t.selectionEnd); t.selectionStart = t.selectionEnd = s + 2; }
+  });
+
+  // ---------- header actions ----------
+  function download(name, text, type) {
+    var blob = new Blob([text], { type: type });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  }
+  $('#dl-html').addEventListener('click', function () {
+    var r = O.validateConfig(state.config);
+    if (!r.valid && !confirm('Your page has ' + r.errors.length + ' error(s). Download anyway?')) { $('#status').open = true; return; }
+    download('index.html', O.renderPage(state.config), 'text/html');
+    toast('index.html downloaded — upload it to Netlify Drop or GitHub Pages');
+  });
+  $('#dl-json').addEventListener('click', function () { download('product.json', JSON.stringify(state.config, null, 2) + '\n', 'application/json'); toast('product.json saved'); });
+  $('#import-btn').addEventListener('click', function () { $('#import-file').click(); });
+  $('#import-file').addEventListener('change', function (e) {
+    var f = e.target.files[0]; if (!f) return;
+    f.text().then(function (txt) { try { setConfig(O.extractJson(txt)); toast('Imported ' + f.name); } catch (err) { toast(err.message); } });
+    e.target.value = '';
+  });
+  var examples = O.EXAMPLES || {};
+  $('#example').innerHTML += Object.keys(examples).map(function (k) { return '<option value="' + k + '">' + O.esc(examples[k].product.name) + '</option>'; }).join('');
+  $('#example').addEventListener('change', function (e) {
+    var ex = examples[e.target.value]; if (!ex) return;
+    if (state.config && !confirm('Replace your current page with this example?')) { e.target.value = ''; return; }
+    setConfig(clone(ex)); toast('Example loaded'); e.target.value = '';
+  });
+  $$('#device button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      $$('#device button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      $('#frame-wrap').classList.toggle('mobile', b.dataset.v === 'mobile');
+    });
+  });
+  $('#open-tab').addEventListener('click', function () {
+    var w = window.open('', '_blank');
+    if (!w) { toast('Allow pop-ups to open the preview'); return; }
+    w.document.open(); w.document.write(O.renderPage(state.config, { preview: true })); w.document.close();
+  });
+
+  // ---------- boot ----------
+  setMethod('whatsapp');
+  var first = Object.keys(examples)[0];
+  setConfig(load() || (first ? clone(examples[first]) : O.createStarterConfig({ businessName: 'My Shop', productName: 'My Product', price: 25 })));
+})();
+</script>
+</body>
+</html>
