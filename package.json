@@ -61,6 +61,6 @@
     "setup:repo": "node scripts/set-repo.js"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.16.0"
+    "@anthropic-ai/sdk": "^1.25.0"
   }
 }
